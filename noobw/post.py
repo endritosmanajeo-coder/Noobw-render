@@ -39,7 +39,7 @@ def overlay(im, t, A):
     W, H = im.size; im = bloom(im).convert("RGBA"); lay = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); u = W/720
     # ---- billboards (like the in-game labels)
     if t < L[2]: billboard(d, A.get("guard"), [("Zzz", 38+8*math.sin(t*3), (230, 240, 255), False)], W, H)
-    if t < SNAP+0.3 or (t > 23.0 and t < CRACK): billboard(d, A.get("egg"), [("Royal Skywhale Egg", 30, (255, 255, 255), False), ("DIVINE", 34, None, True)] + ([]), W, H)
+    if t < L[2]-0.1 or L[4]+0.5 < t < SNAP+0.3 or (t > 23.0 and t < CRACK): billboard(d, A.get("egg"), [("Royal Skywhale Egg", 30, (255, 255, 255), False), ("DIVINE", 34, None, True)] + ([]), W, H)
     if L[2] <= t < L[3]: billboard(d, A.get("hen"), [("Chicken", 30, (255, 255, 255), False), ("Common", 26, (190, 190, 190), False), ("$1/s", 32, (90, 255, 110), False)], W, H, 1.3)
     if SNAP <= t < FREE: billboard(d, A.get("pro"), [(f"TRAPPED  {FREE-t:0.1f}s", 30, (255, 80, 70), False)], W, H, 1.2)
     if t >= CRACK+0.2: billboard(d, A.get("pet"), [("Royal Skywhale", 30, (255, 255, 255), False), ("DIVINE", 32, None, True), ("RAINBOW", 28, None, True), ("$28B/s", 34, (90, 255, 110), False)], W, H, 1.1 if t < L[11]-0.3 else 1.6)
@@ -63,7 +63,7 @@ def overlay(im, t, A):
     if t < END-2.2 and not (22.3 <= t < 23.0):
         btn(d, (10*u, H*0.42, 130*u, H*0.42+44*u), (60, 200, 90, 235), "Shop", u); btn(d, (10*u, H*0.42+54*u, 130*u, H*0.42+98*u), (60, 150, 255, 235), "Index", u)
         text(d, (16*u, H*0.955), "1.2K speed", 30*u, (120, 220, 255), 4, anchor="lm"); text(d, (16*u, H*0.985), "$37", 32*u, (110, 255, 120), 4, anchor="lm")
-    carrying = t < SNAP or EV["grab_pop"] <= t < L[8]-0.3
+    carrying = t < L[2]-0.1 or EV["grab_pop"] <= t < L[8]-0.3
     if carrying:
         bw = 230*u; d.rounded_rectangle((W/2-bw/2, H*0.035, W/2+bw/2, H*0.035+64*u), int(16*u), fill=(220, 30, 40, 240), outline=(120, 0, 0), width=int(3*u)); text(d, (W/2, H*0.035+32*u), "RUN!!", 50*u, (255, 255, 255), 4)
         btn(d, (W/2-90*u, H*0.88, W/2+90*u, H*0.88+50*u), (225, 35, 45, 240), "Drop", u)

@@ -36,6 +36,10 @@ else:
 def setup(pct):
     sc = B.setup(pct, 10); sky_world(); sc.render.resolution_x, sc.render.resolution_y = 720, 1280
     sc.render.fps = FPS; sc.cycles.use_denoising = True
+    sc.render.resolution_percentage = int(os.environ.get("PCT", "100")); sc.cycles.samples = int(os.environ.get("SPP", "10"))
+    if os.environ.get("FAST"):
+        sc.cycles.max_bounces = 2; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 1; sc.cycles.transmission_bounces = 1; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+        sc.cycles.use_fast_gi = True; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.05
     try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
     except Exception: pass
     sc.render.use_persistent_data = True; sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transparent_max_bounces = 4
@@ -343,7 +347,7 @@ def pro_state(t, P, egg, bat):
         P.set_expr("shock" if k < 1.2 else "angry")
     else:  # sitting defeated
         k = t-EV["pro_thud"]
-        P.pose((0.9, 1.4, -0.5*ease(k*4)), 0, armL=(-20, 0, -10), armR=(-20, 0, 10), legL=-80*ease(k*4), legR=-80*ease(k*4), lean=10, head=(18, 0, 0), sq=1-0.15*math.exp(-k*8))
+        P.pose((0.9, 1.4, -0.5*ease(k*4)), 180, armL=(-20, 0, -10), armR=(-20, 0, 10), legL=-80*ease(k*4), legR=-80*ease(k*4), lean=10, head=(18, 0, 0), sq=1-0.15*math.exp(-k*8))
         P.set_expr("sad")
     bat.hide_render = t < FREE-0.2
     return egg_held
@@ -433,7 +437,7 @@ def camera(t, P, N, egg):
         u = ease(ramp(t, 22.3, CRACK)); r = ease(ramp(t, CRACK, T9+1.6)); e = PEN+Vector((0.6, 0.5, 0.8))
         loc = e+Vector((lerp(-3.8, -2.8, u), lerp(-8.0, -6.0, u), lerp(1.8, 1.0, u))); loc = loc.lerp(e+Vector((-5.0, -10.5, 3.4)), r); tgt = e+Vector((0.4, 0, 0.3+1.6*r)); lens = 28
     elif t < T11-0.1:  # J: pro sad close-up
-        u = ramp(t, T10, T11); loc = ph+Vector((1.4-0.2*u, -1.0, 0.35)); tgt = ph+Vector((0, 0, 0.0)); lens = 40
+        u = ramp(t, T10, T11); loc = ph+Vector((0.9-0.2*u, 2.4-0.3*u, 0.4)); tgt = ph+Vector((0, 0, 0.0)); lens = 40
     else:  # K: skill issue — fast orbit around noob + rainbow pet, then hold for end card
         u = ease(ramp(t, T11-0.1, T11+2.2)); a = R(lerp(-70, 20, u)); c = nh+Vector((0, 0, 0.1))
         loc = c+Vector((2.6*math.sin(a), -2.6*math.cos(a), lerp(-0.6, 0.2, u))); tgt = c+Vector((0, 0, 0.15)); lens = lerp(26, 34, u)
@@ -506,7 +510,7 @@ def main():
                 s = 1.05*min(1.1, eout(pk*3))*(1+0.06*math.sin(pk*8)); pet.scale = (s,)*3; pet.location = PEN+Vector((1.0, 0.8, 1.8+0.25*math.sin(pk*2.5))); pet.rotation_euler = (R(4*math.sin(pk*2)), 0, R(200+min(pk, 1.5)*100))
             else:
                 hp = N.head.matrix_world.translation; u = ease(ramp(t, T11-0.3, T11+0.1))
-                pet.location = (PEN+Vector((1.0, 0.8, 1.8))).lerp(hp+Vector((0, 0, 0.7)), u)+Vector((0, 0, 0.8*math.sin(math.pi*u))); pet.scale = (lerp(1.05, 0.3, u),)*3; pet.rotation_euler = (0, 0, R(20))
+                pet.location = (PEN+Vector((1.0, 0.8, 1.8))).lerp(hp+Vector((0, 0, 0.62)), u)+Vector((0, 0, 0.8*math.sin(math.pi*u))); pet.scale = (lerp(1.05, 0.17, u),)*3; pet.rotation_euler = (0, 0, R(20))
         petl.location = pet.location+Vector((0, -1, 1.6)); pl.energy = 0 if pk < 0 else 150*(1+2*math.exp(-pk*3))
         for i, s_ in enumerate(shell):
             s_.hide_render = not (0 <= pk < 2.5)
@@ -529,8 +533,8 @@ def main():
             json.dump(A, open(os.path.join(HERE, "st", f"t{t:05.2f}.json"), "w"))
     else:
         a, b = int(ARGS[1]), int(ARGS[2]); FR = os.environ.get("OUT", os.path.join(HERE, "fr")); os.makedirs(FR, exist_ok=True)
-        for f in range(a, b):
+        for f in range(a, b, int(os.environ.get("STEP", "1"))):
             out = os.path.join(FR, f"{f:04d}.png")
-            if os.path.exists(out): continue
+            if os.path.exists(out) and not os.environ.get("FORCE"): continue
             A = frame(f/FPS); json.dump(A, open(os.path.join(FR, f"{f:04d}.json"), "w")); sc.render.filepath = out; bpy.ops.render.render(write_still=True)
 main()
