@@ -219,13 +219,13 @@ def main():
         elif t < T[3]-0.05:  # noob at the fence: night is coming
             u = ramp(t, T[2], T[3]); loc = push((-5.6, -10.2, 2.3), (-5.2, -9.6, 2.3), u); tgt = nh+Vector((0.3, 0, -0.8)); lens = 24
         elif t < LEAVE+0.2:  # pro: garden locks if I stand in it; night falls
-            u = ramp(t, T[3], LEAVE); loc = push((-3.6, -9.4, 3.4), (-3.2, -8.6, 3.2), u); tgt = Vector((-0.4, -1.2, 1.9)); lens = 20
+            u = ramp(t, T[3], LEAVE); loc = push((2.6, -10.2, 3.4), (2.2, -9.4, 3.2), u); tgt = Vector((-0.6, -1.2, 1.9)); lens = 20
         elif t < UNLOCK+0.6:  # wide: he runs out the gate -> UNLOCKED
             u = ramp(t, LEAVE, UNLOCK+0.6); loc = push((7.5, -13.5, 4.2), (6.5, -13.0, 4.0), u); tgt = Vector((-2.0, -4.5, 1.2)); lens = 18
         elif t < GRAB+0.2:  # noob to camera: he left the garden
             u = ramp(t, UNLOCK+0.6, GRAB); loc = push((-2.0, -11.5, 2.2), (-2.3, -10.6, 2.2), u); tgt = nh+Vector((0, 0, -0.6)); lens = 26
         elif t < T[6]-0.1:  # the heist: lifts the giant fruit
-            u = ramp(t, GRAB, T[6]); loc = push((-5.0, -9.5, 2.0), (-4.2, -10.0, 2.2), u); tgt = fp+Vector((0, 0, 0.2)); lens = 20
+            u = ramp(t, GRAB, T[6]); loc = push((4.6, -8.8, 2.4), (4.0, -9.4, 2.5), u); tgt = fp+Vector((0, 0, 0.2)); lens = 20
         elif t < T[6]+D[6]+0.25:  # Seed Shop with Sam
             u = ramp(t, T[6], T[6]+D[6]); loc = push((-7.6, -15.6, 2.5), (-8.2, -15.0, 2.45), u); tgt = Vector((-13.0, -13.4, 2.0)); lens = 22
         elif t < T[7]-0.05:  # waddling home with it
