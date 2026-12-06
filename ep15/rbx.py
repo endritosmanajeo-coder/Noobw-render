@@ -8,7 +8,7 @@ from world import text3d
 HERE = os.path.dirname(os.path.abspath(__file__)); FACEDIR = os.path.join(HERE, "faces"); os.makedirs(FACEDIR, exist_ok=True)
 HR, HH, HC = 0.3125, 0.6, 0.1          # head radius, height, corner radius
 TW = 2048; TH = round(TW*HH/(2*math.pi*HR))
-EXPRS = ("happy", "smug", "shock", "sad", "angry", "lock", "cool")
+EXPRS = ("happy", "smug", "shock", "sad", "angry", "lock", "cool", "neutral", "scared")
 MOUTHS = ("c", "h", "o")                # closed, half open, open
 
 def head_mesh(name):
@@ -54,7 +54,7 @@ def draw_face(path, expr, mouth, blink, blush):
     ex = 0.105; ez = 0.06
     if blink:
         for s in (-1, 1): arc(s*ex-0.04, s*ex+0.04, ez, 0.012, 0.018, up=True)
-    elif expr in ("happy", "lock", "sad", "angry"):
+    elif expr in ("happy", "lock", "sad", "angry", "neutral"):
         for s in (-1, 1):
             ell(s*ex, ez, 0.034, 0.062); ell(s*ex+0.012, ez+0.025, 0.012, 0.017, WH)
     elif expr == "shock":
@@ -64,6 +64,9 @@ def draw_face(path, expr, mouth, blink, blush):
         for s in (-1, 1):
             ell(s*ex, ez-0.01, 0.036, 0.045); d.rectangle((*P(s*ex-0.05, ez+0.08), *P(s*ex+0.05, ez+0.0)), fill=(0, 0, 0, 0))
             d.line((P(s*ex-0.05, ez+0.0), P(s*ex+0.05, ez+0.0)), fill=K, width=int(0.02*ppm))
+    if expr == "scared" and not blink:
+        for sg in (-1, 1): ell(sg*ex, ez+0.01, 0.048, 0.062, WH); ell(sg*ex, ez, 0.018, 0.024); brow(sg*ex, ez+0.105, -sg*25)
+        ell(-0.2, 0.12, 0.012, 0.022, (120, 200, 255, 255))
     if expr == "angry":
         for s in (-1, 1): brow(s*ex, ez+0.09, s*22)
     if expr == "sad":
@@ -79,6 +82,9 @@ def draw_face(path, expr, mouth, blink, blush):
         elif expr in ("smug", "cool"): arc(-0.02, 0.1, mz+0.005, 0.03, 0.018)
         elif expr == "shock": ell(0, mz-0.005, 0.03, 0.038)
         elif expr in ("sad", "angry"): arc(-0.07, 0.07, mz-0.025, 0.03, 0.02, up=True)
+        elif expr == "neutral": d.line((P(-0.05, mz), P(0.05, mz)), fill=K, width=int(0.02*ppm))
+        elif expr == "scared":
+            pts = [P(-0.07+0.14*i/8, mz-0.01+(0.012 if i % 2 else -0.012)) for i in range(9)]; d.line(pts, fill=K, width=int(0.016*ppm), joint="curve")
     else:
         o = 0.5 if mouth == "h" else 1.0; w_ = 0.075 if expr not in ("shock",) else 0.05
         top = mz+0.012; bot = mz-0.02-0.05*o
@@ -125,7 +131,7 @@ class RChar:
             org = mat(name+"hp", (1.0, 0.42, 0.03), 0.3)
             band = rbox(name+"band", (0.72, 0.1, 0.09), (0, 0, HH/2+0.03), dk, 0.03, self.head)
             for x in (-1, 1): c = sph(name+"cup", (x*(HR+0.03), 0, 0.02), (0.07, 0.15, 0.17), org, self.head, 20); rbox(name+"bandv", (0.06, 0.08, 0.3), (x*(HR+0.01), 0, 0.2), dk, 0.02, self.head)
-            w = text3d("W", (0, -0.26, 0.04), 0.6, mat(name+"wtx", (1, 1, 1), 0.3), parent=self.torso); w.data.extrude = 0.02
+            w = text3d("W", (0, -0.2515, 0.04), 0.62, mat(name+"wtx", (0.97, 0.97, 0.97), 0.6), parent=self.torso); w.data.extrude = 0.0015
         if hair:  # blocky layered hair accessory
             hmc = mat(name+"hair", hair, 0.7)
             sph(name+"hairtop", (0, 0.02, HH/2-0.02), (HR+0.035, HR+0.04, 0.12), hmc, self.head, 24)
@@ -141,7 +147,7 @@ class RChar:
         if shades:
             sm = mat(name+"shade", (0.01, 0.01, 0.015), 0.05); sm.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 1.0
             for x in (-0.105, 0.105):
-                l = rbox(name+"lens", (0.17, 0.05, 0.1), (x, -math.sqrt(HR*HR-x*x)-0.025, 0.07), sm, 0.03, self.head); l.rotation_euler = (0, 0, R(math.degrees(math.asin(x/HR))))
+                l = rbox(name+"lens", (0.2, 0.05, 0.13), (x, -math.sqrt(HR*HR-x*x)-0.025, 0.06), sm, 0.03, self.head); l.rotation_euler = (0, 0, R(math.degrees(math.asin(x/HR))))
             rbox(name+"bridge", (0.62, 0.035, 0.03), (0, -HR-0.03, 0.105), sm, 0.01, self.head)
             for x in (-1, 1): rbox(name+"arm", (0.03, 0.28, 0.03), (x*(HR-0.005), -0.12, 0.1), sm, 0.01, self.head)
         if chain:
@@ -164,7 +170,7 @@ class RChar:
         self.neck.rotation_euler = Euler([R(a) for a in head])
 
 def noob(name="noob"): return RChar(name, (0.98, 0.79, 0.12), (0.05, 0.42, 0.85), (0.38, 0.72, 0.2), "noob")
-def pro(name="pro"): return RChar(name, (0.62, 0.64, 0.68), (0.07, 0.07, 0.09), (0.1, 0.1, 0.12), "pro", hair=(0.05, 0.05, 0.06), shades=True, chain=True)
+def pro(name="pro"): return RChar(name, (0.47, 0.49, 0.53), (0.07, 0.07, 0.09), (0.1, 0.1, 0.12), "pro", hair=(0.05, 0.05, 0.06), shades=True, chain=True)
 
 # ---------- fabric + set materials ----------
 def _nodes(m):
@@ -191,8 +197,8 @@ def dress(ch, shirt_m=None, pants_m=None):
     for o in ch.root.children_recursive:
         if o.type != "MESH" or not o.data.materials: continue
         n = o.data.materials[0].name
-        if shirt_m and n.startswith(ch.name+"sh"): o.data.materials[0] = shirt_m
-        if pants_m and n.startswith(ch.name+"pa"): o.data.materials[0] = pants_m
+        if shirt_m and (n == ch.name+"sh" or n.startswith(ch.name+"sh.")): o.data.materials[0] = shirt_m
+        if pants_m and (n == ch.name+"pa" or n.startswith(ch.name+"pa.")): o.data.materials[0] = pants_m
 def wood(name):
     m = bpy.data.materials.new(name); nt, b = _nodes(m); b.inputs["Roughness"].default_value = 0.35
     tc = nt.nodes.new("ShaderNodeTexCoord"); br = nt.nodes.new("ShaderNodeTexBrick"); nt.links.new(tc.outputs["Object"], br.inputs["Vector"])
@@ -202,3 +208,23 @@ def wood(name):
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"; mix.inputs[0].default_value = 0.35
     nt.links.new(br.outputs["Color"], mix.inputs[6]); nt.links.new(wv.outputs["Color"], mix.inputs[7]); nt.links.new(mix.outputs[2], b.inputs["Base Color"])
     return m
+
+def _cone(n, r, h, loc, m, parent):
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=r, depth=h, location=(0, 0, 0)); o = bpy.context.object; o.name = n
+    for v in o.data.vertices: v.co.z += h/2
+    bpy.ops.object.shade_smooth(); o.data.materials.append(m); o.parent = parent; o.location = loc; return o
+def spiky(ch, col, n=14):
+    import random; m = mat(ch.name+"spk", col, 0.55); r = random.Random(3)
+    for o in [o for o in ch.head.children if any(k in o.name for k in ("hair", "tuft", "fringe"))]: o.hide_render = True
+    sph(ch.name+"hb", (0, 0.03, 0.27), (0.35, 0.36, 0.13), m, ch.head, 20)
+    for k in range(n):
+        a = -2.7+5.4*k/(n-1); c = _cone(ch.name+"spike", 0.13, 0.42+r.uniform(-0.06, 0.1), (0.25*math.sin(a), -0.25*math.cos(a)*0.9+0.04, 0.33), m, ch.head)
+        c.rotation_euler = Euler((R(-55*math.cos(a)), R(55*math.sin(a)), 0), "XYZ")
+    for k in range(4): c = _cone(ch.name+"bang", 0.09, 0.26, (-0.18+k*0.12, -0.24, 0.31), m, ch.head); c.rotation_euler = (R(-115), 0, R((k-1.5)*12))
+def hoodie(ch):
+    t = ch.torso; w = mat(ch.name+"prw", (0.95, 0.95, 0.95), 0.5)
+    rbox(ch.name+"pocket", (0.62, 0.03, 0.22), (0, -0.262, -0.3), t.data.materials[0], 0.04, t)
+def pro_full(name="pro"):
+    P = pro(name); spiky(P, (0.05, 0.05, 0.06)); dress(P, cloth(name+"hood", (0.08, 0.08, 0.1), "knit"), cloth(name+"jeans", (0.12, 0.16, 0.28), "denim")); hoodie(P); return P
+def noob_full(name="noob"):
+    N = noob(name); dress(N, cloth(name+"knit", (0.05, 0.42, 0.85), "knit"), cloth(name+"jeans", (0.32, 0.65, 0.2), "denim")); return N
