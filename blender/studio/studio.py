@@ -195,8 +195,8 @@ def _mouth_shape(c, m, cx=256, cy=350):
         c.save(); c.translate(cx, cy + 4); c.scale(dims[0], dims[1]); c.arc(0, 0, 0.92, math.pi * 1.12, math.pi * 1.88); c.restore(); c.set_source_rgb(*T)
         c.rectangle(cx - dims[0] * 0.7, cy + 4 - dims[1] * 0.98, dims[0] * 1.4, dims[1] * 0.34); c.save(); c.clip(); c.restore()
         _ell(c, cx, cy + 4 - dims[1] * 0.72, dims[0] * 0.62, dims[1] * 0.22, T)
-def draw_face(c, kind, mouth=None):
-    eyes, brows, mo, ex = FACE.get(kind, FACE['smile'])
+def draw_face(c, kind, mouth=None, blink=False, look=(0, 0)):
+    eyes, brows, mo, ex = FACE.get(kind, FACE['smile']); lx, ly = look
     if 'blush' in ex:
         for x in (150, 362): _ell(c, x, 300, 42, 22, (1.0, 0.45, 0.55), 0.55)
     if 'freckles' in ex:
@@ -204,7 +204,10 @@ def draw_face(c, kind, mouth=None):
             for dx, dy in ((-18, -6), (4, 6), (22, -8), (-4, 16), (14, 22)): _ell(c, x0 + dx, 298 + dy, 6, 6, (0.62, 0.33, 0.12))
     if 'wrinkles' in ex:
         for s, x in ((-1, 140), (1, 372)): _ln(c, [(x, 200), (x + s * 26, 192)], 6); _ln(c, [(x, 222), (x + s * 26, 228)], 6)
-    for s, x in ((-1, 190), (1, 322)):
+    for s, x in ((-1, 190 + lx), (1, 322 + lx)):
+        if blink and eyes not in ('shades', 'closed', 'closed_happy'):
+            _arc(c, x, 200, 28, 25, 155, 13); continue
+        c.save(); c.translate(0, ly)
         if eyes == 'normal': _ell(c, x, 212, 24, 42)
         elif eyes == 'small': _ell(c, x, 220, 17, 26)
         elif eyes in ('big', 'lashes_big'): _ell(c, x, 212, 31, 52); _ell(c, x - 9, 192, 11, 13, (1, 1, 1))
@@ -221,6 +224,7 @@ def draw_face(c, kind, mouth=None):
             if eyes == 'lashes': _ell(c, x, 212, 24, 42)
             ox = x + s * 18
             for k in range(3): _ln(c, [(ox + s * k * 6, 182 + k * 6), (ox + s * (20 + k * 6), 168 + k * 8)], 7)
+        c.restore()
     if eyes == 'shades':
         for x in (190, 322):
             c.move_to(x - 62, 178); c.line_to(x + 58, 178); c.line_to(x + 48, 238); c.curve_to(x + 30, 262, x - 40, 262, x - 56, 236); c.close_path(); c.set_source_rgb(*K); c.fill()
@@ -260,12 +264,12 @@ def draw_face(c, kind, mouth=None):
         for i in range(9): x = 150 + i * 26; c.move_to(x, 330 + (abs(i - 4) * -3)); c.line_to(x + 12, 352); c.line_to(x + 24, 330 + (abs(i - 4) * -3)); c.set_source_rgb(1, 1, 1); c.fill()
 
 _FIMG = {}
-def face_img(kind, mouth=None):
-    key = (kind, mouth)
+def face_img(kind, mouth=None, blink=False, look=(0, 0)):
+    key = (kind, mouth, blink, tuple(look))
     if key not in _FIMG:
         s, c = surf(512, 512)
-        if kind != 'blank': draw_face(c, kind, mouth)
-        _FIMG[key] = bimg(f'f_{kind}_{mouth}', to_rgba(s))
+        if kind != 'blank': draw_face(c, kind, mouth, blink, look)
+        _FIMG[key] = bimg(f'f_{kind}_{mouth}_{int(blink)}_{look[0]}_{look[1]}', to_rgba(s))
     return _FIMG[key]
 
 def patch_rgba(kind, size=256, bg='#f5cd30', mouth=None):
@@ -319,10 +323,11 @@ class Char:
         hair(s, spec)
         if INK_ON[0]:
             for o in list(D.objects):
-                if o.type == 'MESH' and o.name.startswith(name + '_') and '_gl' not in o.name: add_ink(o)
+                if o.type == 'MESH' and o.name.startswith(name + '_') and any(k in o.name for k in ('_torso', '_arm', '_leg', '_head', '_slv', '_cap', '_brim', '_crown')): add_ink(o)
         s.cur = None; s.face(spec.get('face', 'smile')); CHARS.append(s)
-    def face(s, kind, mouth=None):
-        if (kind, mouth) != s.cur: s.ftex.image = face_img(kind, mouth); s.cur = (kind, mouth)
+    def face(s, kind, mouth=None, blink=False, look=(0, 0)):
+        k = (kind, mouth, blink, tuple(look))
+        if k != s.cur: s.ftex.image = face_img(kind, mouth, blink, look); s.cur = k
     def place(s, x, y, z=0.0, yaw=0.0, scale=1.0): s.root.location = (x, y, z); s.root.rotation_euler = (0, 0, yaw); s.root.scale = (scale,) * 3
     def pose(s, aL=0.0, aR=0.0, lL=0.0, lR=0.0, sL=0.0, sR=0.0, yaw=0.0, up=0.0, tilt=0.0, lean=0.0, bob=0.0, twist=0.0, side=0.0):
         """aL/aR arm forward swing (rad), sL/sR arm raise sideways, lL/lR legs forward, head yaw/up/tilt, body lean forward, bob up"""
@@ -335,6 +340,9 @@ class Char:
         kw.setdefault('lean', 0.22); kw.setdefault('bob', 0.25); s.walk(phase, amp, 1.15, **kw)
     def look_at(s, tgt):
         d = Vector(tgt) - s.root.matrix_world.translation; return math.atan2(d.x, -d.y)
+def rim(target, from_dir=(0, 1, 0.6), energy=2800, color=(0.75, 0.85, 1.0), size=3.0, dist=7.0, name='rim'):
+    t = Vector(target); d = Vector(from_dir).normalized(); p = t + d * dist
+    L_ = light('AREA', tuple(p), energy, color, size, name=name); L_.rotation_euler = (t - p).to_track_quat('-Z', 'Y').to_euler(); return L_
 CHARS = []
 INK_ON = [True]; _INK = []
 def ink_mat():
@@ -370,7 +378,230 @@ def head_mat(skin, name):
     mx = N.new('ShaderNodeMixShader'); Lk(t.outputs['Alpha'], mx.inputs[0]); Lk(b1.outputs[0], mx.inputs[1]); Lk(b2.outputs[0], mx.inputs[2])
     Lk(mx.outputs[0], N['Material Output'].inputs['Surface']); return m, t
 
+
+def ell(name, r, loc, m, parent, scale=(1, 1, 1), rot=(0, 0, 0)):
+    return obj(name, sphere_mesh(r, 28), loc, rot, parent, m, scale=scale)
+def hair_v2(s, spec):
+    """smoother 'UGC-style' hair: overlapping ellipsoid clumps instead of boxes"""
+    h = spec.get('hair'); N = s.neck; n = s.name; hm = mat(spec.get('hairc', '#5a3a22'), 0.42, 0.5)
+    hl = mat(spec.get('hairc2', spec.get('hairc', '#5a3a22')), 0.38, 0.55)
+    if h in ('v2_messy', 'v2_bob', 'v2_long', 'v2_pigtails', 'v2_braids', 'v2_curly', 'v2_swoop'):
+        ell(n + '_hc', 0.74, (0, 0.06, 1.0), hm, N, (1.0, 1.0, 0.62))
+        ell(n + '_hb', 0.7, (0, 0.34, 0.66), hm, N, (0.98, 0.62, 0.95))
+    if h == 'v2_messy':
+        r = random.Random(len(n))
+        for i in range(9):
+            a = -1.3 + i * 0.32; ell(n + '_hm', 0.26, (math.sin(a) * 0.5, -0.38 + abs(a) * 0.08, 1.15 + r.uniform(-.05, .08)), hl if i % 2 else hm, N, (1, 1.2, 0.8), (r.uniform(-.4, .4), 0, a))
+    if h == 'v2_swoop':
+        ell(n + '_sw', 0.5, (-0.22, -0.45, 1.12), hl, N, (1.25, 0.7, 0.55), (0.3, 0, -0.35))
+    if h in ('v2_bob', 'v2_long'):
+        for x in (-0.66, 0.66): ell(n + '_side', 0.42, (x, 0.06, 0.55 if h == 'v2_bob' else 0.2), hm, N, (0.55, 1.15, 1.2 if h == 'v2_bob' else 2.0))
+        ell(n + '_fr', 0.45, (0, -0.5, 1.12), hl, N, (1.45, 0.5, 0.42))
+    if h == 'v2_long': ell(n + '_back', 0.6, (0, 0.5, 0.05), hm, N, (1.15, 0.6, 1.9))
+    if h in ('v2_pigtails', 'v2_braids'):
+        ell(n + '_fr', 0.45, (0, -0.5, 1.12), hl, N, (1.45, 0.5, 0.42))
+        for sx in (-1, 1):
+            for k in range(4 if h == 'v2_braids' else 1):
+                if h == 'v2_braids': ell(n + '_br', 0.2, (sx * 0.62, 0.32, 0.45 - k * 0.32), hm if k % 2 else hl, N, (1, 1, 1.15))
+                else: ell(n + '_pt', 0.3, (sx * 0.78, 0.25, 0.7), hm, N, (0.85, 0.85, 1.5), (0, sx * 0.4, 0))
+        if spec.get('bow'): part(n + '_bow', (0.5, 0.18, 0.28), (0.45, -0.25, 1.3), mat(spec['bow'], 0.45), N, bev=0.06)
+    if h == 'v2_curly':
+        r = random.Random(7)
+        for i in range(26):
+            a = r.uniform(0, 6.28); z = r.uniform(0.6, 1.35); rad = 0.62 if z < 1.2 else 0.4
+            ell(n + '_cu', 0.2, (math.sin(a) * rad, 0.1 + math.cos(a) * rad * 0.9, z), hm if i % 3 else hl, N)
+    if h == 'v2_spiky':
+        ell(n + '_hc', 0.72, (0, 0.06, 0.98), hm, N, (1.0, 1.0, 0.55))
+        for i in range(8):
+            a = -1.4 + i * 0.4; obj(n + '_spk', cone_mesh(0.26, 0, 0.75, 12), (math.sin(a) * 0.42, -0.1 + math.cos(a) * 0.3 * 0, 1.32), (0.5 - abs(a) * 0.1, math.sin(a) * 0.5, 0), N, hl if i % 2 else hm)
+    if h == 'v2_propeller':
+        cm = mat(spec.get('capc', '#e74c3c'), 0.4); ell(n + '_pc', 0.72, (0, 0.04, 1.0), cm, N, (1.0, 1.0, 0.6))
+        obj(n + '_ps', cyl_mesh(0.05, 0.35, 8, 0, False), (0, 0, 1.55), (0, 0, 0), N, mat('#7f8c8d', 0.3, metal=0.8))
+        pr = empty(n + '_prop', (0, 0, 1.73), N); s.prop = pr
+        for k in range(3): part(n + '_blade', (0.9, 0.16, 0.04), (0.42 * math.cos(k * 2.09), 0.42 * math.sin(k * 2.09), 0), mat(['#f1c40f', '#3498db', '#2ecc71'][k], 0.4), pr, rot=(0, 0, k * 2.09), bev=0.02)
+
+_HM = {}
+def hair_mat(hexc, hex2=None):
+    """Roblox-accessory-like hair plastic: soft sheen + subtle strand grooves"""
+    key = (hexc, hex2)
+    if key in _HM: return _HM[key]
+    m = D.materials.new('hair'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; b = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord'); wv = N.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'
+    wv.inputs['Scale'].default_value = 16.0; wv.inputs['Distortion'].default_value = 1.6; wv.inputs['Detail'].default_value = 1.5
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    cr = N.new('ShaderNodeValToRGB'); E = cr.color_ramp.elements; c1 = lin(hexc); c2 = lin(hex2 or hexc)
+    E[0].position = 0.25; E[0].color = (c1[0] * 0.86, c1[1] * 0.86, c1[2] * 0.86, 1); E[1].position = 0.75; E[1].color = (*c2, 1)
+    nt.links.new(wv.outputs['Fac'], cr.inputs['Fac'])
+    sp = N.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sp.inputs[0])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs[1].default_value = -0.35; mr.inputs[2].default_value = 0.45; nt.links.new(sp.outputs['Z'], mr.inputs[0])
+    hr = N.new('ShaderNodeValToRGB'); H = hr.color_ramp.elements; H[0].position = 0.25; H[0].color = (0, 0, 0, 1); H[1].position = 0.55; H[1].color = (0.07, 0.06, 0.05, 1)
+    e3 = hr.color_ramp.elements.new(0.8); e3.color = (0, 0, 0, 1); nt.links.new(mr.outputs[0], hr.inputs['Fac'])
+    ad = N.new('ShaderNodeVectorMath'); ad.operation = 'ADD'; nt.links.new(cr.outputs['Color'], ad.inputs[0]); nt.links.new(hr.outputs['Color'], ad.inputs[1])
+    nt.links.new(ad.outputs[0], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.32; b.inputs['Specular IOR Level'].default_value = 0.55
+    try: b.inputs['Coat Weight'].default_value = 0.25; b.inputs['Coat Roughness'].default_value = 0.3
+    except Exception: pass
+    _HM[key] = m; return m
+def lock(name, loc, rot, size, m, parent, verts=10):
+    """one pointed hair lock (teardrop): cone with flattened depth, tip pointing along local -z"""
+    o = obj(name, cone_mesh(0.5, 0.02, 1.0, verts), loc, rot, parent, m, scale=size)
+    return o
+def hair_r(s, spec):
+    h = spec.get('hair'); N = s.neck; n = s.name; hm = hair_mat(spec.get('hairc', '#5a3a22'), spec.get('hairc2'))
+    ell(n + '_rh', 0.75, (0, 0.04, 1.02), hm, N, (1.0, 1.04, 0.62))              # helmet top
+    ell(n + '_rb', 0.72, (0, 0.3, 0.72), hm, N, (1.0, 0.68, 0.86))               # back
+    def bangs(xs=(-0.36, 0.0, 0.36), z=1.1, ln=0.5):
+        for i, x in enumerate(xs): ell(n + '_bg', 0.5, (x, -0.55 + abs(x) * 0.12, z - abs(x) * 0.05), hm, N, (0.44, 0.24, ln), (0.28, 0, -x * 0.8))
+    def sides(z=0.8, ln=0.72):
+        for sx in (-1, 1): ell(n + '_sd', 0.5, (sx * 0.66, -0.04, z), hm, N, (0.3, 0.55, ln), (0, sx * 0.08, 0))
+    if h == 'r_short': bangs(z=1.12, ln=0.44); sides(0.86, 0.55)
+    elif h == 'r_swoop':
+        ell(n + '_sw', 0.5, (-0.1, -0.56, 1.1), hm, N, (1.15, 0.26, 0.4), (0.25, 0, -0.42)); sides(0.85, 0.55)
+    elif h == 'r_spiky':
+        bangs((-0.3, 0.05, 0.38), 1.12, 0.42)
+        for i in range(6):
+            a_ = -1.0 + i * 0.4; ell(n + '_sp', 0.5, (math.sin(a_) * 0.45, 0.05, 1.32), hm, N, (0.3, 0.3, 0.62), (-0.35, math.sin(a_) * 0.7, 0))
+    elif h in ('r_long', 'r_pigtails', 'r_bun', 'r_braid'):
+        bangs(z=1.12, ln=0.48); sides(0.62, 0.95)
+        if h == 'r_long': ell(n + '_lb', 0.6, (0, 0.42, 0.15), hm, N, (1.15, 0.55, 1.55))
+        if h == 'r_pigtails':
+            for sx in (-1, 1):
+                ell(n + '_pt', 0.5, (sx * 0.92, 0.22, 0.5), hm, N, (0.5, 0.5, 0.95), (0, sx * 0.3, 0))
+                if spec.get('bow'): obj(n + '_bw', sphere_mesh(0.13, 12), (sx * 0.8, 0.18, 0.98), (0, 0, 0), N, mat(spec['bow'], 0.4), scale=(1.7, 0.9, 1.1))
+        if h == 'r_bun': ell(n + '_bun', 0.34, (0, 0.28, 1.45), hm, N)
+        if h == 'r_braid':
+            for k in range(5): ell(n + '_brd', 0.2 - k * 0.015, (0, 0.62, 0.62 - k * 0.3), hm, N, (1, 0.9, 1.25))
+    elif h == 'r_curly':
+        r = random.Random(7)
+        for i in range(30):
+            a_ = r.uniform(0, 6.28); z = r.uniform(0.55, 1.35); front = math.cos(a_) < -0.3
+            if front and z < 1.02: z = 1.02 + r.uniform(0, 0.25)
+            rad = 0.66 if z < 1.15 else 0.45; ell(n + '_cu', 0.21, (math.sin(a_) * rad, 0.08 + math.cos(a_) * rad * 0.92, z), hm, N)
+
+def lock_mesh(L=1.0, bend=0.3, seg=14, rings=10):
+    """a Roblox-UGC-style hair lock: rounded root, tapered pointed tip hanging along -z, curving toward +y"""
+    key = ('lock2', round(L, 2), round(bend, 2))
+    if key in _MESH: return _MESH[key]
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    for v in bm.verts:
+        z = v.co.z
+        if z < 0:
+            t = -z; v.co.z = -t * L; sc = (1 - t) ** 0.6 * 0.62 + 0.38; v.co.x *= sc; v.co.y *= sc; v.co.y += bend * (t * L) ** 2
+        else: v.co.z *= 0.55
+    for f in bm.faces: f.smooth = True
+    me = D.meshes.new('lock'); bm.to_mesh(me); bm.free(); me.materials.append(None); _MESH[key] = me; return me
+def lk(n, N, m, a, z, R, L, w=0.17, d=0.11, tilt=0.18, bend=0.25, twist=0.0, up=False):
+    """place one lock around the head: a = angle around the head (0 = front/face), z = root height, R = radius"""
+    rot = (math.pi - tilt if up else tilt, 0, math.pi + a + twist)
+    return obj(n + '_lk', lock_mesh(L, bend), (math.sin(a) * R, -math.cos(a) * R + 0.04, z), rot, N, m, scale=(w, d, 1))
+def hair_u(s, spec):
+    """UGC-style layered hair built from many pointed locks over a scalp volume (our own designs in popular Roblox styles)"""
+    h = spec.get('hair'); N = s.neck; n = s.name; hm = hair_mat(spec.get('hairc', '#5a3a22'), spec.get('hairc2')); r = random.Random(sum(map(ord, n)))
+    J = lambda v: v * r.uniform(0.85, 1.15)
+    ell(n + '_rh', 0.8, (0, 0.04, 1.05), hm, N, (1.04, 1.06, 0.66)); ell(n + '_rb', 0.76, (0, 0.3, 0.72), hm, N, (1.06, 0.74, 0.9))
+    if h != 'u_spiky' and h != 'u_curly':
+        for sx in (-1, 1):
+            for i in range(3): lk(n, N, hm, sx * (0.95 + i * 0.22), 1.08, 0.7, J(0.5), 0.2, 0.13, 0.12, 0.25, r.uniform(-.2, .2))
+    def bangs(k=7, span=1.0, z=1.12, L=0.36, mid_extra=0.1, tilt=0.22):
+        for i in range(k):
+            a = (i / (k - 1) - 0.5) * span * 2; Lx = L + mid_extra * (1 - abs(a) / span)
+            lk(n, N, hm, a, z - abs(a) * 0.05, 0.67, J(Lx), J(0.24), 0.14, tilt, 0.18, r.uniform(-0.15, 0.15))
+    def ring(a0, a1, k, z, R, L, w=0.19, tilt=0.12, bend=0.3):
+        for i in range(k):
+            a = a0 + (a1 - a0) * (i + r.uniform(0.2, 0.8)) / k; lk(n, N, hm, a, z + r.uniform(-0.04, 0.04), R, J(L), J(w), 0.12, tilt, bend, r.uniform(-0.2, 0.2))
+    if h == 'u_messy':              # messy popular boy hair: wispy fringe to the brows, fluffy sides/back, a few flyaways
+        bangs(9, 1.1, 1.16, 0.36, 0.08); ring(1.1, 2.1, 4, 1.02, 0.68, 0.48); ring(-2.1, -1.1, 4, 1.02, 0.68, 0.48); ring(2.2, 4.1, 7, 1.0, 0.64, 0.62)
+    elif h == 'u_bacon':            # classic chunky short hair with a flipped fringe and streaks
+        for i in range(5):
+            a = (i / 4 - 0.5) * 1.6; lk(n, N, hm, a, 1.2, 0.6, 0.34, 0.24, 0.14, 2.6, -0.35, 0, up=False)
+        ring(1.2, 2.0, 2, 1.0, 0.68, 0.36, 0.24); ring(-2.0, -1.2, 2, 1.0, 0.68, 0.36, 0.24); ring(2.2, 4.1, 5, 1.0, 0.64, 0.45, 0.25)
+    elif h == 'u_spiky':            # spiked hair: upward spikes in rings
+        bangs(5, 0.8, 1.12, 0.26, 0.04)
+        for ringz, k, R in ((1.25, 9, 0.5), (1.42, 6, 0.28), (1.52, 2, 0.08)):
+            for i in range(k): a = i / k * 6.283; lk(n, N, hm, a, ringz, R, J(0.62), 0.16, 0.12, 0.45, 0.15, 0, up=True)
+    elif h == 'u_wolf':             # fluffy layered wolf cut / middle part
+        for sx in (-1, 1):
+            for i in range(4): lk(n, N, hm, sx * (0.12 + i * 0.22), 1.12, 0.63, J(0.42 + i * 0.05), 0.17, 0.11, 0.2, 0.3, sx * 0.5)
+        ring(1.0, 2.1, 5, 1.0, 0.7, 0.62); ring(-2.1, -1.0, 5, 1.0, 0.7, 0.62); ring(2.2, 4.1, 8, 0.98, 0.66, 0.75)
+    elif h in ('u_long', 'u_pigtails', 'u_buns', 'u_halfup'):   # popular girl hair families
+        bangs(8, 1.0, 1.16, 0.36, 0.06)
+        for sx in (-1, 1):                                  # face-framing strands
+            lk(n, N, hm, sx * 1.05, 0.98, 0.66, 0.85 if h != 'u_pigtails' else 0.6, 0.15, 0.1, 0.05, 0.12, 0)
+        if h in ('u_long', 'u_halfup'):
+            ring(1.25, 2.2, 4, 0.95, 0.68, 1.35, 0.2, 0.08, 0.2); ring(-2.2, -1.25, 4, 0.95, 0.68, 1.35, 0.2, 0.08, 0.2); ring(2.3, 4.0, 8, 0.92, 0.64, 1.55, 0.22, 0.1, 0.25)
+        else: ring(1.25, 2.2, 3, 1.0, 0.68, 0.5); ring(-2.2, -1.25, 3, 1.0, 0.68, 0.5); ring(2.3, 4.0, 6, 0.98, 0.64, 0.6)
+        if h == 'u_pigtails':
+            for sx in (-1, 1):
+                ell(n + '_tie', 0.12, (sx * 0.78, 0.2, 1.05), mat(spec.get('bow', '#ff4f9a'), 0.4), N)
+                for k_ in range(5): lk(n, N, hm, sx * (1.75 + r.uniform(-.25, .25)), 1.02 + r.uniform(-.05, .05), 0.86, J(1.15), 0.24, 0.2, 0.22, 0.18, r.uniform(-.4, .4))
+        if h in ('u_buns', 'u_halfup'):
+            for sx in ((-1, 1) if h == 'u_buns' else (0,)):
+                ell(n + '_bun', 0.3, (sx * 0.42, 0.22, 1.42), hm, N); ell(n + '_bt', 0.09, (sx * 0.42, 0.22, 1.2), mat(spec.get('bow', '#ff4f9a'), 0.4), N)
+    elif h == 'u_curly':
+        for i in range(34):
+            a_ = r.uniform(0, 6.28); z = r.uniform(0.55, 1.4); front = math.cos(a_) > 0.35
+            if front and z < 1.05: z = 1.05 + r.uniform(0, 0.25)
+            rad = 0.68 if z < 1.15 else 0.45; ell(n + '_cu', 0.2, (math.sin(a_) * rad, -math.cos(a_) * rad * 0.92 + 0.08, z), hm, N)
+
+import json as _json
+_GLBH = {}
+HAIR_DIR = '/home/claude/bl/hairs'; HAIR_COL = _json.load(open(HAIR_DIR + '/colors.json'))
+def hair_variant(key, vol=1.0, length=1.0, fringe=0.0, messy=0.0):
+    """our own hair editor: makes new styles from a base model (volume, longer/shorter, heavier fringe, messier ends)"""
+    vkey = (key, round(vol, 2), round(length, 2), round(fringe, 2), round(messy, 2))
+    if vkey in _GLBH: return _GLBH[vkey]
+    base = _GLBH[key]; me = base.copy(); r = random.Random(hash(vkey) & 0xffff)
+    zs = [v.co.z for v in me.vertices]; ztop = max(zs); zbot = min(zs)
+    for v in me.vertices:
+        x, y, z = v.co
+        k = (ztop - z) / max(1e-6, ztop - zbot)                       # 0 at the crown .. 1 at the lowest tips
+        x *= 1 + (vol - 1) * (0.5 + 0.5 * k); y *= 1 + (vol - 1) * (0.5 + 0.5 * k)
+        zc = ztop - 0.45 * (ztop - zbot)
+        if z < zc: z = zc + (z - zc) * length                           # longer / shorter hanging parts
+        if fringe and y < -0.18 and z < 0.3: z -= fringe * (0.3 - z) * 0.6 * min(1, (-y - 0.18) * 6)
+        v.co = (x, y, z)
+    me.update(); _GLBH[vkey] = me; return me
+def glb_hair(s, key, hexc=None, var=None):
+    """our own sculpted hair models (built Dec 7, used in the In-This-Town episodes): import once, link per character"""
+    if key not in _GLBH:
+        before = set(D.objects); bpy.ops.import_scene.gltf(filepath=f'{HAIR_DIR}/{key}.glb')
+        new = [o for o in D.objects if o not in before]; h = [o for o in new if o.type == 'MESH'][0]
+        mw = h.matrix_world.copy(); h.parent = None; h.matrix_world = mw
+        bpy.context.view_layer.objects.active = h; h.select_set(True); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True); h.select_set(False)
+        for p_ in h.data.polygons: p_.use_smooth = True
+        me = h.data; me.materials.clear(); me.materials.append(None)
+        for o in new: D.objects.remove(o)
+        _GLBH[key] = me
+    col = hexc or '#%02x%02x%02x' % tuple(int(c * 255) for c in HAIR_COL[key])
+    m = _M.get(('glbhair2', col))
+    if m is None:
+        m = D.materials.new('hair_' + col); m.use_nodes = True; nt = m.node_tree; N_ = nt.nodes; L_ = nt.links.new; b = N_['Principled BSDF']
+        c = lin(col); dark = tuple(x * 0.45 for x in c); lite = tuple(min(1.0, x * 1.5 + 0.04) for x in c)
+        tc = N_.new('ShaderNodeTexCoord'); sp = N_.new('ShaderNodeSeparateXYZ'); L_(tc.outputs['Object'], sp.inputs[0])
+        wv = N_.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'X'; wv.inputs['Scale'].default_value = 22; wv.inputs['Distortion'].default_value = 2.5; wv.inputs['Detail'].default_value = 2
+        L_(tc.outputs['Object'], wv.inputs['Vector'])
+        st = N_.new('ShaderNodeValToRGB'); E = st.color_ramp.elements; E[0].position = 0.3; E[0].color = (*tuple(x * 0.8 for x in c), 1); E[1].position = 0.7; E[1].color = (*c, 1); L_(wv.outputs['Fac'], st.inputs['Fac'])
+        # root-to-crown shading: darker underneath / at the nape, glossy highlight ring near the crown
+        mr = N_.new('ShaderNodeMapRange'); mr.inputs[1].default_value = -0.2; mr.inputs[2].default_value = 0.6; L_(sp.outputs['Z'], mr.inputs[0])
+        gr = N_.new('ShaderNodeValToRGB'); G = gr.color_ramp.elements; G[0].position = 0.0; G[0].color = (*dark, 1); G[1].position = 0.55; G[1].color = (1, 1, 1, 1)
+        g3 = gr.color_ramp.elements.new(0.78); g3.color = (*[1.35] * 3, 1); g4 = gr.color_ramp.elements.new(0.9); g4.color = (1, 1, 1, 1); L_(mr.outputs[0], gr.inputs['Fac'])
+        mu = N_.new('ShaderNodeVectorMath'); mu.operation = 'MULTIPLY'; L_(st.outputs['Color'], mu.inputs[0]); L_(gr.outputs['Color'], mu.inputs[1])
+        ao = N_.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.25; L_(mu.outputs[0], ao.inputs['Color'])
+        L_(ao.outputs['Color'], b.inputs['Base Color'])
+        b.inputs['Roughness'].default_value = 0.3; b.inputs['Specular IOR Level'].default_value = 0.6
+        try: b.inputs['Coat Weight'].default_value = 0.35; b.inputs['Coat Roughness'].default_value = 0.12; b.inputs['Sheen Weight'].default_value = 0.3; b.inputs['Sheen Tint'].default_value = (*lite, 1)
+        except Exception: pass
+        _M[('glbhair2', col)] = m
+    k = 0.62 / 0.3125
+    sc = (0.9 * k, 0.9 * k, 0.62 * k) if key == 'gpa' else (k, k, k)
+    me_ = hair_variant(key, **var) if var else _GLBH[key]
+    return obj(s.name + '_ghair', me_, (0, 0, 0.62 + (0.2 if key == 'gpa' else 0)), (0, 0, 0), s.neck, m, scale=sc)
+
 def hair(s, spec):
+    if str(spec.get('hair', '')).startswith('glb:'): glb_hair(s, spec['hair'][4:], spec.get('hairc'), spec.get('hairvar')); return
+    if str(spec.get('hair', '')).startswith('u_'): hair_u(s, spec)
+    if str(spec.get('hair', '')).startswith('v2_'): hair_v2(s, spec)
+    if str(spec.get('hair', '')).startswith('r_'): hair_r(s, spec)
     h = spec.get('hair'); hc = mat(spec.get('hairc', '#5a3a22'), 0.55, 0.25); N = s.neck; n = s.name
     if h in ('short', 'pigtails', 'long', 'bun', 'spiky'):
         part(n + '_hcap', (1.36, 1.36, 0.42), (0, 0.04, 1.2), hc, N, bev=0.18, seg=3)
