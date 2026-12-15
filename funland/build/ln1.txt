@@ -1,0 +1,28 @@
+[aist#0:0/pcm_s16le @ 0x55931435d140] Guessed Channel Layout: mono
+Input #0, wav, from 'build/mix.wav':
+  Duration: 00:01:15.19, bitrate: 705 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, 1 channels, s16, 705 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf60.16.100
+  Stream #0:0: Audio: pcm_s16le, 192000 Hz, mono, s16, 3072 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 pcm_s16le
+size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    size=N/A time=00:00:21.90 bitrate=N/A speed=41.6x    size=N/A time=00:00:44.70 bitrate=N/A speed=43.5x    size=N/A time=00:01:10.70 bitrate=N/A speed=46.3x    [out#0/null @ 0x559314336700] video:0kB audio:28196kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:01:12.30 bitrate=N/A speed=41.6x    
+[Parsed_loudnorm_0 @ 0x559314366ec0] 
+{
+	"input_i" : "-18.28",
+	"input_tp" : "-0.26",
+	"input_lra" : "3.30",
+	"input_thresh" : "-28.42",
+	"output_i" : "-15.06",
+	"output_tp" : "-1.20",
+	"output_lra" : "2.90",
+	"output_thresh" : "-25.14",
+	"normalization_type" : "dynamic",
+	"target_offset" : "1.06"
+}

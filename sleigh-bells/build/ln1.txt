@@ -1,0 +1,28 @@
+[aist#0:0/pcm_s16le @ 0x564467146140] Guessed Channel Layout: stereo
+Input #0, wav, from 'build/mix.wav':
+  Duration: 00:00:45.81, bitrate: 1411 kb/s
+  Stream #0:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 44100 Hz, 2 channels, s16, 1411 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s16le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf60.16.100
+  Stream #0:0: Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 pcm_s16le
+size=       0kB time=00:00:00.00 bitrate=N/A speed=   0x    size=N/A time=00:00:15.00 bitrate=N/A speed=28.5x    size=N/A time=00:00:31.00 bitrate=N/A speed=30.2x    [out#0/null @ 0x56446711f700] video:0kB audio:34358kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+size=N/A time=00:00:43.00 bitrate=N/A speed=29.4x    
+[Parsed_loudnorm_0 @ 0x56446714fec0] 
+{
+	"input_i" : "-16.89",
+	"input_tp" : "-0.26",
+	"input_lra" : "4.50",
+	"input_thresh" : "-27.64",
+	"output_i" : "-14.42",
+	"output_tp" : "-1.20",
+	"output_lra" : "3.20",
+	"output_thresh" : "-24.95",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.42"
+}
