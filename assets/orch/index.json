@@ -1,0 +1,2850 @@
+{
+ "vln_sus": [
+  {
+   "file": "vln_sus/057_v1_rr1.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.5,
+   "rms": 0.006,
+   "len": 10.95,
+   "src": "VlnEns_susVib_A2_v1.wav"
+  },
+  {
+   "file": "vln_sus/057_v2_rr1.flac",
+   "midi": 57,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.2,
+   "rms": 0.0221,
+   "len": 12.45,
+   "src": "VlnEns_susVib_A2_v2.wav"
+  },
+  {
+   "file": "vln_sus/069_v1_rr1.flac",
+   "midi": 69,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.7,
+   "rms": 0.0086,
+   "len": 10.48,
+   "src": "VlnEns_susVib_A3_v1.wav"
+  },
+  {
+   "file": "vln_sus/069_v2_rr1.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.3,
+   "rms": 0.0264,
+   "len": 9.38,
+   "src": "VlnEns_susVib_A3_v2.wav"
+  },
+  {
+   "file": "vln_sus/059_v1_rr1.flac",
+   "midi": 59,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.2,
+   "rms": 0.0039,
+   "len": 12.95,
+   "src": "VlnEns_susVib_B2_v1.wav"
+  },
+  {
+   "file": "vln_sus/059_v2_rr1.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0213,
+   "len": 13.28,
+   "src": "VlnEns_susVib_B2_v2.wav"
+  },
+  {
+   "file": "vln_sus/083_v1_rr1.flac",
+   "midi": 83,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.4,
+   "rms": 0.0042,
+   "len": 11.49,
+   "src": "VlnEns_susVib_B4_v1.wav"
+  },
+  {
+   "file": "vln_sus/083_v2_rr1.flac",
+   "midi": 83,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0225,
+   "len": 10.7,
+   "src": "VlnEns_susVib_B4_v2.wav"
+  },
+  {
+   "file": "vln_sus/072_v1_rr1.flac",
+   "midi": 72,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.6,
+   "rms": 0.0153,
+   "len": 11.54,
+   "src": "VlnEns_susVib_C4_v1.wav"
+  },
+  {
+   "file": "vln_sus/072_v2_rr1.flac",
+   "midi": 72,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.3,
+   "rms": 0.0489,
+   "len": 11.35,
+   "src": "VlnEns_susVib_C4_v2.wav"
+  },
+  {
+   "file": "vln_sus/062_v1_rr1.flac",
+   "midi": 62,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0055,
+   "len": 11.43,
+   "src": "VlnEns_susVib_D3_v1.wav"
+  },
+  {
+   "file": "vln_sus/062_v2_rr1.flac",
+   "midi": 62,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.7,
+   "rms": 0.0188,
+   "len": 12.97,
+   "src": "VlnEns_susVib_D3_v2.wav"
+  },
+  {
+   "file": "vln_sus/086_v1_rr1.flac",
+   "midi": 86,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.6,
+   "rms": 0.0097,
+   "len": 11.85,
+   "src": "VlnEns_susVib_D5_v1.wav"
+  },
+  {
+   "file": "vln_sus/086_v2_rr1.flac",
+   "midi": 86,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.6,
+   "rms": 0.0354,
+   "len": 10.79,
+   "src": "VlnEns_susVib_D5_v2.wav"
+  },
+  {
+   "file": "vln_sus/076_v1_rr1.flac",
+   "midi": 76,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.9,
+   "rms": 0.0055,
+   "len": 13.05,
+   "src": "VlnEns_susVib_E4_v1.wav"
+  },
+  {
+   "file": "vln_sus/076_v2_rr1.flac",
+   "midi": 76,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.6,
+   "rms": 0.0206,
+   "len": 9.48,
+   "src": "VlnEns_susVib_E4_v2.wav"
+  },
+  {
+   "file": "vln_sus/066_v1_rr1.flac",
+   "midi": 66,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.2,
+   "rms": 0.0086,
+   "len": 8.81,
+   "src": "VlnEns_susVib_F#3_v1.wav"
+  },
+  {
+   "file": "vln_sus/066_v2_rr1.flac",
+   "midi": 66,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.0,
+   "rms": 0.0195,
+   "len": 9.65,
+   "src": "VlnEns_susVib_F#3_v2.wav"
+  },
+  {
+   "file": "vln_sus/055_v1_rr1.flac",
+   "midi": 55,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.0,
+   "rms": 0.0046,
+   "len": 13.06,
+   "src": "VlnEns_susVib_G2_v1.wav"
+  },
+  {
+   "file": "vln_sus/055_v2_rr1.flac",
+   "midi": 55,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0173,
+   "len": 14.65,
+   "src": "VlnEns_susVib_G2_v2.wav"
+  },
+  {
+   "file": "vln_sus/079_v1_rr1.flac",
+   "midi": 79,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.6,
+   "rms": 0.0068,
+   "len": 13.03,
+   "src": "VlnEns_susVib_G4_v1.wav"
+  },
+  {
+   "file": "vln_sus/079_v2_rr1.flac",
+   "midi": 79,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.3,
+   "rms": 0.0262,
+   "len": 12.07,
+   "src": "VlnEns_susVib_G4_v2.wav"
+  }
+ ],
+ "vla_sus": [
+  {
+   "file": "vla_sus/069_v1_rr1.flac",
+   "midi": 69,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.0,
+   "rms": 0.0131,
+   "len": 9.28,
+   "src": "ViolaEns_susvib_A3_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/069_v2_rr1.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.1,
+   "rms": 0.1309,
+   "len": 10.75,
+   "src": "ViolaEns_susvib_A3_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/059_v1_rr1.flac",
+   "midi": 59,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.7,
+   "rms": 0.0071,
+   "len": 10.75,
+   "src": "ViolaEns_susvib_B2_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/059_v2_rr1.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.0828,
+   "len": 12.03,
+   "src": "ViolaEns_susvib_B2_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/083_v1_rr1.flac",
+   "midi": 83,
+   "layer": 1,
+   "rr": 1,
+   "cents": 4.3,
+   "rms": 0.0048,
+   "len": 8.22,
+   "src": "ViolaEns_susvib_B4_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/083_v2_rr1.flac",
+   "midi": 83,
+   "layer": 2,
+   "rr": 1,
+   "cents": 3.8,
+   "rms": 0.0501,
+   "len": 10.85,
+   "src": "ViolaEns_susvib_B4_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/048_v1_rr1.flac",
+   "midi": 48,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.4,
+   "rms": 0.0088,
+   "len": 9.93,
+   "src": "ViolaEns_susvib_C2_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/048_v2_rr1.flac",
+   "midi": 48,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0702,
+   "len": 11.94,
+   "src": "ViolaEns_susvib_C2_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/072_v1_rr1.flac",
+   "midi": 72,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.9,
+   "rms": 0.0108,
+   "len": 8.58,
+   "src": "ViolaEns_susvib_C4_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/072_v2_rr1.flac",
+   "midi": 72,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.8,
+   "rms": 0.0682,
+   "len": 10.98,
+   "src": "ViolaEns_susvib_C4_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/050_v1_rr1.flac",
+   "midi": 50,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.9,
+   "rms": 0.0089,
+   "len": 8.89,
+   "src": "ViolaEns_susvib_D2_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/050_v2_rr1.flac",
+   "midi": 50,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.0,
+   "rms": 0.0764,
+   "len": 11.47,
+   "src": "ViolaEns_susvib_D2_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/062_v1_rr1.flac",
+   "midi": 62,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.5,
+   "rms": 0.0073,
+   "len": 10.36,
+   "src": "ViolaEns_susvib_D3_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/062_v2_rr1.flac",
+   "midi": 62,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.8,
+   "rms": 0.079,
+   "len": 13.4,
+   "src": "ViolaEns_susvib_D3_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/086_v1_rr1.flac",
+   "midi": 86,
+   "layer": 1,
+   "rr": 1,
+   "cents": 2.1,
+   "rms": 0.0083,
+   "len": 7.74,
+   "src": "ViolaEns_susvib_D5_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/086_v2_rr1.flac",
+   "midi": 86,
+   "layer": 2,
+   "rr": 1,
+   "cents": 4.1,
+   "rms": 0.0634,
+   "len": 9.93,
+   "src": "ViolaEns_susvib_D5_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/052_v1_rr1.flac",
+   "midi": 52,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.2,
+   "rms": 0.0075,
+   "len": 9.43,
+   "src": "ViolaEns_susvib_E2_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/052_v2_rr1.flac",
+   "midi": 52,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.0,
+   "rms": 0.0627,
+   "len": 11.28,
+   "src": "ViolaEns_susvib_E2_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/076_v1_rr1.flac",
+   "midi": 76,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.8,
+   "rms": 0.0083,
+   "len": 7.65,
+   "src": "ViolaEns_susvib_E4_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/076_v2_rr1.flac",
+   "midi": 76,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.0,
+   "rms": 0.0626,
+   "len": 9.53,
+   "src": "ViolaEns_susvib_E4_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/065_v1_rr1.flac",
+   "midi": 65,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.6,
+   "rms": 0.0093,
+   "len": 9.26,
+   "src": "ViolaEns_susvib_F3_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/065_v2_rr1.flac",
+   "midi": 65,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.2,
+   "rms": 0.0645,
+   "len": 13.04,
+   "src": "ViolaEns_susvib_F3_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/055_v1_rr1.flac",
+   "midi": 55,
+   "layer": 1,
+   "rr": 1,
+   "cents": 2.9,
+   "rms": 0.0065,
+   "len": 7.44,
+   "src": "ViolaEns_susvib_G2_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/055_v2_rr1.flac",
+   "midi": 55,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.7,
+   "rms": 0.0728,
+   "len": 13.17,
+   "src": "ViolaEns_susvib_G2_v2_1.wav"
+  },
+  {
+   "file": "vla_sus/079_v1_rr1.flac",
+   "midi": 79,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.5,
+   "rms": 0.0152,
+   "len": 9.57,
+   "src": "ViolaEns_susvib_G4_v1_1.wav"
+  },
+  {
+   "file": "vla_sus/079_v2_rr1.flac",
+   "midi": 79,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.6,
+   "rms": 0.0753,
+   "len": 11.45,
+   "src": "ViolaEns_susvib_G4_v2_1.wav"
+  }
+ ],
+ "vc_sus": [
+  {
+   "file": "vc_sus/057_v1_rr1.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.4,
+   "rms": 0.0177,
+   "len": 8.67,
+   "src": "susvib_A2_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/057_v3_rr1.flac",
+   "midi": 57,
+   "layer": 3,
+   "rr": 1,
+   "cents": -1.6,
+   "rms": 0.0835,
+   "len": 11.65,
+   "src": "susvib_A2_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/047_v1_rr1.flac",
+   "midi": 47,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.0,
+   "rms": 0.0326,
+   "len": 8.88,
+   "src": "susvib_B1_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/047_v3_rr1.flac",
+   "midi": 47,
+   "layer": 3,
+   "rr": 1,
+   "cents": -0.1,
+   "rms": 0.1665,
+   "len": 12.75,
+   "src": "susvib_B1_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/071_v1_rr1.flac",
+   "midi": 71,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.3,
+   "rms": 0.0102,
+   "len": 6.03,
+   "src": "susvib_B3_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/071_v3_rr1.flac",
+   "midi": 71,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.2,
+   "rms": 0.0636,
+   "len": 10.83,
+   "src": "susvib_B3_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/036_v1_rr1.flac",
+   "midi": 36,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.1,
+   "rms": 0.0185,
+   "len": 8.35,
+   "src": "susvib_C1_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/036_v3_rr1.flac",
+   "midi": 36,
+   "layer": 3,
+   "rr": 1,
+   "cents": 0.5,
+   "rms": 0.1006,
+   "len": 11.67,
+   "src": "susvib_C1_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/060_v1_rr1.flac",
+   "midi": 60,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.0,
+   "rms": 0.0168,
+   "len": 8.91,
+   "src": "susvib_C3_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/060_v3_rr1.flac",
+   "midi": 60,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.1001,
+   "len": 10.85,
+   "src": "susvib_C3_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/050_v1_rr1.flac",
+   "midi": 50,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.4,
+   "rms": 0.0169,
+   "len": 9.37,
+   "src": "susvib_D2_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/050_v3_rr1.flac",
+   "midi": 50,
+   "layer": 3,
+   "rr": 1,
+   "cents": -2.1,
+   "rms": 0.1482,
+   "len": 12.44,
+   "src": "susvib_D2_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/074_v1_rr1.flac",
+   "midi": 74,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.0,
+   "rms": 0.009,
+   "len": 7.61,
+   "src": "susvib_D4_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/074_v3_rr1.flac",
+   "midi": 74,
+   "layer": 3,
+   "rr": 1,
+   "cents": 4.6,
+   "rms": 0.0638,
+   "len": 9.94,
+   "src": "susvib_D4_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/040_v1_rr1.flac",
+   "midi": 40,
+   "layer": 1,
+   "rr": 1,
+   "cents": -2.0,
+   "rms": 0.0106,
+   "len": 9.18,
+   "src": "susvib_E1_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/040_v1_rr2.flac",
+   "midi": 40,
+   "layer": 1,
+   "rr": 2,
+   "cents": 2.4,
+   "rms": 0.0099,
+   "len": 8.88,
+   "src": "susvib_E1_v1_2.wav"
+  },
+  {
+   "file": "vc_sus/040_v3_rr1.flac",
+   "midi": 40,
+   "layer": 3,
+   "rr": 1,
+   "cents": -6.5,
+   "rms": 0.1116,
+   "len": 11.35,
+   "src": "susvib_E1_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/064_v1_rr1.flac",
+   "midi": 64,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.0,
+   "rms": 0.0173,
+   "len": 8.87,
+   "src": "susvib_E3_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/064_v3_rr1.flac",
+   "midi": 64,
+   "layer": 3,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.1208,
+   "len": 11.69,
+   "src": "susvib_E3_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/053_v1_rr1.flac",
+   "midi": 53,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.0141,
+   "len": 7.98,
+   "src": "susvib_F2_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/053_v3_rr1.flac",
+   "midi": 53,
+   "layer": 3,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0838,
+   "len": 11.57,
+   "src": "susvib_F2_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/077_v1_rr1.flac",
+   "midi": 77,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.8,
+   "rms": 0.0107,
+   "len": 7.02,
+   "src": "susvib_F4_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/077_v3_rr1.flac",
+   "midi": 77,
+   "layer": 3,
+   "rr": 1,
+   "cents": -2.7,
+   "rms": 0.0582,
+   "len": 9.84,
+   "src": "susvib_F4_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/043_v1_rr1.flac",
+   "midi": 43,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.6,
+   "rms": 0.0315,
+   "len": 7.95,
+   "src": "susvib_G1_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/043_v3_rr1.flac",
+   "midi": 43,
+   "layer": 3,
+   "rr": 1,
+   "cents": 2.2,
+   "rms": 0.1579,
+   "len": 12.24,
+   "src": "susvib_G1_v3_1.wav"
+  },
+  {
+   "file": "vc_sus/067_v1_rr1.flac",
+   "midi": 67,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.4,
+   "rms": 0.016,
+   "len": 8.8,
+   "src": "susvib_G3_v1_1.wav"
+  },
+  {
+   "file": "vc_sus/067_v3_rr1.flac",
+   "midi": 67,
+   "layer": 3,
+   "rr": 1,
+   "cents": 0.8,
+   "rms": 0.0961,
+   "len": 12.61,
+   "src": "susvib_G3_v3_1.wav"
+  }
+ ],
+ "cb_sus": [
+  {
+   "file": "cb_sus/034_v1_rr1.flac",
+   "midi": 34,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.7,
+   "rms": 0.0163,
+   "len": 7.38,
+   "src": "BKCtbss_SusVib_A#0_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/034_v3_rr1.flac",
+   "midi": 34,
+   "layer": 3,
+   "rr": 1,
+   "cents": 2.2,
+   "rms": 0.0522,
+   "len": 12.23,
+   "src": "BKCtbss_SusVib_A#0_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/045_v1_rr1.flac",
+   "midi": 45,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.0,
+   "rms": 0.0293,
+   "len": 11.52,
+   "src": "BKCtbss_SusVib_A1_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/045_v3_rr1.flac",
+   "midi": 45,
+   "layer": 3,
+   "rr": 1,
+   "cents": 2.7,
+   "rms": 0.0853,
+   "len": 10.96,
+   "src": "BKCtbss_SusVib_A1_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/059_v1_rr1.flac",
+   "midi": 59,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.015,
+   "len": 6.91,
+   "src": "BKCtbss_SusVib_B2_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/059_v3_rr1.flac",
+   "midi": 59,
+   "layer": 3,
+   "rr": 1,
+   "cents": 0.0,
+   "rms": 0.0754,
+   "len": 8.99,
+   "src": "BKCtbss_SusVib_B2_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/049_v1_rr1.flac",
+   "midi": 49,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.9,
+   "rms": 0.008,
+   "len": 7.59,
+   "src": "BKCtbss_SusVib_C#2_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/049_v3_rr1.flac",
+   "midi": 49,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.2,
+   "rms": 0.0187,
+   "len": 10.41,
+   "src": "BKCtbss_SusVib_C#2_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/036_v1_rr1.flac",
+   "midi": 36,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0118,
+   "len": 10.35,
+   "src": "BKCtbss_SusVib_C1_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/036_v3_rr1.flac",
+   "midi": 36,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.7,
+   "rms": 0.0447,
+   "len": 13.92,
+   "src": "BKCtbss_SusVib_C1_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/038_v1_rr1.flac",
+   "midi": 38,
+   "layer": 1,
+   "rr": 1,
+   "cents": -3.3,
+   "rms": 0.0049,
+   "len": 17.0,
+   "src": "BKCtbss_SusVib_D1_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/038_v3_rr1.flac",
+   "midi": 38,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.03,
+   "len": 13.38,
+   "src": "BKCtbss_SusVib_D1_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/040_v1_rr1.flac",
+   "midi": 40,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.4,
+   "rms": 0.0025,
+   "len": 13.6,
+   "src": "BKCtbss_SusVib_E1_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/040_v3_rr1.flac",
+   "midi": 40,
+   "layer": 3,
+   "rr": 1,
+   "cents": 2.7,
+   "rms": 0.016,
+   "len": 11.21,
+   "src": "BKCtbss_SusVib_E1_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/052_v1_rr1.flac",
+   "midi": 52,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.0,
+   "rms": 0.009,
+   "len": 8.48,
+   "src": "BKCtbss_SusVib_E2_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/052_v3_rr1.flac",
+   "midi": 52,
+   "layer": 3,
+   "rr": 1,
+   "cents": 0.4,
+   "rms": 0.0184,
+   "len": 10.19,
+   "src": "BKCtbss_SusVib_E2_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/030_v1_rr1.flac",
+   "midi": 30,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0052,
+   "len": 9.05,
+   "src": "BKCtbss_SusVib_F#0_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/030_v3_rr1.flac",
+   "midi": 30,
+   "layer": 3,
+   "rr": 1,
+   "cents": -0.3,
+   "rms": 0.026,
+   "len": 12.14,
+   "src": "BKCtbss_SusVib_F#0_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/042_v1_rr1.flac",
+   "midi": 42,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.0052,
+   "len": 6.45,
+   "src": "BKCtbss_SusVib_F#1_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/042_v3_rr1.flac",
+   "midi": 42,
+   "layer": 3,
+   "rr": 1,
+   "cents": -1.3,
+   "rms": 0.0208,
+   "len": 9.58,
+   "src": "BKCtbss_SusVib_F#1_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/044_v1_rr1.flac",
+   "midi": 44,
+   "layer": 1,
+   "rr": 1,
+   "cents": 2.0,
+   "rms": 0.0138,
+   "len": 7.02,
+   "src": "BKCtbss_SusVib_G#1_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/044_v3_rr1.flac",
+   "midi": 44,
+   "layer": 3,
+   "rr": 1,
+   "cents": 3.1,
+   "rms": 0.0995,
+   "len": 9.79,
+   "src": "BKCtbss_SusVib_G#1_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/056_v1_rr1.flac",
+   "midi": 56,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.5,
+   "rms": 0.0129,
+   "len": 7.38,
+   "src": "BKCtbss_SusVib_G#2_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/056_v3_rr1.flac",
+   "midi": 56,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.0342,
+   "len": 9.95,
+   "src": "BKCtbss_SusVib_G#2_v3_rr1.wav"
+  },
+  {
+   "file": "cb_sus/031_v1_rr1.flac",
+   "midi": 31,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.8,
+   "rms": 0.0026,
+   "len": 8.93,
+   "src": "BKCtbss_SusVib_G0_v1_rr1.wav"
+  },
+  {
+   "file": "cb_sus/031_v3_rr1.flac",
+   "midi": 31,
+   "layer": 3,
+   "rr": 1,
+   "cents": -0.5,
+   "rms": 0.0134,
+   "len": 10.92,
+   "src": "BKCtbss_SusVib_G0_v3_rr1.wav"
+  }
+ ],
+ "vln_trem": [
+  {
+   "file": "vln_trem/057_v1_rr1.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.1,
+   "rms": 0.0028,
+   "len": 11.12,
+   "src": "VlnEns_Trem_A2_v1.wav"
+  },
+  {
+   "file": "vln_trem/057_v2_rr1.flac",
+   "midi": 57,
+   "layer": 2,
+   "rr": 1,
+   "cents": -4.7,
+   "rms": 0.0457,
+   "len": 8.47,
+   "src": "VlnEns_Trem_A2_v2.wav"
+  },
+  {
+   "file": "vln_trem/069_v1_rr1.flac",
+   "midi": 69,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0078,
+   "len": 9.57,
+   "src": "VlnEns_Trem_A3_v1.wav"
+  },
+  {
+   "file": "vln_trem/069_v2_rr1.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 1,
+   "cents": -1.1,
+   "rms": 0.0751,
+   "len": 8.27,
+   "src": "VlnEns_Trem_A3_v2.wav"
+  },
+  {
+   "file": "vln_trem/059_v1_rr1.flac",
+   "midi": 59,
+   "layer": 1,
+   "rr": 1,
+   "cents": 2.6,
+   "rms": 0.0063,
+   "len": 9.89,
+   "src": "VlnEns_Trem_B2_v1.wav"
+  },
+  {
+   "file": "vln_trem/059_v2_rr1.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 1,
+   "cents": -6.1,
+   "rms": 0.046,
+   "len": 9.43,
+   "src": "VlnEns_Trem_B2_v2.wav"
+  },
+  {
+   "file": "vln_trem/083_v1_rr1.flac",
+   "midi": 83,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.6,
+   "rms": 0.007,
+   "len": 9.3,
+   "src": "VlnEns_Trem_B4_v1.wav"
+  },
+  {
+   "file": "vln_trem/083_v2_rr1.flac",
+   "midi": 83,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0826,
+   "len": 7.34,
+   "src": "VlnEns_Trem_B4_v2.wav"
+  },
+  {
+   "file": "vln_trem/072_v1_rr1.flac",
+   "midi": 72,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.0,
+   "rms": 0.0092,
+   "len": 9.22,
+   "src": "VlnEns_Trem_C4_v1.wav"
+  },
+  {
+   "file": "vln_trem/072_v2_rr1.flac",
+   "midi": 72,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0647,
+   "len": 7.96,
+   "src": "VlnEns_Trem_C4_v2.wav"
+  },
+  {
+   "file": "vln_trem/062_v1_rr1.flac",
+   "midi": 62,
+   "layer": 1,
+   "rr": 1,
+   "cents": -9.9,
+   "rms": 0.0061,
+   "len": 13.04,
+   "src": "VlnEns_Trem_D3_v1.wav"
+  },
+  {
+   "file": "vln_trem/062_v2_rr1.flac",
+   "midi": 62,
+   "layer": 2,
+   "rr": 1,
+   "cents": -6.1,
+   "rms": 0.0546,
+   "len": 9.87,
+   "src": "VlnEns_Trem_D3_v2.wav"
+  },
+  {
+   "file": "vln_trem/086_v1_rr1.flac",
+   "midi": 86,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.7,
+   "rms": 0.011,
+   "len": 7.84,
+   "src": "VlnEns_Trem_D5_v1.wav"
+  },
+  {
+   "file": "vln_trem/086_v2_rr1.flac",
+   "midi": 86,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.9,
+   "rms": 0.0758,
+   "len": 8.79,
+   "src": "VlnEns_Trem_D5_v2.wav"
+  },
+  {
+   "file": "vln_trem/076_v1_rr1.flac",
+   "midi": 76,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0056,
+   "len": 8.72,
+   "src": "VlnEns_Trem_E4_v1.wav"
+  },
+  {
+   "file": "vln_trem/076_v2_rr1.flac",
+   "midi": 76,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.3,
+   "rms": 0.0514,
+   "len": 7.83,
+   "src": "VlnEns_Trem_E4_v2.wav"
+  },
+  {
+   "file": "vln_trem/066_v1_rr1.flac",
+   "midi": 66,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.5,
+   "rms": 0.0074,
+   "len": 10.33,
+   "src": "VlnEns_Trem_F#3_v1.wav"
+  },
+  {
+   "file": "vln_trem/055_v1_rr1.flac",
+   "midi": 55,
+   "layer": 1,
+   "rr": 1,
+   "cents": -5.3,
+   "rms": 0.0023,
+   "len": 10.87,
+   "src": "VlnEns_Trem_G2_v1.wav"
+  },
+  {
+   "file": "vln_trem/055_v2_rr1.flac",
+   "midi": 55,
+   "layer": 2,
+   "rr": 1,
+   "cents": -15.9,
+   "rms": 0.0432,
+   "len": 10.12,
+   "src": "VlnEns_Trem_G2_v2.wav"
+  },
+  {
+   "file": "vln_trem/079_v1_rr1.flac",
+   "midi": 79,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.2,
+   "rms": 0.0082,
+   "len": 9.58,
+   "src": "VlnEns_Trem_G4_v1.wav"
+  },
+  {
+   "file": "vln_trem/079_v2_rr1.flac",
+   "midi": 79,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.0696,
+   "len": 7.96,
+   "src": "VlnEns_Trem_G4_v2.wav"
+  }
+ ],
+ "vc_trem": [
+  {
+   "file": "vc_trem/057_v1_rr1.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 1,
+   "cents": -6.9,
+   "rms": 0.003,
+   "len": 7.39,
+   "src": "trem_A2_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/057_v2_rr1.flac",
+   "midi": 57,
+   "layer": 2,
+   "rr": 1,
+   "cents": -1.0,
+   "rms": 0.0924,
+   "len": 7.94,
+   "src": "trem_A2_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/047_v1_rr1.flac",
+   "midi": 47,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.2,
+   "rms": 0.0035,
+   "len": 7.57,
+   "src": "trem_B1_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/059_v2_rr1.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 1,
+   "cents": 155.0,
+   "rms": 0.0992,
+   "len": 6.37,
+   "src": "trem_B2_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/071_v1_rr1.flac",
+   "midi": 71,
+   "layer": 1,
+   "rr": 1,
+   "cents": -1.1,
+   "rms": 0.002,
+   "len": 7.63,
+   "src": "trem_B3_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/071_v2_rr1.flac",
+   "midi": 71,
+   "layer": 2,
+   "rr": 1,
+   "cents": -4.2,
+   "rms": 0.0838,
+   "len": 8.17,
+   "src": "trem_B3_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/036_v2_rr1.flac",
+   "midi": 36,
+   "layer": 2,
+   "rr": 1,
+   "cents": -8.7,
+   "rms": 0.1692,
+   "len": 9.35,
+   "src": "trem_C1_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/060_v1_rr1.flac",
+   "midi": 60,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.3,
+   "rms": 0.0027,
+   "len": 8.16,
+   "src": "trem_C3_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/060_v2_rr1.flac",
+   "midi": 60,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.4,
+   "rms": 0.1014,
+   "len": 8.15,
+   "src": "trem_C3_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/050_v1_rr1.flac",
+   "midi": 50,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.9,
+   "rms": 0.0041,
+   "len": 6.77,
+   "src": "trem_D2_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/050_v2_rr1.flac",
+   "midi": 50,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.4,
+   "rms": 0.1325,
+   "len": 7.79,
+   "src": "trem_D2_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/074_v1_rr1.flac",
+   "midi": 74,
+   "layer": 1,
+   "rr": 1,
+   "cents": 3.8,
+   "rms": 0.0013,
+   "len": 6.58,
+   "src": "trem_D4_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/074_v2_rr1.flac",
+   "midi": 74,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.0,
+   "rms": 0.074,
+   "len": 6.54,
+   "src": "trem_D4_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/040_v1_rr1.flac",
+   "midi": 40,
+   "layer": 1,
+   "rr": 1,
+   "cents": -5.6,
+   "rms": 0.0012,
+   "len": 9.3,
+   "src": "trem_E1_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/040_v2_rr1.flac",
+   "midi": 40,
+   "layer": 2,
+   "rr": 1,
+   "cents": -13.5,
+   "rms": 0.0822,
+   "len": 7.77,
+   "src": "trem_E1_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/064_v1_rr1.flac",
+   "midi": 64,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.4,
+   "rms": 0.0043,
+   "len": 6.76,
+   "src": "trem_E3_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/064_v2_rr1.flac",
+   "midi": 64,
+   "layer": 2,
+   "rr": 1,
+   "cents": -2.8,
+   "rms": 0.1176,
+   "len": 7.1,
+   "src": "trem_E3_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/053_v1_rr1.flac",
+   "midi": 53,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.4,
+   "rms": 0.0039,
+   "len": 6.88,
+   "src": "trem_F2_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/053_v2_rr1.flac",
+   "midi": 53,
+   "layer": 2,
+   "rr": 1,
+   "cents": -8.2,
+   "rms": 0.0908,
+   "len": 6.82,
+   "src": "trem_F2_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/077_v1_rr1.flac",
+   "midi": 77,
+   "layer": 1,
+   "rr": 1,
+   "cents": -3.3,
+   "rms": 0.0026,
+   "len": 7.45,
+   "src": "trem_F4_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/077_v2_rr1.flac",
+   "midi": 77,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.7,
+   "rms": 0.0636,
+   "len": 7.11,
+   "src": "trem_F4_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/043_v1_rr1.flac",
+   "midi": 43,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.4,
+   "rms": 0.0033,
+   "len": 7.3,
+   "src": "trem_G1_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/043_v2_rr1.flac",
+   "midi": 43,
+   "layer": 2,
+   "rr": 1,
+   "cents": -6.3,
+   "rms": 0.1261,
+   "len": 10.81,
+   "src": "trem_G1_v2_1.wav"
+  },
+  {
+   "file": "vc_trem/067_v1_rr1.flac",
+   "midi": 67,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.2,
+   "rms": 0.0017,
+   "len": 7.25,
+   "src": "trem_G3_v1_1.wav"
+  },
+  {
+   "file": "vc_trem/067_v2_rr1.flac",
+   "midi": 67,
+   "layer": 2,
+   "rr": 1,
+   "cents": -6.5,
+   "rms": 0.1,
+   "len": 7.1,
+   "src": "trem_G3_v2_1.wav"
+  }
+ ],
+ "vln_pizz": [
+  {
+   "file": "vln_pizz/057_v1_rr1.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 1,
+   "cents": 8.1,
+   "rms": 0.002,
+   "len": 1.25,
+   "src": "VlnEns_Pizz_A2_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/057_v1_rr2.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 2,
+   "cents": -12.4,
+   "rms": 0.0026,
+   "len": 1.4,
+   "src": "VlnEns_Pizz_A2_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/057_v2_rr1.flac",
+   "midi": 57,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.0,
+   "rms": 0.0164,
+   "len": 1.06,
+   "src": "VlnEns_Pizz_A2_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/057_v2_rr2.flac",
+   "midi": 57,
+   "layer": 2,
+   "rr": 2,
+   "cents": -4.7,
+   "rms": 0.0099,
+   "len": 1.79,
+   "src": "VlnEns_Pizz_A2_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/069_v1_rr1.flac",
+   "midi": 69,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.3,
+   "rms": 0.0054,
+   "len": 0.87,
+   "src": "VlnEns_Pizz_A3_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/069_v1_rr2.flac",
+   "midi": 69,
+   "layer": 1,
+   "rr": 2,
+   "cents": -3.8,
+   "rms": 0.0051,
+   "len": 1.02,
+   "src": "VlnEns_Pizz_A3_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/069_v2_rr1.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 1,
+   "cents": -5.6,
+   "rms": 0.0408,
+   "len": 0.92,
+   "src": "VlnEns_Pizz_A3_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/069_v2_rr2.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 2,
+   "cents": -11.4,
+   "rms": 0.0154,
+   "len": 0.99,
+   "src": "VlnEns_Pizz_A3_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/059_v1_rr1.flac",
+   "midi": 59,
+   "layer": 1,
+   "rr": 1,
+   "cents": 38.6,
+   "rms": 0.0023,
+   "len": 0.71,
+   "src": "VlnEns_Pizz_B2_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/059_v1_rr2.flac",
+   "midi": 59,
+   "layer": 1,
+   "rr": 2,
+   "cents": -7.1,
+   "rms": 0.0047,
+   "len": 0.65,
+   "src": "VlnEns_Pizz_B2_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/059_v2_rr1.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 1,
+   "cents": -4.8,
+   "rms": 0.0147,
+   "len": 0.93,
+   "src": "VlnEns_Pizz_B2_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/059_v2_rr2.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 2,
+   "cents": 0.2,
+   "rms": 0.0111,
+   "len": 1.29,
+   "src": "VlnEns_Pizz_B2_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/083_v1_rr1.flac",
+   "midi": 83,
+   "layer": 1,
+   "rr": 1,
+   "cents": -7.0,
+   "rms": 0.0045,
+   "len": 0.5,
+   "src": "VlnEns_Pizz_B4_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/083_v1_rr2.flac",
+   "midi": 83,
+   "layer": 1,
+   "rr": 2,
+   "cents": 7.0,
+   "rms": 0.0033,
+   "len": 0.52,
+   "src": "VlnEns_Pizz_B4_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/083_v2_rr1.flac",
+   "midi": 83,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.9,
+   "rms": 0.0286,
+   "len": 0.56,
+   "src": "VlnEns_Pizz_B4_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/083_v2_rr2.flac",
+   "midi": 83,
+   "layer": 2,
+   "rr": 2,
+   "cents": 1.0,
+   "rms": 0.0253,
+   "len": 0.6,
+   "src": "VlnEns_Pizz_B4_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/072_v1_rr1.flac",
+   "midi": 72,
+   "layer": 1,
+   "rr": 1,
+   "cents": -26.6,
+   "rms": 0.0219,
+   "len": 0.6,
+   "src": "VlnEns_Pizz_C4_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/072_v1_rr2.flac",
+   "midi": 72,
+   "layer": 1,
+   "rr": 2,
+   "cents": -15.7,
+   "rms": 0.0122,
+   "len": 0.64,
+   "src": "VlnEns_Pizz_C4_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/072_v2_rr1.flac",
+   "midi": 72,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.7,
+   "rms": 0.0458,
+   "len": 0.62,
+   "src": "VlnEns_Pizz_C4_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/072_v2_rr2.flac",
+   "midi": 72,
+   "layer": 2,
+   "rr": 2,
+   "cents": 5.6,
+   "rms": 0.0493,
+   "len": 0.76,
+   "src": "VlnEns_Pizz_C4_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/062_v1_rr1.flac",
+   "midi": 62,
+   "layer": 1,
+   "rr": 1,
+   "cents": 5.1,
+   "rms": 0.0025,
+   "len": 1.59,
+   "src": "VlnEns_Pizz_D3_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/062_v1_rr2.flac",
+   "midi": 62,
+   "layer": 1,
+   "rr": 2,
+   "cents": 8.3,
+   "rms": 0.0026,
+   "len": 1.67,
+   "src": "VlnEns_Pizz_D3_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/062_v2_rr1.flac",
+   "midi": 62,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.5,
+   "rms": 0.0086,
+   "len": 1.97,
+   "src": "VlnEns_Pizz_D3_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/062_v2_rr2.flac",
+   "midi": 62,
+   "layer": 2,
+   "rr": 2,
+   "cents": 3.3,
+   "rms": 0.0077,
+   "len": 2.05,
+   "src": "VlnEns_Pizz_D3_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/086_v1_rr1.flac",
+   "midi": 86,
+   "layer": 1,
+   "rr": 1,
+   "cents": 43.5,
+   "rms": 0.0062,
+   "len": 0.68,
+   "src": "VlnEns_Pizz_D5_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/086_v1_rr2.flac",
+   "midi": 86,
+   "layer": 1,
+   "rr": 2,
+   "cents": 12.6,
+   "rms": 0.0092,
+   "len": 0.44,
+   "src": "VlnEns_Pizz_D5_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/086_v2_rr1.flac",
+   "midi": 86,
+   "layer": 2,
+   "rr": 1,
+   "cents": -0.7,
+   "rms": 0.0261,
+   "len": 0.56,
+   "src": "VlnEns_Pizz_D5_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/086_v2_rr2.flac",
+   "midi": 86,
+   "layer": 2,
+   "rr": 2,
+   "cents": 9.6,
+   "rms": 0.0305,
+   "len": 0.59,
+   "src": "VlnEns_Pizz_D5_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/076_v1_rr1.flac",
+   "midi": 76,
+   "layer": 1,
+   "rr": 1,
+   "cents": -8.5,
+   "rms": 0.0092,
+   "len": 0.61,
+   "src": "VlnEns_Pizz_E4_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/076_v1_rr2.flac",
+   "midi": 76,
+   "layer": 1,
+   "rr": 2,
+   "cents": -4.3,
+   "rms": 0.0069,
+   "len": 0.85,
+   "src": "VlnEns_Pizz_E4_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/076_v2_rr1.flac",
+   "midi": 76,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.2,
+   "rms": 0.0194,
+   "len": 0.83,
+   "src": "VlnEns_Pizz_E4_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/076_v2_rr2.flac",
+   "midi": 76,
+   "layer": 2,
+   "rr": 2,
+   "cents": -2.7,
+   "rms": 0.018,
+   "len": 0.95,
+   "src": "VlnEns_Pizz_E4_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/066_v1_rr1.flac",
+   "midi": 66,
+   "layer": 1,
+   "rr": 1,
+   "cents": 3.7,
+   "rms": 0.0074,
+   "len": 1.12,
+   "src": "VlnEns_Pizz_F#3_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/066_v1_rr2.flac",
+   "midi": 66,
+   "layer": 1,
+   "rr": 2,
+   "cents": -3.5,
+   "rms": 0.0074,
+   "len": 0.77,
+   "src": "VlnEns_Pizz_F#3_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/066_v2_rr1.flac",
+   "midi": 66,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.0,
+   "rms": 0.0209,
+   "len": 0.89,
+   "src": "VlnEns_Pizz_F#3_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/066_v2_rr2.flac",
+   "midi": 66,
+   "layer": 2,
+   "rr": 2,
+   "cents": 3.8,
+   "rms": 0.016,
+   "len": 1.0,
+   "src": "VlnEns_Pizz_F#3_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/055_v1_rr1.flac",
+   "midi": 55,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.0,
+   "rms": 0.0014,
+   "len": 2.32,
+   "src": "VlnEns_Pizz_G2_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/055_v1_rr2.flac",
+   "midi": 55,
+   "layer": 1,
+   "rr": 2,
+   "cents": -3.9,
+   "rms": 0.0015,
+   "len": 2.61,
+   "src": "VlnEns_Pizz_G2_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/055_v2_rr1.flac",
+   "midi": 55,
+   "layer": 2,
+   "rr": 1,
+   "cents": -2.2,
+   "rms": 0.0087,
+   "len": 3.02,
+   "src": "VlnEns_Pizz_G2_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/055_v2_rr2.flac",
+   "midi": 55,
+   "layer": 2,
+   "rr": 2,
+   "cents": -0.8,
+   "rms": 0.0113,
+   "len": 2.48,
+   "src": "VlnEns_Pizz_G2_v2_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/079_v1_rr1.flac",
+   "midi": 79,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.5,
+   "rms": 0.0023,
+   "len": 0.84,
+   "src": "VlnEns_Pizz_G4_v1_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/079_v1_rr2.flac",
+   "midi": 79,
+   "layer": 1,
+   "rr": 2,
+   "cents": 2.6,
+   "rms": 0.0048,
+   "len": 0.47,
+   "src": "VlnEns_Pizz_G4_v1_rr2.wav"
+  },
+  {
+   "file": "vln_pizz/079_v2_rr1.flac",
+   "midi": 79,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.7,
+   "rms": 0.0166,
+   "len": 1.04,
+   "src": "VlnEns_Pizz_G4_v2_rr1.wav"
+  },
+  {
+   "file": "vln_pizz/079_v2_rr2.flac",
+   "midi": 79,
+   "layer": 2,
+   "rr": 2,
+   "cents": 2.2,
+   "rms": 0.0196,
+   "len": 0.88,
+   "src": "VlnEns_Pizz_G4_v2_rr2.wav"
+  }
+ ],
+ "harp": [
+  {
+   "file": "harp/045_v2_rr1.flac",
+   "midi": 45,
+   "layer": 2,
+   "rr": 1,
+   "cents": -3.5,
+   "rms": 0.0061,
+   "len": 11.35,
+   "src": "KSHarp_A2_mf.wav"
+  },
+  {
+   "file": "harp/069_v2_rr1.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 1,
+   "cents": -12.9,
+   "rms": 0.0094,
+   "len": 11.13,
+   "src": "KSHarp_A4_mf.wav"
+  },
+  {
+   "file": "harp/093_v2_rr1.flac",
+   "midi": 93,
+   "layer": 2,
+   "rr": 1,
+   "cents": -9.3,
+   "rms": 0.003,
+   "len": 3.58,
+   "src": "KSHarp_A6_mf.wav"
+  },
+  {
+   "file": "harp/035_v2_rr1.flac",
+   "midi": 35,
+   "layer": 2,
+   "rr": 1,
+   "cents": -15.3,
+   "rms": 0.0023,
+   "len": 12.91,
+   "src": "KSHarp_B1_mf.wav"
+  },
+  {
+   "file": "harp/059_v2_rr1.flac",
+   "midi": 59,
+   "layer": 2,
+   "rr": 1,
+   "cents": -10.1,
+   "rms": 0.0105,
+   "len": 11.2,
+   "src": "KSHarp_B3_mf.wav"
+  },
+  {
+   "file": "harp/083_v2_rr1.flac",
+   "midi": 83,
+   "layer": 2,
+   "rr": 1,
+   "cents": -7.1,
+   "rms": 0.0058,
+   "len": 4.4,
+   "src": "KSHarp_B5_mf.wav"
+  },
+  {
+   "file": "harp/095_v2_rr1.flac",
+   "midi": 95,
+   "layer": 2,
+   "rr": 1,
+   "cents": -5.6,
+   "rms": 0.002,
+   "len": 2.72,
+   "src": "KSHarp_B6_mf.wav"
+  },
+  {
+   "file": "harp/048_v2_rr1.flac",
+   "midi": 48,
+   "layer": 2,
+   "rr": 1,
+   "cents": -2.0,
+   "rms": 0.0031,
+   "len": 8.96,
+   "src": "KSHarp_C3_mf.wav"
+  },
+  {
+   "file": "harp/072_v2_rr1.flac",
+   "midi": 72,
+   "layer": 2,
+   "rr": 1,
+   "cents": -10.0,
+   "rms": 0.0089,
+   "len": 6.95,
+   "src": "KSHarp_C5_mf.wav"
+  },
+  {
+   "file": "harp/038_v2_rr1.flac",
+   "midi": 38,
+   "layer": 2,
+   "rr": 1,
+   "cents": -5.9,
+   "rms": 0.0028,
+   "len": 9.83,
+   "src": "KSHarp_D2_mf.wav"
+  },
+  {
+   "file": "harp/062_v2_rr1.flac",
+   "midi": 62,
+   "layer": 2,
+   "rr": 1,
+   "cents": -12.3,
+   "rms": 0.01,
+   "len": 10.77,
+   "src": "KSHarp_D4_mf.wav"
+  },
+  {
+   "file": "harp/086_v2_rr1.flac",
+   "midi": 86,
+   "layer": 2,
+   "rr": 1,
+   "cents": -6.4,
+   "rms": 0.0056,
+   "len": 2.71,
+   "src": "KSHarp_D6_mf.wav"
+  },
+  {
+   "file": "harp/098_v3_rr1.flac",
+   "midi": 98,
+   "layer": 3,
+   "rr": 1,
+   "cents": -1.8,
+   "rms": 0.0078,
+   "len": 1.46,
+   "src": "KSHarp_D7_f.wav"
+  },
+  {
+   "file": "harp/028_v3_rr1.flac",
+   "midi": 28,
+   "layer": 3,
+   "rr": 1,
+   "cents": -25.0,
+   "rms": 0.0059,
+   "len": 22.66,
+   "src": "KSHarp_E1_f.wav"
+  },
+  {
+   "file": "harp/052_v2_rr1.flac",
+   "midi": 52,
+   "layer": 2,
+   "rr": 1,
+   "cents": -3.9,
+   "rms": 0.0048,
+   "len": 13.9,
+   "src": "KSHarp_E3_mf.wav"
+  },
+  {
+   "file": "harp/076_v2_rr1.flac",
+   "midi": 76,
+   "layer": 2,
+   "rr": 1,
+   "cents": -10.1,
+   "rms": 0.0131,
+   "len": 6.59,
+   "src": "KSHarp_E5_mf.wav"
+  },
+  {
+   "file": "harp/041_v2_rr1.flac",
+   "midi": 41,
+   "layer": 2,
+   "rr": 1,
+   "cents": -7.2,
+   "rms": 0.0029,
+   "len": 17.47,
+   "src": "KSHarp_F2_mf.wav"
+  },
+  {
+   "file": "harp/065_v2_rr1.flac",
+   "midi": 65,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.1,
+   "rms": 0.0158,
+   "len": 10.51,
+   "src": "KSHarp_F4_mf.wav"
+  },
+  {
+   "file": "harp/089_v2_rr1.flac",
+   "midi": 89,
+   "layer": 2,
+   "rr": 1,
+   "cents": -5.3,
+   "rms": 0.0026,
+   "len": 2.34,
+   "src": "KSHarp_F6_mf.wav"
+  },
+  {
+   "file": "harp/101_v3_rr1.flac",
+   "midi": 101,
+   "layer": 3,
+   "rr": 1,
+   "cents": -25.6,
+   "rms": 0.0103,
+   "len": 0.91,
+   "src": "KSHarp_F7_f.wav"
+  },
+  {
+   "file": "harp/031_v1_rr1.flac",
+   "midi": 31,
+   "layer": 1,
+   "rr": 1,
+   "cents": -21.2,
+   "rms": 0.0005,
+   "len": 6.67,
+   "src": "KSHarp_G1_mp.wav"
+  },
+  {
+   "file": "harp/055_v2_rr1.flac",
+   "midi": 55,
+   "layer": 2,
+   "rr": 1,
+   "cents": -6.3,
+   "rms": 0.0127,
+   "len": 10.04,
+   "src": "KSHarp_G3_mf.wav"
+  },
+  {
+   "file": "harp/079_v2_rr1.flac",
+   "midi": 79,
+   "layer": 2,
+   "rr": 1,
+   "cents": -5.9,
+   "rms": 0.0041,
+   "len": 5.08,
+   "src": "KSHarp_G5_mf.wav"
+  }
+ ],
+ "piano": [
+  {
+   "file": "piano/021_v1_rr1.flac",
+   "midi": 21,
+   "layer": 1,
+   "rr": 1,
+   "cents": 6.7,
+   "rms": 0.0145,
+   "len": 15.51,
+   "src": "Player_dyn1_rr1_000.wav"
+  },
+  {
+   "file": "piano/025_v1_rr1.flac",
+   "midi": 25,
+   "layer": 1,
+   "rr": 1,
+   "cents": -2.5,
+   "rms": 0.0084,
+   "len": 15.53,
+   "src": "Player_dyn1_rr1_002.wav"
+  },
+  {
+   "file": "piano/029_v1_rr1.flac",
+   "midi": 29,
+   "layer": 1,
+   "rr": 1,
+   "cents": 7.9,
+   "rms": 0.0072,
+   "len": 15.6,
+   "src": "Player_dyn1_rr1_004.wav"
+  },
+  {
+   "file": "piano/033_v1_rr1.flac",
+   "midi": 33,
+   "layer": 1,
+   "rr": 1,
+   "cents": -2.5,
+   "rms": 0.0049,
+   "len": 15.35,
+   "src": "Player_dyn1_rr1_006.wav"
+  },
+  {
+   "file": "piano/037_v1_rr1.flac",
+   "midi": 37,
+   "layer": 1,
+   "rr": 1,
+   "cents": -9.9,
+   "rms": 0.0104,
+   "len": 20.67,
+   "src": "Player_dyn1_rr1_008.wav"
+  },
+  {
+   "file": "piano/041_v1_rr1.flac",
+   "midi": 41,
+   "layer": 1,
+   "rr": 1,
+   "cents": 0.9,
+   "rms": 0.0058,
+   "len": 21.8,
+   "src": "Player_dyn1_rr1_010.wav"
+  },
+  {
+   "file": "piano/045_v1_rr1.flac",
+   "midi": 45,
+   "layer": 1,
+   "rr": 1,
+   "cents": -7.6,
+   "rms": 0.0078,
+   "len": 14.62,
+   "src": "Player_dyn1_rr1_012.wav"
+  },
+  {
+   "file": "piano/049_v1_rr1.flac",
+   "midi": 49,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.2,
+   "rms": 0.0078,
+   "len": 8.58,
+   "src": "Player_dyn1_rr1_014.wav"
+  },
+  {
+   "file": "piano/053_v1_rr1.flac",
+   "midi": 53,
+   "layer": 1,
+   "rr": 1,
+   "cents": -0.6,
+   "rms": 0.0038,
+   "len": 13.4,
+   "src": "Player_dyn1_rr1_016.wav"
+  },
+  {
+   "file": "piano/057_v1_rr1.flac",
+   "midi": 57,
+   "layer": 1,
+   "rr": 1,
+   "cents": 1.8,
+   "rms": 0.0019,
+   "len": 11.34,
+   "src": "Player_dyn1_rr1_018.wav"
+  },
+  {
+   "file": "piano/061_v1_rr1.flac",
+   "midi": 61,
+   "layer": 1,
+   "rr": 1,
+   "cents": 5.0,
+   "rms": 0.0028,
+   "len": 11.84,
+   "src": "Player_dyn1_rr1_020.wav"
+  },
+  {
+   "file": "piano/065_v1_rr1.flac",
+   "midi": 65,
+   "layer": 1,
+   "rr": 1,
+   "cents": 3.2,
+   "rms": 0.0056,
+   "len": 15.59,
+   "src": "Player_dyn1_rr1_022.wav"
+  },
+  {
+   "file": "piano/069_v1_rr1.flac",
+   "midi": 69,
+   "layer": 1,
+   "rr": 1,
+   "cents": 5.1,
+   "rms": 0.0029,
+   "len": 8.4,
+   "src": "Player_dyn1_rr1_024.wav"
+  },
+  {
+   "file": "piano/073_v1_rr1.flac",
+   "midi": 73,
+   "layer": 1,
+   "rr": 1,
+   "cents": 5.4,
+   "rms": 0.0041,
+   "len": 13.44,
+   "src": "Player_dyn1_rr1_026.wav"
+  },
+  {
+   "file": "piano/077_v1_rr1.flac",
+   "midi": 77,
+   "layer": 1,
+   "rr": 1,
+   "cents": 25.2,
+   "rms": 0.0008,
+   "len": 7.31,
+   "src": "Player_dyn1_rr1_028.wav"
+  },
+  {
+   "file": "piano/081_v1_rr1.flac",
+   "midi": 81,
+   "layer": 1,
+   "rr": 1,
+   "cents": 13.7,
+   "rms": 0.0008,
+   "len": 11.79,
+   "src": "Player_dyn1_rr1_030.wav"
+  },
+  {
+   "file": "piano/085_v1_rr1.flac",
+   "midi": 85,
+   "layer": 1,
+   "rr": 1,
+   "cents": 46.5,
+   "rms": 0.0003,
+   "len": 6.6,
+   "src": "Player_dyn1_rr1_032.wav"
+  },
+  {
+   "file": "piano/089_v1_rr1.flac",
+   "midi": 89,
+   "layer": 1,
+   "rr": 1,
+   "cents": 33.6,
+   "rms": 0.0004,
+   "len": 4.92,
+   "src": "Player_dyn1_rr1_034.wav"
+  },
+  {
+   "file": "piano/093_v1_rr1.flac",
+   "midi": 93,
+   "layer": 1,
+   "rr": 1,
+   "cents": 151.6,
+   "rms": 0.0003,
+   "len": 4.93,
+   "src": "Player_dyn1_rr1_036.wav"
+  },
+  {
+   "file": "piano/097_v1_rr1.flac",
+   "midi": 97,
+   "layer": 1,
+   "rr": 1,
+   "cents": 130.3,
+   "rms": 0.0006,
+   "len": 3.46,
+   "src": "Player_dyn1_rr1_038.wav"
+  },
+  {
+   "file": "piano/101_v1_rr1.flac",
+   "midi": 101,
+   "layer": 1,
+   "rr": 1,
+   "cents": 164.4,
+   "rms": 0.0008,
+   "len": 2.43,
+   "src": "Player_dyn1_rr1_040.wav"
+  },
+  {
+   "file": "piano/105_v1_rr1.flac",
+   "midi": 105,
+   "layer": 1,
+   "rr": 1,
+   "cents": 390.5,
+   "rms": 0.0009,
+   "len": 2.16,
+   "src": "Player_dyn1_rr1_042.wav"
+  },
+  {
+   "file": "piano/109_v1_rr1.flac",
+   "midi": 109,
+   "layer": 1,
+   "rr": 1,
+   "cents": 607.7,
+   "rms": 0.001,
+   "len": 1.42,
+   "src": "Player_dyn1_rr1_044.wav"
+  },
+  {
+   "file": "piano/021_v2_rr1.flac",
+   "midi": 21,
+   "layer": 2,
+   "rr": 1,
+   "cents": 7.8,
+   "rms": 0.03,
+   "len": 17.0,
+   "src": "Player_dyn2_rr1_000.wav"
+  },
+  {
+   "file": "piano/025_v2_rr1.flac",
+   "midi": 25,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.6,
+   "rms": 0.028,
+   "len": 22.95,
+   "src": "Player_dyn2_rr1_002.wav"
+  },
+  {
+   "file": "piano/029_v2_rr1.flac",
+   "midi": 29,
+   "layer": 2,
+   "rr": 1,
+   "cents": 11.4,
+   "rms": 0.0228,
+   "len": 21.26,
+   "src": "Player_dyn2_rr1_004.wav"
+  },
+  {
+   "file": "piano/033_v2_rr1.flac",
+   "midi": 33,
+   "layer": 2,
+   "rr": 1,
+   "cents": -2.4,
+   "rms": 0.0321,
+   "len": 18.65,
+   "src": "Player_dyn2_rr1_006.wav"
+  },
+  {
+   "file": "piano/037_v2_rr1.flac",
+   "midi": 37,
+   "layer": 2,
+   "rr": 1,
+   "cents": -3.8,
+   "rms": 0.0347,
+   "len": 25.93,
+   "src": "Player_dyn2_rr1_008.wav"
+  },
+  {
+   "file": "piano/041_v2_rr1.flac",
+   "midi": 41,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.1,
+   "rms": 0.0261,
+   "len": 28.62,
+   "src": "Player_dyn2_rr1_010.wav"
+  },
+  {
+   "file": "piano/045_v2_rr1.flac",
+   "midi": 45,
+   "layer": 2,
+   "rr": 1,
+   "cents": -5.3,
+   "rms": 0.0294,
+   "len": 23.83,
+   "src": "Player_dyn2_rr1_012.wav"
+  },
+  {
+   "file": "piano/049_v2_rr1.flac",
+   "midi": 49,
+   "layer": 2,
+   "rr": 1,
+   "cents": 1.0,
+   "rms": 0.0201,
+   "len": 23.36,
+   "src": "Player_dyn2_rr1_014.wav"
+  },
+  {
+   "file": "piano/053_v2_rr1.flac",
+   "midi": 53,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.0,
+   "rms": 0.0113,
+   "len": 17.55,
+   "src": "Player_dyn2_rr1_016.wav"
+  },
+  {
+   "file": "piano/057_v2_rr1.flac",
+   "midi": 57,
+   "layer": 2,
+   "rr": 1,
+   "cents": 0.7,
+   "rms": 0.0098,
+   "len": 21.72,
+   "src": "Player_dyn2_rr1_018.wav"
+  },
+  {
+   "file": "piano/061_v2_rr1.flac",
+   "midi": 61,
+   "layer": 2,
+   "rr": 1,
+   "cents": 4.3,
+   "rms": 0.0099,
+   "len": 16.43,
+   "src": "Player_dyn2_rr1_020.wav"
+  },
+  {
+   "file": "piano/065_v2_rr1.flac",
+   "midi": 65,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.2,
+   "rms": 0.0136,
+   "len": 16.92,
+   "src": "Player_dyn2_rr1_022.wav"
+  },
+  {
+   "file": "piano/069_v2_rr1.flac",
+   "midi": 69,
+   "layer": 2,
+   "rr": 1,
+   "cents": 2.7,
+   "rms": 0.0139,
+   "len": 12.11,
+   "src": "Player_dyn2_rr1_024.wav"
+  },
+  {
+   "file": "piano/073_v2_rr1.flac",
+   "midi": 73,
+   "layer": 2,
+   "rr": 1,
+   "cents": 3.8,
+   "rms": 0.0104,
+   "len": 10.04,
+   "src": "Player_dyn2_rr1_026.wav"
+  },
+  {
+   "file": "piano/077_v2_rr1.flac",
+   "midi": 77,
+   "layer": 2,
+   "rr": 1,
+   "cents": 3.5,
+   "rms": 0.0051,
+   "len": 11.37,
+   "src": "Player_dyn2_rr1_028.wav"
+  },
+  {
+   "file": "piano/081_v2_rr1.flac",
+   "midi": 81,
+   "layer": 2,
+   "rr": 1,
+   "cents": 9.0,
+   "rms": 0.0022,
+   "len": 11.88,
+   "src": "Player_dyn2_rr1_030.wav"
+  },
+  {
+   "file": "piano/085_v2_rr1.flac",
+   "midi": 85,
+   "layer": 2,
+   "rr": 1,
+   "cents": 14.7,
+   "rms": 0.0022,
+   "len": 10.91,
+   "src": "Player_dyn2_rr1_032.wav"
+  },
+  {
+   "file": "piano/089_v2_rr1.flac",
+   "midi": 89,
+   "layer": 2,
+   "rr": 1,
+   "cents": 16.2,
+   "rms": 0.0025,
+   "len": 9.84,
+   "src": "Player_dyn2_rr1_034.wav"
+  },
+  {
+   "file": "piano/093_v2_rr1.flac",
+   "midi": 93,
+   "layer": 2,
+   "rr": 1,
+   "cents": 18.5,
+   "rms": 0.0026,
+   "len": 8.52,
+   "src": "Player_dyn2_rr1_036.wav"
+  },
+  {
+   "file": "piano/097_v2_rr1.flac",
+   "midi": 97,
+   "layer": 2,
+   "rr": 1,
+   "cents": 15.9,
+   "rms": 0.0035,
+   "len": 5.38,
+   "src": "Player_dyn2_rr1_038.wav"
+  },
+  {
+   "file": "piano/101_v2_rr1.flac",
+   "midi": 101,
+   "layer": 2,
+   "rr": 1,
+   "cents": 60.0,
+   "rms": 0.0014,
+   "len": 2.52,
+   "src": "Player_dyn2_rr1_040.wav"
+  },
+  {
+   "file": "piano/105_v2_rr1.flac",
+   "midi": 105,
+   "layer": 2,
+   "rr": 1,
+   "cents": 76.3,
+   "rms": 0.0019,
+   "len": 2.39,
+   "src": "Player_dyn2_rr1_042.wav"
+  },
+  {
+   "file": "piano/109_v2_rr1.flac",
+   "midi": 109,
+   "layer": 2,
+   "rr": 1,
+   "cents": -169.1,
+   "rms": 0.0027,
+   "len": 2.19,
+   "src": "Player_dyn2_rr1_044.wav"
+  },
+  {
+   "file": "piano/021_v3_rr1.flac",
+   "midi": 21,
+   "layer": 3,
+   "rr": 1,
+   "cents": 7.0,
+   "rms": 0.0558,
+   "len": 26.14,
+   "src": "Player_dyn3_rr1_000.wav"
+  },
+  {
+   "file": "piano/025_v3_rr1.flac",
+   "midi": 25,
+   "layer": 3,
+   "rr": 1,
+   "cents": 19.2,
+   "rms": 0.0477,
+   "len": 24.42,
+   "src": "Player_dyn3_rr1_002.wav"
+  },
+  {
+   "file": "piano/029_v3_rr1.flac",
+   "midi": 29,
+   "layer": 3,
+   "rr": 1,
+   "cents": 5.1,
+   "rms": 0.0484,
+   "len": 23.26,
+   "src": "Player_dyn3_rr1_004.wav"
+  },
+  {
+   "file": "piano/033_v3_rr1.flac",
+   "midi": 33,
+   "layer": 3,
+   "rr": 1,
+   "cents": 1.3,
+   "rms": 0.0625,
+   "len": 23.47,
+   "src": "Player_dyn3_rr1_006.wav"
+  },
+  {
+   "file": "piano/037_v3_rr1.flac",
+   "midi": 37,
+   "layer": 3,
+   "rr": 1,
+   "cents": -1.6,
+   "rms": 0.0565,
+   "len": 26.69,
+   "src": "Player_dyn3_rr1_008.wav"
+  },
+  {
+   "file": "piano/041_v3_rr1.flac",
+   "midi": 41,
+   "layer": 3,
+   "rr": 1,
+   "cents": 5.0,
+   "rms": 0.0471,
+   "len": 26.25,
+   "src": "Player_dyn3_rr1_010.wav"
+  },
+  {
+   "file": "piano/045_v3_rr1.flac",
+   "midi": 45,
+   "layer": 3,
+   "rr": 1,
+   "cents": -2.8,
+   "rms": 0.0648,
+   "len": 23.25,
+   "src": "Player_dyn3_rr1_012.wav"
+  },
+  {
+   "file": "piano/049_v3_rr1.flac",
+   "midi": 49,
+   "layer": 3,
+   "rr": 1,
+   "cents": 5.0,
+   "rms": 0.048,
+   "len": 19.01,
+   "src": "Player_dyn3_rr1_014.wav"
+  },
+  {
+   "file": "piano/053_v3_rr1.flac",
+   "midi": 53,
+   "layer": 3,
+   "rr": 1,
+   "cents": 4.6,
+   "rms": 0.0326,
+   "len": 21.76,
+   "src": "Player_dyn3_rr1_016.wav"
+  },
+  {
+   "file": "piano/057_v3_rr1.flac",
+   "midi": 57,
+   "layer": 3,
+   "rr": 1,
+   "cents": 2.2,
+   "rms": 0.0276,
+   "len": 21.19,
+   "src": "Player_dyn3_rr1_018.wav"
+  },
+  {
+   "file": "piano/061_v3_rr1.flac",
+   "midi": 61,
+   "layer": 3,
+   "rr": 1,
+   "cents": 5.1,
+   "rms": 0.0314,
+   "len": 19.7,
+   "src": "Player_dyn3_rr1_020.wav"
+  },
+  {
+   "file": "piano/065_v3_rr1.flac",
+   "midi": 65,
+   "layer": 3,
+   "rr": 1,
+   "cents": 3.6,
+   "rms": 0.0454,
+   "len": 18.51,
+   "src": "Player_dyn3_rr1_022.wav"
+  },
+  {
+   "file": "piano/069_v3_rr1.flac",
+   "midi": 69,
+   "layer": 3,
+   "rr": 1,
+   "cents": 4.5,
+   "rms": 0.0455,
+   "len": 17.84,
+   "src": "Player_dyn3_rr1_024.wav"
+  },
+  {
+   "file": "piano/073_v3_rr1.flac",
+   "midi": 73,
+   "layer": 3,
+   "rr": 1,
+   "cents": 6.5,
+   "rms": 0.0258,
+   "len": 14.55,
+   "src": "Player_dyn3_rr1_026.wav"
+  },
+  {
+   "file": "piano/077_v3_rr1.flac",
+   "midi": 77,
+   "layer": 3,
+   "rr": 1,
+   "cents": 5.2,
+   "rms": 0.0154,
+   "len": 10.78,
+   "src": "Player_dyn3_rr1_028.wav"
+  },
+  {
+   "file": "piano/081_v3_rr1.flac",
+   "midi": 81,
+   "layer": 3,
+   "rr": 1,
+   "cents": 8.8,
+   "rms": 0.0101,
+   "len": 14.13,
+   "src": "Player_dyn3_rr1_030.wav"
+  },
+  {
+   "file": "piano/085_v3_rr1.flac",
+   "midi": 85,
+   "layer": 3,
+   "rr": 1,
+   "cents": 15.1,
+   "rms": 0.0073,
+   "len": 12.74,
+   "src": "Player_dyn3_rr1_032.wav"
+  },
+  {
+   "file": "piano/089_v3_rr1.flac",
+   "midi": 89,
+   "layer": 3,
+   "rr": 1,
+   "cents": 14.7,
+   "rms": 0.0138,
+   "len": 10.61,
+   "src": "Player_dyn3_rr1_034.wav"
+  },
+  {
+   "file": "piano/093_v3_rr1.flac",
+   "midi": 93,
+   "layer": 3,
+   "rr": 1,
+   "cents": 17.7,
+   "rms": 0.005,
+   "len": 5.62,
+   "src": "Player_dyn3_rr1_036.wav"
+  },
+  {
+   "file": "piano/097_v3_rr1.flac",
+   "midi": 97,
+   "layer": 3,
+   "rr": 1,
+   "cents": 14.7,
+   "rms": 0.0049,
+   "len": 3.5,
+   "src": "Player_dyn3_rr1_038.wav"
+  },
+  {
+   "file": "piano/101_v3_rr1.flac",
+   "midi": 101,
+   "layer": 3,
+   "rr": 1,
+   "cents": 40.1,
+   "rms": 0.002,
+   "len": 2.74,
+   "src": "Player_dyn3_rr1_040.wav"
+  },
+  {
+   "file": "piano/105_v3_rr1.flac",
+   "midi": 105,
+   "layer": 3,
+   "rr": 1,
+   "cents": 75.8,
+   "rms": 0.0033,
+   "len": 1.78,
+   "src": "Player_dyn3_rr1_042.wav"
+  },
+  {
+   "file": "piano/109_v3_rr1.flac",
+   "midi": 109,
+   "layer": 3,
+   "rr": 1,
+   "cents": -335.0,
+   "rms": 0.0038,
+   "len": 2.32,
+   "src": "Player_dyn3_rr1_044.wav"
+  }
+ ]
+}

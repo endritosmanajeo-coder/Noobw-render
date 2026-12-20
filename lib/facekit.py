@@ -112,3 +112,11 @@ def face_image(**kw):
 def set_face(ch, **kw):
     """put a face-kit face on a studio.Char (replaces ch.face for this frame)"""
     ch.ftex.image = face_image(**kw); ch.cur = ('kit',) + tuple(sorted(kw.items(), key=lambda x: x[0]))[:0]
+
+# ---------------- talking: lip-sync shapes (lipsync2: X A B C D E F G H) -> face-kit mouths per character style ----------------
+def talk_mouth(shape, style='kid', rest='smile'):
+    """style 'kid' = black cartoon mouths, 'lips' = lipstick set, 'old' = cartoon mouths under the white moustache.
+    shape None -> the character's resting / emotion mouth"""
+    if shape is None: return rest
+    if style == 'lips': return 'L_' + shape if shape in 'XABCDEFGH' else 'L_X'
+    return shape if shape in 'XABCDEFGH' else 'X'

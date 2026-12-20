@@ -13,5 +13,6 @@ Workspace paths `/home/claude/assets/{mocap,facekit,vfx,gpt3d}` are symlinks to 
 | `gpt3d/wardrobe` | 15 clothing GLBs fitted to our rig (torso / sleeve / leg / shoe pieces) | GPT Pro | `GK.wear()`, `GK.outfit(ch, pieces, skin=)` |
 | `gpt3d/village` | 19 hillside village GLBs + `Placement.txt` | GPT Pro | `GK.village()` |
 | `gpt3d/creatures` | 4 jointed creatures (the_cushion, gripper, the_gulp, pocket_parent + baby) + `Pivots.csv`, `Readme.txt` | GPT Pro | `GK.creature()` (keeps the parts). GPT's `CushionStretch.py` helper was not used or stored. |
+| `orch/` | 283 real orchestra samples as FLAC named by MIDI note (`<inst>/<midi>_v<layer>_rr<n>.flac`): violin / viola / cello sections + solo double bass (sustained vibrato), violin + cello tremolo, violin pizzicato, harp, upright piano; `index.json` = measured pitch (cents) + level per sample | **VSCO 2 Community Edition** by Versilian Studios (Sam Gossner, Simon Dalzell / Ivy Audio), **CC0**: any use incl. commercial; don't sell the samples themselves. Credit line for descriptions: *Orchestra samples: VSCO 2 Community Edition by Versilian Studios (CC0)*. Imported from github.com/sgossner/VSCO-2-CE by `upgrade-tests/orch_import.py`. | `lib/orch.py` (`Score`, `note`, `expr`, hall reverb, bus compressor) |
 
 Upgrade test scripts (renders of everything above) are in `upgrade-tests/`.
