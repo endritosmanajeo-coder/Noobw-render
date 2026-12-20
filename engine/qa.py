@@ -18,6 +18,8 @@ import argparse, json, os, re, subprocess, sys, glob, hashlib
 TARGET = dict(w=1080, h=1920, fps=24.0, lufs=-14.0, lufs_tol=1.5, tp_max=-1.0,
               max_dur=180.0, ideal_dur=(25.0, 75.0), hook_s=1.5)
 
+VIDEO = [None]
+
 class Report:
     def __init__(s): s.items = []
     def add(s, level, check, msg, **data): s.items.append(dict(level=level, check=check, msg=msg, **data))
@@ -173,6 +175,16 @@ def check_timing_captions(timing, captions, R, dur=None):
         if dur and end: (R.ok if abs(end - dur) < 0.6 else R.warn)('timing end', f'timing.json end {end:.2f}s vs video {dur:.2f}s')
         bad = [w for w in W if w[2] < w[1] or (dur and w[2] > dur + 0.05)]
         (R.ok if not bad else R.fail)('word timings', f'{len(W)} words' + (f', {len(bad)} out of range' if bad else ''))
+        if W and dur:
+            try:
+                import numpy as np
+                sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+                from engine.audiomix import balance
+                raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', VIDEO[0], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
+                b = balance(np.frombuffer(raw, np.float32).astype(np.float64), 16000, T)
+                if b['diff_db'] is not None:
+                    (R.ok if b['diff_db'] >= 6 else R.warn)('voice vs bed', f"speech {b['speech_db']:.1f} dB vs gaps {b['gap_db']:.1f} dB = {b['diff_db']:.1f} dB apart (aim >= 6: music/SFX may be masking the voice)")
+            except Exception as e: R.warn('voice vs bed', f'not measured ({e})')
         if W:
             first = W[0][1]
             (R.ok if first <= 0.6 else R.warn)('first word', f'first spoken word at {first:.2f}s')
@@ -213,7 +225,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('video'); ap.add_argument('--frames'); ap.add_argument('--timing'); ap.add_argument('--captions')
     ap.add_argument('--episode', help='episode folder: checks line ids used by its scripts and stale frames'); ap.add_argument('--json'); ap.add_argument('--sheet'); ap.add_argument('--fps', type=float, default=TARGET['fps'])
-    a = ap.parse_args(argv); R = Report()
+    a = ap.parse_args(argv); R = Report(); VIDEO[0] = a.video
     info = check_video(a.video, R, a)
     if info: check_hook_visual(a.video, R, a.sheet); check_video_scan(a.video, R)
     if a.frames:
