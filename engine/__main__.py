@@ -31,7 +31,7 @@ def main():
     if a.stage in ('qa', 'finish'):
         from . import qa
         args = [ep.output, '--episode', ep.dir, '--json', ep.d('build', 'qa.json'), '--sheet', ep.d('build', 'qa_hook.jpg'), '--fps', str(ep.fps)]
-        for flag, p in (('--frames', ep.d('pp')), ('--timing', ep.d('build', 'timing.json')), ('--captions', ep.d('build', 'captions.ass'))):
+        for flag, p in (('--frames', ep.path(ep.cfg['dirs']['final']) if ep.cfg['dirs'].get('final') else ep.d('pp')), ('--timing', ep.d('build', 'timing.json')), ('--captions', ep.d('build', 'captions.ass'))):
             if os.path.exists(p): args += [flag, p]
         rc = qa.main(args)
     print(f'[{a.stage}] {time.time() - t0:.1f}s'); sys.exit(rc)

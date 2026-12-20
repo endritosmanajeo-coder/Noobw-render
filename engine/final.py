@@ -32,7 +32,7 @@ def loudnorm_2pass(src, dst, L):
     return j
 
 def run(ep: Episode, allow_mismatch=False, frames_dir=None, mix=None, captions=None):
-    frames_dir = frames_dir or ep.d('pp'); mix = mix or ep.d('build', 'mix.wav'); captions = captions or ep.d('build', 'captions.ass')
+    frames_dir = frames_dir or (ep.path(ep.cfg['dirs']['final']) if ep.cfg['dirs'].get('final') else ep.d('pp')); mix = mix or ep.d('build', 'mix.wav'); captions = captions or ep.d('build', 'captions.ass')
     err = check_frames(frames_dir, ep.nframes)
     if err and not allow_mismatch: raise SystemExit(f'REFUSING TO ENCODE: {err}. Re-render or pass --allow-mismatch.')
     ln = ep.d('build', 'mix_ln.wav'); m = loudnorm_2pass(mix, ln, ep.cfg['loudness'])
