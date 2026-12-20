@@ -1,0 +1,7 @@
+{
+  "id": "the-whistle", "title": "In this town, you never whistle after dark", "output": "noobw_the_whistle.mp4", "fps": 24,
+  "speakers": {"noob": "#FFFFFF", "benny": "#A0E857", "gp": "#E8C880"},
+  "captions": {"keywords": ["fog","whistled","whistle","inside","back","never","dark","teach","three","longer","closer","finished","comes","whole","except","last","note","benny","someone"],
+               "italic": ["gp"], "hook": {"text": "IN THIS TOWN...", "sub": "NEVER WHISTLE AFTER DARK", "until": 2.9},
+               "end_cta": "WOULD YOU HAVE WHISTLED?"}
+}
