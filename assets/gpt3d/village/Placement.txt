@@ -1,0 +1,16 @@
+Noob W   /   Hillside village
+
+Use metres and glTF coordinates (+Y up, +Z front). The model root sits at the bottom centre of its full bounding box. Move the entire root when a model contains children. Blender's glTF importer converts (X, Y, Z) to (X, -Z, Y).
+
+Stair anchors in local glTF coordinates
+Module                Ground entry           Upper exit              Exit direction
+stairs_straight       (0, 0, 6.4)            (0, 6.4, -6.4)          -Z
+stairs_turn           (-3.2, 0, 6.8)         (6.8, 6.4, -3.2)        +X
+
+Both flights have eight risers, each 0.8 high with a 1.6 tread. The low walls extend above the walking surface. The turn landing is centred at (-3.2, 3.2, -3.2). To continue after the turn, rotate the next flight by -90 degrees around glTF Y and align its ground entry with the upper exit. For a straight flight at the world origin followed by the turn, put the unrotated turn at (3.2, 6.4, -13.2).
+
+Both houses are exterior scenery. Floor spacing is 8. The door panels are static. The retaining wall's cap reaches 4, with plants above. The dance floor is 16 across, with the walking surface at Y = 0.743 and gaps in the posts at front and back. Both garlands span 20 along X.
+
+The cake has 90 individual flame nodes named Flame_01 to Flame_90. Each pivots at its base for flickering or scaling down. The photo frame has a separate Picture mesh with a planar photo material and UVs. Connect your image to the photo material. The visible opening is approximately 2.27 wide by 2.66 high. Pre-crop a portrait image to match.
+
+All colours shown in the preview renders are illustrative. The GLBs contain material slots and no textures. The photo UV test image is a preview only.

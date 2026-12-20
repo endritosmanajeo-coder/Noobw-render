@@ -188,7 +188,9 @@ def _ln(c, pts, w=14, col=K):
 def _mouth_shape(c, m, cx=256, cy=350):
     R = (0.55, 0.12, 0.14); T = (1, 1, 1)
     if m in ('X', 'A'): _ln(c, [(cx - 38, cy), (cx + 38, cy)], 13); return
-    dims = {'B': (36, 13), 'C': (46, 26), 'D': (54, 44), 'E': (30, 36), 'F': (17, 19)}[m]
+    if m == 'G': _ell(c, cx, cy + 6, 40, 15); _ell(c, cx, cy - 1, 31, 7, T); return            # top teeth on the lower lip (F, V)
+    if m == 'H': _ell(c, cx, cy + 4, 44, 28); _ell(c, cx, cy + 14, 26, 10, R); _ell(c, cx, cy - 12, 16, 8, R); return   # tongue up (L)
+    dims = {'B': (36, 13), 'C': (46, 26), 'D': (54, 44), 'E': (30, 36), 'F': (17, 19)}.get(m, (36, 13))
     _ell(c, cx, cy + 4, *dims)
     if m in ('C', 'D', 'E'): _ell(c, cx, cy + 4 + dims[1] * 0.45, dims[0] * 0.55, dims[1] * 0.38, R)
     if m in ('C', 'D'):
