@@ -231,8 +231,9 @@ def s09(t, d, T):   # "And my sister keeps asking me to look up": Mia turns, the
     day() if t < 0.5 * d else night(); MI.place(0.6, 6.0, 0, yaw_to(-0.2, -1), KM); tilt = eout(seg(t, 0.55 * d, 0.55 * d + 0.4))
     MI.pose(aR=2.8 if t > 0.25 * d else 0.4, up=0.2); MI.face('miamoon' if t > 0.15 * d else 'lily', None, False, (0, -6))
     moon_at((-10, 470, 175) if t >= 0.5 * d else (-60, 520, 260), near=0.55 if t >= 0.5 * d else None); o = snap(t, 0.85 * d, 0.12); mset(o, o, (0, 0.6 * o), 0.0, glow=o)
-    mp = head(MI); shoot(mp + Vector((0.3, -3.2, 0.1 - 0.6 * tilt)), Vector(lerp(mp, Vector((-10, 470, 175)), tilt * 0.06)) + Vector((0, 0, 30 * tilt)), 26 - 4 * tilt, shake=0.002, t=T)
-    if t < 0.5 * d: key(mp + Vector((-2, -3, 1.5)), mp, 0)
+    mp = head(MI); bpy.context.view_layer.update(); mo_ = MOON.root.matrix_world.translation.copy()
+    shoot(mp + Vector((0.3, -3.2, 0.1 - 0.6 * tilt)), Vector(lerp(mp, mo_, tilt)), 26 - 4 * tilt + 7 * o, shake=0.002 + 0.008 * o * (1 - seg(t, 0.85 * d + 0.15, d)), t=T)
+    key(mp + Vector((-2, -3, 1.5)), mp, 0 if t < 0.5 * d else 340, (0.75, 0.85, 1.0))
 NAMES = None
 SH_ = [(0.0, c00), (WT('and', L(1) + 0.5) - 0.05, s01b), (L(2) - 0.1, s02), (L(3) - 0.1, s03), (L(4) - 0.1, s04a), (WT('and', L(4) + 0.3) - 0.05, s04b),
        (L(5) - 0.1, s05), (L(6) - 0.1, s06), (L(7) - 0.1, s07), (L(8) - 0.1, s08), (L(9) - 0.1, s09)]

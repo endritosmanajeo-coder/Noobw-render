@@ -69,6 +69,6 @@ s('swoop', ST('s09') + 0.55 * SD('s09') - 0.1, 0.3)                             
 s('riser', ST('s05'), 0.12, dur=SD('s05'))
 SC_, _ = sf.read('/home/claude/p18/build/score.wav'); SC_ = np.pad(SC_, ((0, max(0, N - len(SC_))), (0, 0)))[:N]
 g = duck(voice, SR, depth_db=-9.0)
-mix = np.stack([voice, voice], 1) * 1.0 + sfx * 0.8 + SC_ * 0.26 * g[:, None]; mix /= max(1.0, np.abs(mix).max() / 0.97)
+mix = np.stack([voice, voice], 1) * 1.0 + sfx * 0.8 + SC_ * 0.22 * g[:, None]; mix /= max(1.0, np.abs(mix).max() / 0.97)
 sf.write('/home/claude/p18/build/mix.wav', mix.astype(np.float32), SR)
 b = balance(mix, SR, TM); print('mix ok', round(len(mix) / SR, 2), 'voice vs bed dB', round(b['diff_db'], 1))

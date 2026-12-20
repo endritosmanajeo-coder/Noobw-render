@@ -41,7 +41,7 @@ def build(ep: Episode):
         out.append(f'Dialogue: 0,{ts(t0)},{ts(end)},W,,0,0,0,,{{\\c{col}{it}{sz}\\fscx60\\fscy60\\t(0,80,\\fscx114\\fscy114)\\t(80,160,\\fscx100\\fscy100)}}{clean}')
     hk = C.get('hook')
     if hk:
-        sub = f"\\N{{\\c&H003C3CFF\\fs78}}{hk['sub']}" if hk.get('sub') else ''
+        sub = f"\\N{{\\c&H003C3CFF\\fs{hk.get('sub_size', 78)}}}{hk['sub']}" if hk.get('sub') else ''
         out.append(f"Dialogue: 1,0:00:00.00,{ts(hk.get('until', 2.9))},B,,0,0,0,,{{\\fad(0,200)}}{hk['text']}{sub}")
     cta = C.get('end_cta')
     if cta:

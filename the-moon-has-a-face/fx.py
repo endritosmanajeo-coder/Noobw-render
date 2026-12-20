@@ -8,7 +8,9 @@ CU = json.load(open(P + '/build/cuts.json')); FB = CU['fb']; NM = CU['names']; N
 def S(name): return FB[NM.index(name)]
 def E(name): return FB[NM.index(name) + 1]
 GOD = set()
-for n in ('c00', 's02', 's03', 's04a', 's05'): GOD |= set(range(S(n), E(n)))
+for n in ('c00', 's02', 's03', 's04a', 's05', 's07'): GOD |= set(range(S(n), E(n)))
+NIGHT = set(range(0, S('s08'))) | set(range(S('s09') + (E('s09') - S('s09')) // 2, NF)); DAY = set(range(S('s08'), S('s09') + (E('s09') - S('s09')) // 2))
+MORN = {S('s08') + i: k for i, k in enumerate((0.95, 0.75, 0.55, 0.38, 0.24, 0.12, 0.05))}   # white flash into 'this morning'
 HIT = {}                                                  # frame -> strength of an impact (flash/punch/split/shake)
 def hit(f0, k=1.0):
     for i, w in enumerate((1.0, 0.7, 0.45, 0.25, 0.12)): HIT[f0 + i] = max(HIT.get(f0 + i, 0), w * k)
@@ -52,10 +54,13 @@ for i in range(NF):
     a, b = f'{SRC}/g_{i:04d}.jpg', f'{DST}/g_{i:04d}.jpg'
     if not os.path.exists(a): sys.exit(f'missing {a}')
     if os.path.exists(b): os.remove(b)
-    if i not in GOD and i not in HIT and i not in WHIP: os.link(a, b); continue
+    if False: os.link(a, b); continue
     im = cv2.imread(a)
     if i in GOD: im = god_rays(im)
     if i in HIT: im = impact(im, HIT[i], i)
     if i in WHIP: im = whip(im, *WHIP[i])
+    if i in NIGHT: im = cv2.multiply(im, (1.06, 1.0, 0.95, 0.0))       # cool moonlit grade (BGR)
+    elif i in DAY: im = cv2.multiply(im, (0.95, 1.0, 1.05, 0.0))       # warm-but-wrong morning
+    if i in MORN: im = cv2.addWeighted(im, 1 - MORN[i], np.full_like(im, 255), MORN[i], 0)
     cv2.imwrite(b, im, [cv2.IMWRITE_JPEG_QUALITY, 93]); done += 1
 print('fx done', done, 'frames changed of', NF)
