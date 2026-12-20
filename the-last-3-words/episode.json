@@ -1,0 +1,22 @@
+{
+ "id": "the-last-3-words",
+ "title": "In this town, you're born with a number of words.",
+ "output": "noobw_the_last_3_words.mp4",
+ "fps": 24,
+ "dirs": {"final": "out/fx"},
+ "speakers": {"noob": "#FFFFFF", "kd": "#FFB347"},
+ "captions": {
+  "keywords": ["number", "words", "ever", "sorry", "love", "three", "3", "fire", "asleep", "never", "wake", "up", "zero", "talking", "now", "morning", "one", "word", "left"],
+  "italic": [],
+  "margin_v": 470,
+  "hook": {"text": "3 WORDS LEFT", "sub": "FOR LIFE", "until": 3.0, "sub_size": 120},
+  "end_cta": "WHAT WOULD YOUR\\NLAST 3 WORDS BE?"
+ },
+ "hud_skip_lines": ["03", "07"],
+ "gains": {},
+ "transitions": {
+  "s01": "zoom", "s02": "whip", "s02b": "match", "s03": "spin", "s04": "wipe", "s05": "whip", "s06": "glitch", "s07": "dip",
+  "s08": "dip", "s09": "flash", "s10": "whip", "s11": "zoom", "s12": "match", "s13": "flash", "s14": "whip", "s15": "flash",
+  "s16": "spin", "s17": "dip", "s18": "zoom", "s19": "flash", "s20": "wipe", "s21": "match", "s22": "zoom"
+ }
+}
