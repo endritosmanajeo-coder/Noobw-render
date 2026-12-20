@@ -60,7 +60,7 @@ def _set(o, m):
     if o is not None and len(o.material_slots): o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = m
 
 def dress(ch, top=None, bottom=None, arms=None, collar=None, buttons=0, cuffs=None, slippers=None, robe=None, gown=None,
-          cardigan=None, cap=None, curlers=None, mask=None, belt=None):
+          cardigan=None, cap=None, curlers=None, mask=None, belt=None, spikes=None):
     n = ch.name; O = lambda k: D.objects.get(f'{n}_{k}')
     if top is not None: _set(O('torso'), top)
     if arms is not None:
@@ -112,6 +112,10 @@ def dress(ch, top=None, bottom=None, arms=None, collar=None, buttons=0, cuffs=No
         CU = mat(curlers, 0.5)
         for k, (x, y) in enumerate(((-0.42, -0.1), (0.0, -0.18), (0.42, -0.1), (-0.25, 0.3), (0.25, 0.3))):
             obj(n + '_crl', cyl_mesh(0.14, 0.55, 12), (x, y, 1.38), (0, math.pi / 2, 0.3 * k), ch.neck, CU)
+    if spikes:                                                               # dinosaur-onesie spikes down the back and over the head
+        SP = pattern_mat('plain', spikes)
+        for k, z in enumerate((1.75, 1.3, 0.85, 0.4)): obj(n + '_spk', cone_mesh(0.28 - 0.03 * k, 0.0, 0.5, 4), (0, 0.62, z), (-math.pi / 2, 0, math.pi / 4), B, SP)
+        for k, (y, z) in enumerate(((0.45, 1.25), (0.1, 1.36), (-0.25, 1.3))): obj(n + '_spkh', cone_mesh(0.22, 0.0, 0.42, 4), (0, y, z), (0, 0, math.pi / 4), ch.neck, SP)
     if mask:
         MM = pattern_mat('plain', mask); part(n + '_msk', (1.34, 0.14, 0.34), (0, -0.64, 1.1), MM, ch.neck, bev=0.06)
         for sd in (-1, 1): obj(n + '_mke', sphere_mesh(0.09, 8), (sd * 0.3, -0.72, 1.1), (0, 0, 0), ch.neck, mat('#f4f1ea', 0.4), scale=(1.4, 0.4, 0.5))
