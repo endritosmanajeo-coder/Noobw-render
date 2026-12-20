@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# render outputs and audio builds stay out of git
+out/
+build/
+v/
+*.mp4
+*.wav
+*.mp3
