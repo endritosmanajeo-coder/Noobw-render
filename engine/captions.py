@@ -35,6 +35,7 @@ def build(ep: Episode):
         ev.append([txt, t0, t1, who]); i += 1
     for j, (txt, t0, t1, who) in enumerate(ev):
         nxt = ev[j + 1][1] if j + 1 < len(ev) else t1 + 0.4; end = nxt if nxt - t1 < 0.55 else t1 + 0.3
+        end = max(end, t0 + 0.12)                                   # whisper can give zero-length words
         clean = re.sub(r"[^\w' ?!]", '', txt).upper(); key = any(re.sub(r"[^\w']", '', x).lower() in KEY for x in txt.split())
         col = key_col if key else COL.get(who, '&H00FFFFFF'); it = '\\i1' if who in ITAL else ''
         sz = f'\\fs{key_size}' if key else ''

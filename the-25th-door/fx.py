@@ -70,7 +70,13 @@ for f0, kk in ((round(0.35 * FPS), 1.0), (S('s10') + round(0.86 * (E('s10') - S(
     for i, w in enumerate((1.0, 0.7, 0.45, 0.25, 0.12)): add(f0 + i, lambda im, k=w * kk, i_=f0 + i: punch(im, k, i_))
 # looking OUT of the calendar through door 5: dark cardboard frame with a soft edge
 FR = np.zeros((H, W), np.float32); cv2.rectangle(FR, (int(W * 0.1), int(H * 0.16)), (int(W * 0.9), int(H * 0.86)), 1.0, -1); FR = cv2.GaussianBlur(FR, (0, 0), W / 30)
-for i in range(S('s03'), E('s03')): add(i, lambda im: (im.astype(np.float32) * (0.08 + 0.92 * FR[..., None])).astype(np.uint8))
+for i in range(S('s03'), E('s03')): add(i, lambda im: (im.astype(np.float32) * (0.22 + 0.78 * FR[..., None])).astype(np.uint8))
+# lift: the hook must be bright (QA), the door-5 POV and the floor shot were too dark
+def gain(g): return lambda im: cv2.convertScaleAbs(im, alpha=g, beta=4)
+for i in range(0, S('s01')): add(i, gain(1.35))
+for i in range(S('s03'), E('s03')): OPS.setdefault(i, []).insert(0, gain(2.3))
+for i in range(S('s05a'), E('s05a')): add(i, gain(1.4))
+for i in range(S('s10'), NF): add(i, gain(1.35))
 # grade: warm living room, cold cardboard world, dusky giant
 def grade(i):
     if i >= S('s10'): return (1.04, 1.0, 0.97, 0)

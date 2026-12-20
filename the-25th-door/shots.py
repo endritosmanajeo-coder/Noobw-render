@@ -244,7 +244,7 @@ def s10(t, d, T):   # "And today, someone is opening door twenty-one.": Noob's h
     W['ghand'].pose(tab + Vector((1.5 * S * 0.0, -6, 6)), 2.2, 1.0, 0.9, 0.3, T, aim=(0.6, -0.4, -0.7)); W['gthumb'].pose(tab + Vector((-2, -8, -4)), 1.0, 1.0, 0.6, 0.2, T, aim=(0.3, -0.5, 0.8))
     k = eio(seg(t, 0.25 * d, d)); o_ = snap(t, 0.86 * d, 0.12)
     W['geye'].obj.location = wpos(GCAL['root'], (0, -0.64, GCAL['topz'])); W['geye'].set(o_, (0.0, 0.25)); topdoor(GCAL, 0.35 * o_ + 0.05, 0.0)
-    pos = ctr + Vector((lerp(3.0, -40.0, k), lerp(-40.0, -560.0, k), lerp(-4.0, 60.0, k))); look = ctr + Vector((0, 0, lerp(-4.0, 70.0, k)))
+    pos = ctr + Vector((lerp(3.0, -30.0, k), lerp(-40.0, -330.0, k), lerp(-4.0, 45.0, k))); look = ctr + Vector((0, 0, lerp(-4.0, 60.0, k)))
     shoot(pos, look, lerp(28, 22, k), roll=lerp(0.0, -0.06, k), shake=0.0015, t=T)
 
 SH_ = [(0.0, c00), (WT(('ours', 'hours'), L(1) + 1.0, L(1) + 2.6) - 0.05, s01), (L(2) - 0.1, s02), (L(3) - 0.1, s03), (WT('tooth', L(3), LE(3) - 0.6) - 0.05, s03b),
