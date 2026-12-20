@@ -6,7 +6,7 @@ Workspace paths `/home/claude/assets/{mocap,facekit,vfx,gpt3d}` are symlinks to 
 |---|---|---|---|
 | `mocap/` | 45 BVH motion clips (crying, scared, sad/depressed walks, old man, joy, comforting, protecting a child, holding hands, wave, bow, walk, run...) + `INDEX.txt` (all 2,500 CMU motion names) + `READMEFIRST.txt` | CMU Graphics Lab Motion Capture Database, BVH conversion by B. Hahne (cgspeed). Free for all uses, incl. commercial; don't resell the data itself. Copied from github.com/sfd158/cmu-mocap. | `lib/mocap.py` |
 | `facekit/src/` | GPT 6.3 Pro face sheets (eyes, mouths, extras, old, kit2 = lashes + lipstick), fabrics, town textures, skies, VFX, magic, far town | Made by the channel owner with GPT (our own assets) | `lib/facekit.py` (`FK.build()` slices them into `facekit/<sheet>/`) |
-| `facekit/seamless/` | The 8 textures made truly seamless by Claude (flower fabric rebuilt with whole flowers) | derived from the above | box-projected image materials |
+| `facekit/seamless/` | The 8 textures, all truly seamless (flower fabric rebuilt by Claude with whole flowers; stone = GPT redo SandyCobbles, passes the 3x3 seam test) | derived from the above | box-projected image materials |
 | `vfx/` | Sliced effect sprites (fire, smoke, sparks, dust, explosion, steam, sparkle, ring, rays, heart), `fire_loop/0-7.png` (one flame, smooth loop), `m00-m15` magic swirl / tear splash / dust puff sequences | GPT sheets, sliced/derived by Claude | `lib/gptkit.py` `billboard()` |
 | `gpt3d/hair` | 8 hair/hat GLBs (head = cylinder r 0.3125, scale x1.984 onto our head) | GPT Pro | `GK.hair()` |
 | `gpt3d/props` | round glasses, W cane | GPT Pro | `GK.glasses()`, `GK.prop()` |
