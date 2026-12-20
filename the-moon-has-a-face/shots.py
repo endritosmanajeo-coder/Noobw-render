@@ -3,6 +3,8 @@ import sys, json, math, random, time, os; sys.path.insert(0, '/home/claude/bl')
 from studio import *; import studio
 from moonhill import *
 from lipsync import letters_to_shapes
+import wardrobe as WD_
+from wardrobe import pattern_mat as PM_
 import soundfile as sf
 P = '/home/claude/p18'
 TM = json.load(open(P + '/build/timing.json')); LN = TM['lines']; END = TM['end']; WD = TM['words']
@@ -59,6 +61,20 @@ SK = ['#f5cd30', '#eab892', '#cc8e69', '#7c5c46', '#ffcc99', '#f5cd30']; SH_ = [
 PN = ['#2c3e50', '#34495e', '#7f8c8d', '#1f3a93', '#5d4037', '#212121']; HR = [('short', '#3e2723'), ('long', '#f1c40f'), ('cap', None), ('bun', '#5d4037'), ('spiky', '#212121'), ('short', '#d35400')]
 HR = [('glb:messy', '#5a3620'), ('glb:long', '#f0d58a'), ('glb:afro', '#2b1d14'), ('glb:pony', '#c0392b'), ('glb:slick', '#1c1c1c'), ('glb:spiky', '#d35400')]
 TP = [Char(f'tp{i}', dict(skin=SK[i], shirt=SH_[i], pants=PN[i], arms='shirt', hair=HR[i][0], hairc=HR[i][1], face='kid1', boots='#2b1d14')) for i in range(6)]
+# ---- WARDROBE: they were taken from their beds -> everyone in night clothes (Noob W keeps his design)
+_mia = PM_('stars', '#ffb3d9', '#ffe066')
+WD_.dress(MI, top=_mia, bottom=_mia, arms=_mia, collar='#ffffff', buttons=4, cuffs='#ffffff', slippers=('bunny', '#f4f1ea'))
+_gr = PM_('dots', '#c9b3e6', '#ffffff')
+WD_.dress(GR, top=_gr, bottom=_gr, gown=_gr, cardigan='#c99a2e', curlers='#ff8fb8', slippers=('plain', '#7b2d3b'))
+_TPO = [dict(p=('stripes', '#5dade2', '#ffffff'), cap='#c0392b', cuffs='#ffffff', slippers=('plain', '#1f3a5a')),
+        dict(p=('checks', '#c0392b', '#1c1c1c'), robe=('#8d6e63', 'knit'), belt='#3e2723', slippers=('plain', '#5d6d7e')),
+        dict(p=('dots', '#58d68d', '#ffffff'), mask='#2c3e50', collar='#ffffff', buttons=4, slippers=('plain', '#145a32')),
+        dict(p=('stripes', '#f5b7b1', '#ffffff'), cap='#16a085', slippers=('bunny', '#f4f1ea')),
+        dict(p=('plain', '#aab7b8', '#ffffff'), robe=('#1f3a93', 'knit'), belt='#f4d03f', slippers=('plain', '#1c2833')),
+        dict(p=('checks', '#2980b9', '#1a5276'), cap='#f4d03f', buttons=4, collar='#1a5276', slippers=('plain', '#784212'))]
+for ch_, o_ in zip(TP, _TPO):
+    pm_ = PM_(*o_.pop('p')); WD_.dress(ch_, top=pm_, bottom=pm_, arms=pm_, **o_)
+CAN, CANL = WD_.candle('gcandle')
 cam = make_cam()
 CURT = [0.0]
 _pose0 = Char.pose
@@ -78,7 +94,7 @@ def make_fog():
     Lk(cd.outputs['View Distance'], mr.inputs['Value']); Lk(mr.outputs['Result'], pw.inputs[0]); Lk(pw.outputs[0], mu.inputs[0]); Lk(mu.outputs[0], ms.inputs['Fac'])
     Lk(gi.outputs[0], ms.inputs[1]); Lk(em.outputs[0], ms.inputs[2]); Lk(ms.outputs[0], go.inputs[0]); return mr, mu, em
 FMR, FMU, FEM = make_fog()
-SKIPFOG = ('moon_m', 'moonface_m', 'mcloud_m', 'mist_m', 'beam_m')
+SKIPFOG = ('moon_m', 'moonface_m', 'mcloud_m', 'mist_m', 'beam_m', 'smoke_m')
 for m_ in list(D.materials):
     if not m_.use_nodes or m_.name in SKIPFOG or m_.name.startswith('im_'): continue
     nt_ = m_.node_tree; out_ = next((n for n in nt_.nodes if n.type == 'OUTPUT_MATERIAL'), None)
@@ -95,12 +111,16 @@ def night(haze=1.0, moon_e=1.9):
     SUN.data.energy = 0.9; SUN.data.color = (0.62, 0.74, 1.0); FILL.data.energy = 160; set_windows(W, 2.8); SC.view_settings.exposure = 0.35
     FMR.inputs['From Min'].default_value = 20; FMR.inputs['From Max'].default_value = 260; FMU.inputs[1].default_value = 0.55 * haze; FEM.inputs['Color'].default_value = (0.03, 0.045, 0.09, 1)
     for l in W['lamps']: l.data.energy = 260
+    T_ = CURT[0]; W['lamps'][1].data.energy = 260 * (0.15 if (math.sin(T_ * 31) > 0.86 or math.sin(T_ * 7.3 + 1) > 0.97) else 1.0)
+    W['smoke_map'].inputs['Location'].default_value = (0.0, -T_ * 0.16, 0.0)
+    for o_ in W['smoke']: o_.hide_render = False
     W['stars'].hide_render = False; MOON.strength(moon_e); KEY.data.energy = 0; W['mist_a'].default_value = 0.32
 def day():
     RAMP[0].color = (0.78, 0.86, 0.97, 1); RAMP[1].color = (0.32, 0.55, 0.9, 1); WBG.inputs['Strength'].default_value = 0.9
     SUN.data.energy = 3.6; SUN.data.color = (1.0, 0.92, 0.8); FILL.data.energy = 0; set_windows(W, 0.0); SC.view_settings.exposure = 0.35
     FMR.inputs['From Min'].default_value = 40; FMR.inputs['From Max'].default_value = 400; FMU.inputs[1].default_value = 0.22; FEM.inputs['Color'].default_value = (0.75, 0.84, 0.95, 1)
     for l in W['lamps']: l.data.energy = 0
+    for o_ in W['smoke']: o_.hide_render = True
     W['stars'].hide_render = True; MOON.strength(0.9); KEY.data.energy = 0; W['mist_a'].default_value = 0.16
 def sun_from(vec, elev_deg=None):
     d = Vector(vec).normalized(); SUN.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
@@ -131,6 +151,7 @@ def snap(t, at, dur=0.12): return eout(seg(t, at, at + dur))
 def park():
     park_all(); KEY.data.energy = 0; KEY.location = (0, 0, -50); W['beam'].location = (0, -900, 0)
     for o_ in W['dust']: o_.location = (0, -900, 0)
+    CAN.location = (0, -900, 0)
     for n in W['houses']: shutters(W, n, 0.0)
 def street_folk(T, rise=0.0, face='kid1', look=(0, 0), spin=0.0, tilt=0.0):
     POS = [(-2.6, 24), (2.4, 28), (-0.6, 33), (3.0, 37), (-3.2, 41), (0.8, 46)]
@@ -189,14 +210,16 @@ def s06(t, d, T):   # GRAN at her window, shutters half shut: "Don't look at it!
     night(); moon_at((300, 380, 160)); mset(1, 1, (0.6, 0.3), 0.6)
     shutters(W, 'nh', 0.55 - 0.1 * math.sin(T * 10) ** 2)
     GR.place(-2.75, -15.75, 0.55, yaw_to(0, 1), 0.86); GR.pose(up=0.1, aL=0.9, aR=0.9, lean=0.15); act(GR, 'gran', T, 'gran', seed=4, blink=False, look=dart(T, 2, 10))
-    gp = head(GR); k = eio(t / d); tt = WT('takes', L(6)) - (L(6) - 0.1); sz = eout(seg(t, tt - 0.05, tt + 0.12))
+    gp = head(GR); k = eio(t / d); tt = WT('takes', L(6)) - (L(6) - 0.1); sz = eout(seg(t, tt - 0.05, tt + 0.12)); CAN.location = gp + Vector((1.05, 0.55, -1.75)); CANL.data.energy = 18 * (0.8 + 0.2 * math.sin(T * 21) * math.sin(T * 6.1))
     shoot(gp + Vector((0.5, 3.6 - 0.7 * k, 0.1)), gp + Vector((0, 0, 0.1)), 30 + 18 * sz, fstop=3.2, focus=gp, shake=0.0035 + 0.006 * sz, t=T); key(gp + Vector((2.5, 3, 1.2)), gp, 260 * (0.8 + 0.2 * math.sin(T * 23) * math.sin(T * 7.3)), (1.0, 0.72, 0.45))
-def s07(t, d, T):   # Noob covers Mia's eyes and pulls her back to the door; she is already floating a little
-    night(); moon_at((-10, 470, 175)); mset(1, 1, (0.2, 0.9), 0.7, glow=1)
-    k = eio(seg(t, 0.2, d)); y = lerp(-4.0, -13.5, k)
-    MI.place(-0.2, y + 0.6, 0.9 * (1 - k) + 0.35, yaw_to(0, 1), KM); MI.pose(sL=0.6 * (1 - k), sR=0.6 * (1 - k), up=0.4 * (1 - k), lL=0.2, lR=-0.2); MI.face('lily_scared', None, False, (0, -10))
-    N.place(0.0, y - 0.9, 0, yaw_to(0, 1), KS); N.pose(aL=1.45, aR=1.45, up=0.3, lean=-0.1, lL=0.3 * math.sin(T * 10), lR=-0.3 * math.sin(T * 10)); act(N, 'scared', T, None, blink=False, look=(0, -16))
-    np_ = head(N); shoot(np_ + Quaternion((0, 0, 1), lerp(0.5, -0.25, eio(t / d))) @ Vector((2.2, 5.6, -1.4)), np_ + Vector((-0.3, 0, -0.5)), 22, roll=0.05 * math.sin(T * 3), shake=0.007, t=T); key(np_ + Vector((2, 4, 1.5)), np_, 300)
+def s07(t, d, T):   # from the doorway: Noob grabs Mia from behind, hands over her eyes, dragging her in while she starts to float up
+    night(); moon_at((-10, 470, 175)); mset(1, 1, (0.0, 0.6), 0.75, glow=1)
+    k = eio(seg(t, 0.3, d)); y = lerp(-2.6, -9.5, k); lift = 1.0 * eout(seg(t, 0.0, 0.5)) * (1 - 0.7 * k) + 0.12 * math.sin(T * 5)
+    MI.place(0.0, y, lift, yaw_to(0, -1), KM); MI.pose(sL=0.55, sR=0.55, up=0.35, lL=0.3 + 0.2 * math.sin(T * 6), lR=-0.25 + 0.2 * math.sin(T * 6 + 1), bob=0.0)
+    MI.face('lily_scared', None, False, (0, -8))
+    N.place(-0.85, y + 0.95, 0, yaw_to(0.25, -1), KS); N.pose(aL=0.75, aR=1.6, sL=0.05, sR=0.3, up=0.15, lean=-0.16, lL=0.35 * math.sin(T * 11), lR=-0.35 * math.sin(T * 11))
+    act(N, 'scared', T, None, blink=False, look=(0, -12))
+    np_ = head(N); shoot(Vector((lerp(-3.0, -2.2, k), y - 4.4, 1.6)), Vector((-0.3, y + 0.6, 3.5)), 22, roll=0.04 * math.sin(T * 3), shake=0.006, t=T); key(np_ + Vector((1.5, -4, 1.5)), np_, 380)
 def s08(t, d, T):   # MORNING: everyone is back, facing away... then only their HEADS swivel all the way round, with the moon's grin
     day(); moon_at((-60, 520, 260)); mset(0, 0, (0, 0), 0.8, sac=0.0)
     street_folk(T, 0.0, 'kid1', (0, 0))

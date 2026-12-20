@@ -195,9 +195,35 @@ def stars(n=1400, R=900, seed=7):
     me = D.meshes.new('stars'); me.from_pydata([tuple(v) for v in vs], [], fs); me.update()
     return obj('stars', me, (0, 0, 0), (0, 0, 0), None, mat('#ffffff', 1.0, 0.0, emit=6.0))
 
+_SM = {}
+def siding_mat(col):
+    """painted wood siding: thin dark horizontal grooves + a little grain (Object coords, no UVs)"""
+    if ('sid', col) in _SM: return _SM[('sid', col)]
+    m = D.materials.new('siding'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; Lk = nt.links.new; b = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord'); w = N.new('ShaderNodeTexWave'); w.wave_type = 'BANDS'; w.bands_direction = 'Z'; w.inputs['Scale'].default_value = 0.9; w.inputs['Distortion'].default_value = 0.0
+    Lk(tc.outputs['Object'], w.inputs['Vector']); g = N.new('ShaderNodeMath'); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = 0.93; Lk(w.outputs['Fac'], g.inputs[0])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (*lin(col), 1); mx.inputs[7].default_value = (*[v * 0.45 for v in lin(col)], 1)
+    Lk(g.outputs[0], mx.inputs[0]); Lk(mx.outputs[2], b.inputs['Base Color']); bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.4; Lk(g.outputs[0], bp.inputs['Height']); Lk(bp.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.8; _SM[('sid', col)] = m; return m
+def shingle_mat(col):
+    if ('shg', col) in _SM: return _SM[('shg', col)]
+    m = D.materials.new('shingles'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; Lk = nt.links.new; b = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord'); br = N.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 1.6; br.inputs['Mortar Size'].default_value = 0.03; br.offset = 0.5
+    br.inputs['Color1'].default_value = (*lin(col), 1); br.inputs['Color2'].default_value = (*[v * 0.75 for v in lin(col)], 1); br.inputs['Mortar'].default_value = (*[v * 0.35 for v in lin(col)], 1)
+    Lk(tc.outputs['Object'], br.inputs['Vector']); Lk(br.outputs['Color'], b.inputs['Base Color'])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; Lk(br.outputs['Fac'], bp.inputs['Height']); Lk(bp.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.85; _SM[('shg', col)] = m; return m
+def cobble_mat():
+    m = D.materials.new('cobble'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; Lk = nt.links.new; b = N['Principled BSDF']
+    tc = N.new('ShaderNodeTexCoord'); br = N.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = 0.9; br.inputs['Mortar Size'].default_value = 0.06; br.inputs['Mortar Smooth'].default_value = 0.6
+    br.inputs['Color1'].default_value = (*lin('#55545c'), 1); br.inputs['Color2'].default_value = (*lin('#46454d'), 1); br.inputs['Mortar'].default_value = (*lin('#232227'), 1)
+    Lk(tc.outputs['Object'], br.inputs['Vector']); Lk(br.outputs['Color'], b.inputs['Base Color'])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.6; Lk(br.outputs['Fac'], bp.inputs['Height']); Lk(bp.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.55; b.inputs['Specular IOR Level'].default_value = 0.4; return m
+
 def house(name, x, y, yaw, wall, roof, trim='#3b2f2f', h=8.0, w=11.0, d=9.0, W=None):
     """small storybook house, facade at -y (local). Returns root; W[name+'_sh'] = list of shutter hinges (0 open .. 1 shut)."""
-    r = empty(name, (x, y, 0), None, (0, 0, yaw)); WL = mat(wall, 0.85); RF = mat(roof, 0.75); TR = mat(trim, 0.7)
+    r = empty(name, (x, y, 0), None, (0, 0, yaw)); WL = siding_mat(wall); RF = shingle_mat(roof); TR = mat(trim, 0.7)
     part(name + '_b', (w, d, h), (0, d / 2, h / 2), WL, r, bev=0.06)
     tri_prism(name + '_g', w + 0.3, 5.0, d, (0, d / 2, h), WL, r)
     for sg in (-1, 1):
@@ -228,7 +254,7 @@ def lamp_post(name, x, y, W):
 def build_moonhill(rng):
     W = {'winmat': win_mat()}
     W['ground'] = terrain()
-    W['road'] = part('road', (10, 260, 0.12), (0, 100, 0.02), noise_mat('#4b4a50', '#5c5a60', 0.6, 0.9, 'cobble'), None, bev=0.02)
+    W['road'] = part('road', (10, 260, 0.12), (0, 100, 0.02), cobble_mat(), None, bev=0.02)
     part('curbL', (0.5, 260, 0.35), (-5.2, 100, 0.1), mat('#77736d', 0.9), None, bev=0.05); part('curbR', (0.5, 260, 0.35), (5.2, 100, 0.1), mat('#77736d', 0.9), None, bev=0.05)
     WALLS = ['#e8a0a8', '#a8d0e8', '#f2d48a', '#b8e0b0', '#d0b8e8', '#f0b890', '#9fd6cf', '#f4e3c1']
     ROOFS = ['#5a3d6b', '#2f4f6f', '#7a3b2e', '#3d5a3a', '#6b3a4a', '#4a3a2a']
@@ -282,5 +308,27 @@ def build_moonhill(rng):
     bb.inputs['Base Color'].default_value = (0.7, 0.8, 1.0, 1); bb.inputs['Emission Color'].default_value = (0.7, 0.8, 1.0, 1); bb.inputs['Emission Strength'].default_value = 1.4
     W['beam'] = obj('moonbeam', cone_mesh(5.0, 13.0, 120, 32), (0, -900, 0), (0, 0, 0), None, BM)
     W['dust'] = [part('dust', (0.12, 0.12, 0.12), (0, -900, 0), mat('#d8e6ff', 0.5, emit=6.0), None, bev=0.0) for _ in range(50)]
+    import wardrobe
+    W['telescope'] = wardrobe.telescope('tscope', (-2.6, -2.6, 1.3), (-0.05, 1, 0.42))
+    W['cats'] = [wardrobe.black_cat('cat1', (-15.5 - 4.0, 31.0, 13.0), -math.pi / 2 + 0.3, 1.1), wardrobe.black_cat('cat2', (0.0, -20.5, 13.1), math.pi / 2 + 0.4, 1.1)]
+    W['puddle'] = obj('puddle', cyl_mesh(1.3, 0.02, 32), (3.4, 27, 0.1), (0, 0, 0.5), None, mat('#1a2030', 0.08, spec=0.8), scale=(1, 1.6, 1))
+    SMK = D.materials.new('smoke_m'); SMK.use_nodes = True; nt = SMK.node_tree; bb = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping'); W['smoke_map'] = mp; nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.5; nz.inputs['Detail'].default_value = 6
+    nt.links.new(tc.outputs['UV'], mp.inputs['Vector']); nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
+    sub = nt.nodes.new('ShaderNodeVectorMath'); sub.operation = 'SUBTRACT'; sub.inputs[1].default_value = (0.5, 0.5, 0); nt.links.new(tc.outputs['UV'], sub.inputs[0])
+    sx = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(sub.outputs['Vector'], sx.inputs[0]); ab = nt.nodes.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; nt.links.new(sx.outputs['X'], ab.inputs[0])
+    edge = nt.nodes.new('ShaderNodeMapRange'); edge.clamp = True; edge.inputs['From Min'].default_value = 0.1; edge.inputs['From Max'].default_value = 0.45; edge.inputs['To Min'].default_value = 1; edge.inputs['To Max'].default_value = 0; nt.links.new(ab.outputs[0], edge.inputs['Value'])
+    top = nt.nodes.new('ShaderNodeMapRange'); top.clamp = True; top.inputs['From Min'].default_value = 0.05; top.inputs['From Max'].default_value = 1.0; top.inputs['To Min'].default_value = 1; top.inputs['To Max'].default_value = 0; nt.links.new(sx.outputs['Y'], top.inputs['Value'])
+    cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.45; cr.color_ramp.elements[1].position = 0.75; nt.links.new(nz.outputs['Fac'], cr.inputs['Fac'])
+    m1 = nt.nodes.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'; nt.links.new(cr.outputs['Color'], m1.inputs[0]); nt.links.new(edge.outputs['Result'], m1.inputs[1])
+    m2 = nt.nodes.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; nt.links.new(m1.outputs[0], m2.inputs[0]); nt.links.new(top.outputs['Result'], m2.inputs[1])
+    m3 = nt.nodes.new('ShaderNodeMath'); m3.operation = 'MULTIPLY'; m3.inputs[1].default_value = 0.55; nt.links.new(m2.outputs[0], m3.inputs[0]); nt.links.new(m3.outputs[0], bb.inputs['Alpha'])
+    bb.inputs['Base Color'].default_value = (0.4, 0.42, 0.5, 1); bb.inputs['Emission Color'].default_value = (0.3, 0.33, 0.42, 1); bb.inputs['Emission Strength'].default_value = 0.25; bb.inputs['Roughness'].default_value = 1
+    W['smoke'] = []
+    for hn in ('nh', 'hL0', 'hR0', 'hL1', 'hR1', 'hL2'):
+        ch_ = [o for o in D.objects if o.name.startswith(hn + '_ch')]
+        if not ch_: continue
+        bpy.context.view_layer.update(); p_ = ch_[0].matrix_world.translation
+        W['smoke'].append(obj('smoke', quad_mesh(4.0, 10.0), (p_.x, p_.y, p_.z + 6.8), (0, 0, 0), None, SMK))
     W['stars'] = stars()
     return W
