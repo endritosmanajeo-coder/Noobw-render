@@ -22,7 +22,16 @@ for w, t0, t1, who in WD:
         if sh in 'DCE' and EN[min(f, nF - 1)] < 0.25: sh = 'B'
         tr[f] = sh
 def mouth(who, T): return MOUTH.get(who, {}).get(int(T * FPS))
-def blinking(T, seed): per = 2.6 + (seed % 5) * 0.41; return ((T + seed * 0.77) % per) < 0.1
+_BL = {}
+def blinking(T, seed):
+    if seed not in _BL:
+        r_ = random.Random(100 + seed); t_ = r_.uniform(0.3, 1.5); ev = []
+        while t_ < 80:
+            ev.append(t_)
+            if r_.random() < 0.22: ev.append(t_ + 0.28)
+            t_ += r_.uniform(1.6, 4.4)
+        _BL[seed] = ev
+    return any(0 <= T - e < 0.1 for e in _BL[seed])
 def act(ch, kind, T, who=None, look=(0, 0), blink=True, seed=0): ch.face(kind, mouth(who, T) if who else None, blinking(T, seed) if blink else False, look)
 def dart(T, seed=0, amp=18): return (amp if int(T * 2.6 + seed) % 2 else -amp, 0)
 
@@ -51,6 +60,15 @@ PN = ['#2c3e50', '#34495e', '#7f8c8d', '#1f3a93', '#5d4037', '#212121']; HR = [(
 HR = [('glb:messy', '#5a3620'), ('glb:long', '#f0d58a'), ('glb:afro', '#2b1d14'), ('glb:pony', '#c0392b'), ('glb:slick', '#1c1c1c'), ('glb:spiky', '#d35400')]
 TP = [Char(f'tp{i}', dict(skin=SK[i], shirt=SH_[i], pants=PN[i], arms='shirt', hair=HR[i][0], hairc=HR[i][1], face='kid1', boots='#2b1d14')) for i in range(6)]
 cam = make_cam()
+CURT = [0.0]
+_pose0 = Char.pose
+def _alive(self, **kw):
+    T = CURT[0]; sd = (sum(map(ord, self.name)) % 17) * 0.37
+    for k_, amp, f_, o_ in (('up', 0.035, 0.5, 0), ('tilt', 0.04, 0.4, 1), ('yaw', 0.05, 0.35, 2), ('side', 0.015, 0.3, 3), ('aL', 0.03, 0.45, 4), ('aR', 0.03, 0.45, 5)):
+        kw[k_] = kw.get(k_, 0.0) + amp * wob(T, f_, sd + o_)
+    kw['bob'] = kw.get('bob', 0.0) + 0.025 * math.sin(T * 2 * math.pi * 0.28 + sd)
+    _pose0(self, **kw)
+Char.pose = _alive
 def make_fog():
     g = D.node_groups.new('FOG', 'ShaderNodeTree')
     g.interface.new_socket('Shader', in_out='INPUT', socket_type='NodeSocketShader'); g.interface.new_socket('Shader', in_out='OUTPUT', socket_type='NodeSocketShader')
@@ -60,7 +78,7 @@ def make_fog():
     Lk(cd.outputs['View Distance'], mr.inputs['Value']); Lk(mr.outputs['Result'], pw.inputs[0]); Lk(pw.outputs[0], mu.inputs[0]); Lk(mu.outputs[0], ms.inputs['Fac'])
     Lk(gi.outputs[0], ms.inputs[1]); Lk(em.outputs[0], ms.inputs[2]); Lk(ms.outputs[0], go.inputs[0]); return mr, mu, em
 FMR, FMU, FEM = make_fog()
-SKIPFOG = ('moon_m', 'moonface_m')
+SKIPFOG = ('moon_m', 'moonface_m', 'mcloud_m', 'mist_m', 'beam_m')
 for m_ in list(D.materials):
     if not m_.use_nodes or m_.name in SKIPFOG or m_.name.startswith('im_'): continue
     nt_ = m_.node_tree; out_ = next((n for n in nt_.nodes if n.type == 'OUTPUT_MATERIAL'), None)
@@ -77,13 +95,13 @@ def night(haze=1.0, moon_e=1.9):
     SUN.data.energy = 0.9; SUN.data.color = (0.62, 0.74, 1.0); FILL.data.energy = 160; set_windows(W, 2.8); SC.view_settings.exposure = 0.35
     FMR.inputs['From Min'].default_value = 20; FMR.inputs['From Max'].default_value = 260; FMU.inputs[1].default_value = 0.55 * haze; FEM.inputs['Color'].default_value = (0.03, 0.045, 0.09, 1)
     for l in W['lamps']: l.data.energy = 260
-    W['stars'].hide_render = False; MOON.strength(moon_e); KEY.data.energy = 0
+    W['stars'].hide_render = False; MOON.strength(moon_e); KEY.data.energy = 0; W['mist_a'].default_value = 0.32
 def day():
     RAMP[0].color = (0.78, 0.86, 0.97, 1); RAMP[1].color = (0.32, 0.55, 0.9, 1); WBG.inputs['Strength'].default_value = 0.9
     SUN.data.energy = 3.6; SUN.data.color = (1.0, 0.92, 0.8); FILL.data.energy = 0; set_windows(W, 0.0); SC.view_settings.exposure = 0.35
     FMR.inputs['From Min'].default_value = 40; FMR.inputs['From Max'].default_value = 400; FMU.inputs[1].default_value = 0.22; FEM.inputs['Color'].default_value = (0.75, 0.84, 0.95, 1)
     for l in W['lamps']: l.data.energy = 0
-    W['stars'].hide_render = True; MOON.strength(0.9); KEY.data.energy = 0
+    W['stars'].hide_render = True; MOON.strength(0.9); KEY.data.energy = 0; W['mist_a'].default_value = 0.16
 def sun_from(vec, elev_deg=None):
     d = Vector(vec).normalized(); SUN.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 def key(pos, look, e=600, col=(0.75, 0.85, 1.0)):
@@ -91,13 +109,28 @@ def key(pos, look, e=600, col=(0.75, 0.85, 1.0)):
 KS = 0.8; KM = 0.6
 def yaw_to(dx, dy): return math.atan2(dx, -dy)
 def head(ch): bpy.context.view_layer.update(); return ch.head.matrix_world.translation.copy()
-def moon_at(loc, cam_pos=None):
-    MOON.place(loc); sun_from(Vector(loc) - Vector((0, 0, 0)))
+def moon_at(loc, cam_pos=None, near=None):
+    f_ = near if near is not None else 1.0 - 0.26 * clamp(CURT[0] / END)
+    MOON.place(Vector(loc) * f_); sun_from(Vector(loc)); MOON.drift = CURT[0] * 0.05; MOON.roll = 0.07 * math.sin(CURT[0] * 0.55) + 0.03 * math.sin(CURT[0] * 1.7)
+_SAC = []
+_r = random.Random(77); _t = 0.0
+while _t < 80: _SAC.append((_t, (_r.uniform(-0.35, 0.35), _r.uniform(-0.25, 0.25)))); _t += _r.uniform(0.45, 1.3)
+def saccade(T):
+    cur = (0.0, 0.0); prev = (0.0, 0.0)
+    for t_, v in _SAC:
+        if t_ > T: break
+        prev, cur, ts_ = cur, v, t_
+    else: ts_ = 0.0
+    k = min(1.0, (T - ts_) / 0.07) if _SAC and T >= _SAC[0][0] else 1.0
+    return (prev[0] + (cur[0] - prev[0]) * k, prev[1] + (cur[1] - prev[1]) * k)
+def mset(oL, oR=None, look=(0, 0), smile=0.0, glow=0.0, sac=1.0):
+    sx, sy = saccade(CURT[0]); MOON.set(oL, oR, (look[0] + sac * sx, look[1] + sac * sy), smile, glow)
 def shoot(pos, look, lens, **kw):
     cam_set(cam, pos, look, lens, **kw); bpy.context.view_layer.update(); MOON.aim(cam.matrix_world.translation)
 def snap(t, at, dur=0.12): return eout(seg(t, at, at + dur))
 def park():
-    park_all(); KEY.data.energy = 0; KEY.location = (0, 0, -50)
+    park_all(); KEY.data.energy = 0; KEY.location = (0, 0, -50); W['beam'].location = (0, -900, 0)
+    for o_ in W['dust']: o_.location = (0, -900, 0)
     for n in W['houses']: shutters(W, n, 0.0)
 def street_folk(T, rise=0.0, face='kid1', look=(0, 0), spin=0.0, tilt=0.0):
     POS = [(-2.6, 24), (2.4, 28), (-0.6, 33), (3.0, 37), (-3.2, 41), (0.8, 46)]
@@ -108,59 +141,73 @@ def street_folk(T, rise=0.0, face='kid1', look=(0, 0), spin=0.0, tilt=0.0):
         ch.face(face, None, False, look)
 
 # ---------------- shots ----------------
-def c00(t, d, T):   # HOOK: Noob faces us in the dark street; behind him the giant moon's eyes SNAP open
-    night(); SC.view_settings.exposure = 0.7; MP = Vector((14, 250, 195)); moon_at(MP); o = snap(t, 0.35); MOON.set(o, o, (0, 0.6 * o), 0.0, glow=o)
-    N.place(0, 8, 0, yaw_to(1.4, -3.0), KS); N.pose(up=-0.1 + 0.35 * eout(seg(t, 0.5, 0.9)), aL=0.15, aR=0.15, lean=-0.06)
-    act(N, 'scared' if t > 0.45 else 'worried', T, None, blink=False, look=(0, -14) if t > 0.45 else (0, 0))
-    hp = head(N); pk = 0.6 * snap(t, 0.35, 0.18) * (1 - seg(t, 0.6, 1.2)); k = eio(t / d)
-    C_ = hp + Vector((1.6, -3.0 + 0.4 * k, -0.9)); dv = (MP - C_).normalized() * 0.5 + (hp - C_).normalized() * 0.5
-    shoot(C_, C_ + dv * 10, 20 + 4 * pk, shake=0.003 + 0.01 * pk, t=T); key(hp + Vector((2.0, -3, 1.6)), hp, 700)
+def c00(t, d, T):   # HOOK: Noob faces us; behind him the moon's eyes SNAP open; he freezes, eyes roll up; dolly-zoom: the moon looms
+    night(); SC.view_settings.exposure = 0.7; MP = Vector((14, 250, 195)); moon_at(MP); o = snap(t, 0.35); mset(o, o, (0, 0.6 * o), 0.0, glow=o, sac=0.0 if t < 0.8 else 1.0)
+    MOON.cloud_k = 0.6; turn = eio(seg(t, 0.75, 1.7))
+    N.place(0, 8, 0, yaw_to(1.4, -3.0), KS); N.pose(up=-0.1 + 0.3 * turn, yaw=0.55 * turn, aL=0.15, aR=0.15, lean=-0.06)
+    act(N, 'scared' if t > 0.4 else 'worried', T, None, blink=False, look=lerp((0, 0), (-16, -18), turn) if t > 0.4 else dart(T, 0, 18))
+    hp = head(N); pk = 0.6 * snap(t, 0.35, 0.18) * (1 - seg(t, 0.6, 1.2)); dz = 1.0 + 0.4 * eio(seg(t, 0.45, d))
+    th = -0.28 * eio(seg(t, 0.4, d)); C_ = hp + (Quaternion((0, 0, 1), th) @ Vector((1.6, -3.0, -0.9))) * dz; dv = (MP - C_).normalized() * 0.47 + (hp - C_).normalized() * 0.53
+    shoot(C_, C_ + dv * 10, (20 + 4 * pk) * dz, shake=0.003 + 0.01 * pk, t=T); key(hp + Vector((2.0, -3, 1.6)), hp, 700)
 def s01b(t, d, T):  # "...and it looked right at me": extreme close-up, the pupils slide onto the camera
-    night(); moon_at((0, 470, 175)); k = eio(seg(t, 0.1, 0.9 * d)); MOON.set(1, 1, (lerp(-1, 0, k), lerp(0.6, 0, k)), 0.0, glow=1)
-    c_ = Vector((0, 470, 175)); shoot(Vector((lerp(6, 0, k), 140, lerp(120, 150, k))), c_ + Vector((0, 0, 14)), lerp(48, 62, k), shake=0.002, t=T)
-def s02(t, d, T):   # the rule: the whole street slams its shutters, one house after another
-    night(); moon_at((-30, 470, 150)); MOON.set(0.25 + 0.2 * math.sin(T * 1.3) ** 2, None, (0, 0.4), 0.0)
-    for i, n in enumerate(W['houses']): shutters(W, n, eout(seg(t, 0.2 + 0.11 * (i % 9) + 0.05 * (i // 9), 0.42 + 0.11 * (i % 9) + 0.05 * (i // 9))))
-    k = eio(t / d); shoot(Vector((lerp(7, 3, k), lerp(-6, 2, k), lerp(16, 12, k))), Vector((0, 70, 30)), 22, shake=0.0015, t=T)
+    night(); moon_at((0, 470, 175)); k = eio(seg(t, 0.1, 0.9 * d)); mset(1, 1, (lerp(-1, 0, k), lerp(0.6, 0, k)), 0.0, glow=1, sac=0.0); MOON.cloud_k = 0.35
+    cz = eout(seg(t, 0.0, 0.3)); c_ = Vector(MOON.root.location); shoot(Vector((lerp(6, 0, k), 140, lerp(120, 150, k))), c_ + Vector((0, 0, 14 * 0.74)), lerp(28, 74, cz) + 12 * k, shake=0.002 + 0.012 * (1 - seg(t, 0.0, 0.5)), t=T)
+def s02(t, d, T):   # the rule: we glide down the street; shutter after shutter SLAMS shut, a wave racing from the moon toward us
+    night(); moon_at((-20, 470, 150)); mset(0.3 + 0.25 * math.sin(T * 1.3) ** 2, None, (0, 0.4), 0.0)
+    for i, n in enumerate(W['houses']):
+        if n == 'nh': shutters(W, n, 0.0); continue
+        row = int(n[2:]); t0_ = 0.25 + (8 - row) * 0.19 + (0.06 if n[1] == 'R' else 0.0); shutters(W, n, back(seg(t, t0_, t0_ + 0.22), 2.4))
+    k = eio(t / d); shoot(Vector((lerp(1.8, 0.4, k), lerp(-6, 16, k), lerp(1.4, 9.5, k))), Vector((-2, 120, lerp(30, 22, k))), 19, roll=lerp(0.06, -0.03, k), shake=0.0018, t=T)
 def s03(t, d, T):   # MIA on the garden wall, pointing up: "Noob, look! The moon is smiling at us!" (moon huge behind her, grinning)
-    night(); SC.view_settings.exposure = 0.6; MP = Vector((-9, 250, 200)); moon_at(MP); MOON.set(1, 1, (0.3, -0.2), 0.45 + 0.25 * eio(t / d), glow=0.5)
+    night(); SC.view_settings.exposure = 0.6; MP = Vector((-9, 250, 200)); moon_at(MP); mset(1, 1, (0.3, -0.2), 0.45 + 0.25 * eio(t / d), glow=0.5)
     MI.place(-0.6, -3.0, 1.3, yaw_to(-0.9, -1.0), KM); MI.pose(aL=2.7 + 0.12 * math.sin(T * 9), aR=0.3, up=0.25, bob=0.08 * abs(math.sin(T * 7))); act(MI, 'lily', T, 'mia', seed=2, look=(-10, -12))
     N.place(1.6, -5.2, 0, yaw_to(-0.3, 1), KS); N.pose(up=0.45); act(N, 'worried', T, seed=1, look=(0, -14))
-    mp = head(MI); k = eio(t / d); C_ = mp + Vector((-1.5, -3.2 + 0.5 * k, -0.8)); dv = (MP - C_).normalized() * 0.5 + (mp - C_).normalized() * 0.5
+    mp = head(MI); k = eio(t / d); C_ = mp + Quaternion((0, 0, 1), lerp(-0.45, 0.25, k)) @ Vector((-1.5, -3.0 + 0.4 * k, -0.8)); dv = (MP - C_).normalized() * 0.5 + (mp - C_).normalized() * 0.5
     shoot(C_, C_ + dv * 10, 21, shake=0.002, t=T); key(mp + Vector((-1.5, -3, 1.0)), mp, 520, (1.0, 0.82, 0.62))
 def s04a(t, d, T):  # "My little sister waved at it": from behind, tiny Mia waving up at the giant moon
-    night(); moon_at((-15, 470, 165)); MOON.set(1, 1, (0, 0.55), 0.35)
+    night(); moon_at((-15, 470, 165)); mset(1, 1, (0, 0.55), 0.35)
     MI.place(-0.6, -3.0, 1.3, yaw_to(0, 1), KM); MI.pose(sR=2.4 + 0.5 * math.sin(T * 8), aL=0.1, up=0.5); act(MI, 'lily', T, seed=2)
     N.place(2.4, -4.4, 0, yaw_to(-0.2, 1), KS); N.pose(up=0.4); act(N, 'worried', T, seed=1)
-    mp = head(MI); k = eio(t / d); shoot(mp + Vector((1.4, -6.5 + 1.0 * k, -1.2)), mp + Vector((-0.6, 6, 3.6)), 22, shake=0.0015, t=T)
+    mp = head(MI); k = eout(t / d); shoot(mp + Vector(lerp((1.6, -7.0, -1.3), (0.8, -2.4, -0.3), k)), mp + Vector((-0.6, 6, 3.6)), lerp(21, 26, k), shake=0.002, t=T)
 def s04b(t, d, T):  # "...and the moon WINKED back": close-up, the grin spreads, one eye closes
     night(); moon_at((0, 470, 175)); tw = WT('winked', L(4)) - (L(4) - 0.1) + 0.1
-    wk = math.sin(math.pi * seg(t, tw, tw + 0.35)); MOON.set(1, 1 - wk, (0, 0.5), eout(seg(t, 0.0, tw + 0.3)) * 0.8, glow=0.5)
-    c_ = Vector((0, 470, 175)); k = eio(t / d); shoot(Vector((0, lerp(90, 120, k), 140)), c_ + Vector((0, 0, -4)), lerp(42, 48, k), shake=0.002 + 0.006 * wk, t=T)
-def s05(t, d, T):   # "Then everyone who looked up started to float": townsfolk lift off the street toward the moon
-    night(); moon_at((-10, 470, 175)); MOON.set(1, 1, (0, 0.8), 0.6, glow=1)
-    rise = eio(seg(t, 0.15, d)); street_folk(T, rise, 'stare', (0, -18), spin=0.25)
-    k = eio(t / d); shoot(Vector((0.8, 14, 1.2)), Vector((0, 34, lerp(6, 13, k))), 21, shake=0.002, t=T)
+    wk = math.sin(math.pi * seg(t, tw, tw + 0.35)); mset(1, 1 - wk, (0, 0.5), eout(seg(t, 0.0, tw + 0.3)) * 0.8, glow=0.5)
+    c_ = Vector((0, 470, 175)); k = eio(t / d); shoot(Vector((0, lerp(90, 120, k), 140)), Vector(MOON.root.location) + Vector((0, 0, -4)), lerp(40, 48, k) + 9 * wk, shake=0.002 + 0.01 * wk, t=T)
+def s05(t, d, T):   # "Then everyone who looked up started to float": a moonbeam, dust rising, limp bodies drifting up toward the moon
+    night(); MP = Vector((-10, 470, 175)); moon_at(MP); mset(1, 1, (0, 0.8), 0.6 + 0.4 * eio(t / d), glow=1)
+    rise = eio(seg(t, 0.1, d)); street_folk(T, rise, 'stare', (0, -18), spin=0.35)
+    for i, ch in enumerate(TP):
+        ch.root.rotation_euler.x = 0.25 * rise * math.sin(T * 0.9 + i); ch.root.rotation_euler.y = 0.2 * rise * math.sin(T * 0.7 + i * 2)
+        ch.pose(up=0.7 * min(1, rise * 3), sL=0.35 + 0.15 * math.sin(T * 2 + i), sR=0.35 + 0.15 * math.sin(T * 2.3 + i), lL=0.25 * rise, lR=-0.2 * rise)
+    bc = Vector((0, 35, 0)); dirm = (MP - bc).normalized(); W['beam'].location = bc + dirm * 58; W['beam'].rotation_euler = dirm.to_track_quat('Z', 'Y').to_euler()
+    r_ = random.Random(9)
+    for k_, o_ in enumerate(W['dust']):
+        x0, y0, sp = r_.uniform(-5, 5), r_.uniform(28, 46), r_.uniform(1.5, 3.5); z_ = (r_.uniform(0, 14) + T * sp) % 14
+        o_.location = (x0 + 0.4 * math.sin(T * 1.3 + k_), y0, z_)
+    k = eio(t / d); shoot(Vector((lerp(2.5, 0.6, k), lerp(12, 15, k), lerp(0.9, 5.5, k))), Vector((0, 34, lerp(6, 16, k))), 21, roll=0.24 * k, shake=0.002, t=T)
 def s06(t, d, T):   # GRAN at her window, shutters half shut: "Don't look at it! It takes whoever it sees!"
-    night(); moon_at((300, 380, 160)); MOON.set(1, 1, (0.6, 0.3), 0.6)
+    night(); moon_at((300, 380, 160)); mset(1, 1, (0.6, 0.3), 0.6)
     shutters(W, 'nh', 0.55 - 0.1 * math.sin(T * 10) ** 2)
     GR.place(-2.75, -15.75, 0.55, yaw_to(0, 1), 0.86); GR.pose(up=0.1, aL=0.9, aR=0.9, lean=0.15); act(GR, 'gran', T, 'gran', seed=4, blink=False, look=dart(T, 2, 10))
-    gp = head(GR); k = eio(t / d); shoot(gp + Vector((0.5, 3.6 - 0.7 * k, 0.1)), gp + Vector((0, 0, 0.1)), 30, fstop=3.2, focus=gp, shake=0.0035, t=T); key(gp + Vector((2.5, 3, 1.2)), gp, 260, (1.0, 0.75, 0.5))
+    gp = head(GR); k = eio(t / d); tt = WT('takes', L(6)) - (L(6) - 0.1); sz = eout(seg(t, tt - 0.05, tt + 0.12))
+    shoot(gp + Vector((0.5, 3.6 - 0.7 * k, 0.1)), gp + Vector((0, 0, 0.1)), 30 + 18 * sz, fstop=3.2, focus=gp, shake=0.0035 + 0.006 * sz, t=T); key(gp + Vector((2.5, 3, 1.2)), gp, 260 * (0.8 + 0.2 * math.sin(T * 23) * math.sin(T * 7.3)), (1.0, 0.72, 0.45))
 def s07(t, d, T):   # Noob covers Mia's eyes and pulls her back to the door; she is already floating a little
-    night(); moon_at((-10, 470, 175)); MOON.set(1, 1, (0.2, 0.9), 0.7, glow=1)
+    night(); moon_at((-10, 470, 175)); mset(1, 1, (0.2, 0.9), 0.7, glow=1)
     k = eio(seg(t, 0.2, d)); y = lerp(-4.0, -13.5, k)
     MI.place(-0.2, y + 0.6, 0.9 * (1 - k) + 0.35, yaw_to(0, 1), KM); MI.pose(sL=0.6 * (1 - k), sR=0.6 * (1 - k), up=0.4 * (1 - k), lL=0.2, lR=-0.2); MI.face('lily_scared', None, False, (0, -10))
     N.place(0.0, y - 0.9, 0, yaw_to(0, 1), KS); N.pose(aL=1.45, aR=1.45, up=0.3, lean=-0.1, lL=0.3 * math.sin(T * 10), lR=-0.3 * math.sin(T * 10)); act(N, 'scared', T, None, blink=False, look=(0, -16))
-    np_ = head(N); shoot(np_ + Vector((2.6, 6.5, -0.6)), np_ + Vector((-0.3, 0, -0.9)), 24, shake=0.004, t=T); key(np_ + Vector((2, 4, 1.5)), np_, 300)
-def s08(t, d, T):   # MORNING: everyone is back on the street... and they all turn to us with the moon's grin
-    day(); moon_at((-60, 520, 260)); MOON.set(0, 0, (0, 0), 0.8)
-    turn = eout(seg(t, 0.55 * d, 0.55 * d + 0.25)); street_folk(T, 0.0, 'widegrin' if turn > 0.5 else 'kid1', (0, 0))
-    for i, ch in enumerate(TP): ch.root.rotation_euler.z = lerp(yaw_to(0, 1), yaw_to(0.1 * (i - 2.5), -1) + math.pi * 0, turn) if turn > 0 else yaw_to(0, 1)
-    k = eio(t / d); shoot(Vector((0.4, lerp(10, 15, k), 3.2)), Vector((0, 36, 3.0)), lerp(30, 38, k), shake=0.0015, t=T)
+    np_ = head(N); shoot(np_ + Quaternion((0, 0, 1), lerp(0.5, -0.25, eio(t / d))) @ Vector((2.2, 5.6, -1.4)), np_ + Vector((-0.3, 0, -0.5)), 22, roll=0.05 * math.sin(T * 3), shake=0.007, t=T); key(np_ + Vector((2, 4, 1.5)), np_, 300)
+def s08(t, d, T):   # MORNING: everyone is back, facing away... then only their HEADS swivel all the way round, with the moon's grin
+    day(); moon_at((-60, 520, 260)); mset(0, 0, (0, 0), 0.8, sac=0.0)
+    street_folk(T, 0.0, 'kid1', (0, 0))
+    for i, ch in enumerate(TP):
+        t0_ = 0.5 * d + i * 0.07; tn = eout(seg(t, t0_, t0_ + 0.3)); ch.root.rotation_euler.z = yaw_to(0, 1)
+        ch.pose(yaw=math.pi * 0.97 * tn, up=0.05); ch.face('widegrin' if tn > 0.5 else 'kid1', None, False, (0, 0))
+    k = eio(t / d); cz = eout(seg(t, 0.5 * d, 0.5 * d + 0.16)); shoot(Vector((0.4, lerp(10, 15, k), 3.2)), Vector((0, 36, 3.6)), lerp(30, 35, k) + 16 * cz, shake=0.0015 + 0.006 * cz * (1 - seg(t, 0.5 * d + 0.2, 0.5 * d + 0.8)), t=T)
 def s09(t, d, T):   # "And my sister keeps asking me to look up": Mia turns, the moon's grin on her face; tilt up to the moon -> loop
-    day() if t < 0.5 * d else night(); MI.place(0.6, 6.0, 0, yaw_to(-0.2, -1), KM); tilt = eio(seg(t, 0.55 * d, d))
+    day() if t < 0.5 * d else night(); MI.place(0.6, 6.0, 0, yaw_to(-0.2, -1), KM); tilt = eout(seg(t, 0.55 * d, 0.55 * d + 0.4))
     MI.pose(aR=2.8 if t > 0.25 * d else 0.4, up=0.2); MI.face('miamoon' if t > 0.15 * d else 'lily', None, False, (0, -6))
-    moon_at((-10, 470, 175) if t >= 0.5 * d else (-60, 520, 260)); o = snap(t, 0.85 * d, 0.12); MOON.set(o, o, (0, 0.6 * o), 0.0, glow=o)
+    moon_at((-10, 470, 175) if t >= 0.5 * d else (-60, 520, 260), near=0.55 if t >= 0.5 * d else None); o = snap(t, 0.85 * d, 0.12); mset(o, o, (0, 0.6 * o), 0.0, glow=o)
     mp = head(MI); shoot(mp + Vector((0.3, -3.2, 0.1 - 0.6 * tilt)), Vector(lerp(mp, Vector((-10, 470, 175)), tilt * 0.06)) + Vector((0, 0, 30 * tilt)), 26 - 4 * tilt, shake=0.002, t=T)
     if t < 0.5 * d: key(mp + Vector((-2, -3, 1.5)), mp, 0)
 NAMES = None
@@ -171,7 +218,7 @@ LAST = [-1]
 def apply(f):
     i = max(j for j in range(len(SHOTS)) if FB[j] <= f); T = f / FPS; s0 = FB[i] / FPS; d = (FB[i + 1] - FB[i]) / FPS
     if LAST[0] != i: park(); LAST[0] = i
-    SHOTS[i][1](T - s0, d, T)
+    CURT[0] = T; MOON.cloud_k = 1.0; SHOTS[i][1](T - s0, d, T)
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'stills'
     if mode != 'stills' or not os.environ.get('NOCUTS'): json.dump({'names': [s[1].__name__ for s in SHOTS], 'fb': FB, 'end': END}, open(P + '/build/cuts.json', 'w'))

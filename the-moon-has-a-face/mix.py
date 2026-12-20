@@ -46,9 +46,10 @@ bed = stereo_bed(crickets_bed() * 0.035 * night_mask + lp(rng.normal(0, 1, N), 4
 # hook: eyes snap open (sting + snap), heartbeat under the stare
 s('snap', 0.33, 0.35); s('sting', 0.30, 0.25); s('heartbeat', ST('s01b'), 0.35)
 # the rule: shutters slam down the street, left/right
-for i in range(18):
-    tt = ST('s02') + 0.2 + 0.11 * (i % 9) + 0.05 * (i // 9) + 0.18
-    if tt < ST('s03'): put(slam(0.32 * rng.uniform(0.7, 1)), tt, 1.0, (-0.6 if i < 9 else 0.6))
+for row in range(9):                                                  # matches the shutter wave in shots.py (far -> near, elastic)
+    for side, off, pan in (('L', 0.0, -0.6), ('R', 0.06, 0.6)):
+        tt = ST('s02') + 0.25 + (8 - row) * 0.19 + off + 0.2
+        if tt < ST('s03'): put(slam((0.18 + 0.03 * row) * rng.uniform(0.8, 1)), tt, 1.0, pan)
 # wink: a bright 'shine' twinkle that turns wrong
 s('shine', WT('winked', L(4)) + 0.05, 0.35); s('drone', ST('s04b'), 0.22, dur=2.5)
 # float: whoosh + groan of wind as people lift off
@@ -61,6 +62,11 @@ put(slam(0.7), ST('s08') - 0.12, 1.0, 0.0); s('thud', ST('s08') - 0.12, 0.4)
 # morning: birds-ish ding sparkle, then the grin turn = scratch + sting
 s('hoot', ST('s08') + 0.1, 0.12); s('scratch', ST('s08') + 0.55 * SD('s08'), 0.25); s('sting', ST('s08') + 0.55 * SD('s08') + 0.02, 0.3)
 for fb in FB[1:-1]: s('whoosh', fb / 24 - 0.14, 0.1, dur=0.4)
+s('whoosh2', ST('s01b') - 0.05, 0.22, dur=0.5); s('sting', ST('s01b') + 0.25, 0.18)                       # crash zoom into the eyes
+tt6 = WT('takes', L(6)); s('sting', tt6 - 0.02, 0.2); s('whoosh', tt6 - 0.12, 0.15, dur=0.3)                  # Gran snap zoom
+for k in range(6): s('click', ST('s08') + 0.5 * SD('s08') + k * 0.07, 0.25, pan=-0.5 + 0.2 * k)               # heads swivel: dry clicks
+s('swoop', ST('s09') + 0.55 * SD('s09') - 0.1, 0.3)                                                           # whip-tilt up to the moon
+s('riser', ST('s05'), 0.12, dur=SD('s05'))
 SC_, _ = sf.read('/home/claude/p18/build/score.wav'); SC_ = np.pad(SC_, ((0, max(0, N - len(SC_))), (0, 0)))[:N]
 g = duck(voice, SR, depth_db=-9.0)
 mix = np.stack([voice, voice], 1) * 1.0 + sfx * 0.8 + SC_ * 0.26 * g[:, None]; mix /= max(1.0, np.abs(mix).max() / 0.97)
