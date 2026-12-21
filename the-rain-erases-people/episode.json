@@ -1,0 +1,21 @@
+{
+ "id": "the-rain-erases-people",
+ "title": "The rain erases people.",
+ "output": "noobw_the_rain_erases_people.mp4",
+ "fps": 24,
+ "dirs": {"final": "out/pp"},
+ "speakers": {"noob": "#FFFFFF", "girl": "#FFE14D"},
+ "captions": {
+  "keywords": ["rain", "erases", "finger", "storm", "everything", "umbrella", "indoors", "clouds", "girl", "mommy", "pavement", "smiled", "pouring", "outside", "fingers", "arm", "face", "remember", "drawing", "home", "blinked", "memory"],
+  "italic": [],
+  "margin_v": 470,
+  "hook": {"text": "DON'T GET WET", "sub": "THE RAIN ERASES YOU", "until": 2.6, "sub_size": 100},
+  "end_cta": "COULD YOU DRAW SOMEONE\\NFROM MEMORY?"
+ },
+ "gains": {},
+ "transitions": {
+  "s01": "zoom", "s02": "flash", "s03": "whip", "s04": "wipe", "s05": "whip", "s06": "dip", "s07": "match", "s08": "zoom", "s09": "dip",
+  "s10": "match", "s11": "zoom", "s12": "glitch", "s13": "whip", "s14": "flash", "s15": "zoom", "s16": "dip", "s17": "match", "s18": "zoom",
+  "s19": "dip", "s20": "flash", "s21": "match", "s22": "zoom", "s23": "flash", "s24": "dip", "s25": "whip", "s26": "match"
+ }
+}
