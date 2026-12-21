@@ -633,10 +633,26 @@ def hair(s, spec):
         part(n + '_glb', (0.16, 0.05, 0.05), (0, -0.69, 0.8), gm, N, bev=0.01)
     if spec.get('phones'):
         OR = mat('#e8862e', 0.2); PD = mat('#2a2a2e', 0.7)
-        obj(n + '_band', torus_mesh(0.74, 0.085), (0, 0, 0.75), (math.pi / 2, 0, 0), N, OR).scale = (1, 1.15, 1)
+        # headband that RESTS on the head (20 Dec fix: it used to be a full ring floating above the head and passing under the chin):
+        # up the sides, round the bevelled top edge, flat across the top; flat oval cross-section like a real band
+        RS, TOP, RC = HEAD_R + 0.08, 0.62 + 0.6 + 0.08, 0.30          # side line, top line, corner radius (head: r 0.62, top 1.22, bevel 0.22)
+        pts = [(-RS, 0.6), (-RS, TOP - RC)]
+        pts += [(-(RS - RC) + RC * math.cos(math.pi - k * math.pi / 16), TOP - RC + RC * math.sin(math.pi - k * math.pi / 16)) for k in range(1, 8)]
+        pts += [(-(RS - RC), TOP), ((RS - RC), TOP)]
+        pts += [((RS - RC) + RC * math.cos(math.pi / 2 - k * math.pi / 16), TOP - RC + RC * math.sin(math.pi / 2 - k * math.pi / 16)) for k in range(1, 8)]
+        pts += [(RS, TOP - RC), (RS, 0.6)]
+        cu = D.curves.new(n + '_bandc', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.065; cu.bevel_resolution = 3
+        spl = cu.splines.new('POLY'); spl.points.add(len(pts) - 1)
+        for i_, (x_, z_) in enumerate(pts): spl.points[i_].co = (x_, 0, z_, 1)
+        band = D.objects.new(n + '_band', cu); bpy.context.scene.collection.objects.link(band); band.parent = N; band.data.materials.append(OR); band.scale = (1, 1.9, 1)
+        top = D.curves.new(n + '_padc', 'CURVE'); top.dimensions = '3D'; top.bevel_depth = 0.05; top.bevel_resolution = 2
+        sp2 = top.splines.new('POLY'); sp2.points.add(3)
+        for i_, (x_, z_) in enumerate(((-0.42, TOP - 0.06), (-0.15, TOP - 0.07), (0.15, TOP - 0.07), (0.42, TOP - 0.06))): sp2.points[i_].co = (x_, 0, z_, 1)
+        tp = D.objects.new(n + '_bandpad', top); bpy.context.scene.collection.objects.link(tp); tp.parent = N; tp.data.materials.append(PD); tp.scale = (1, 1.6, 1)
         for x in (-1, 1):
-            obj(n + '_cup', cyl_mesh(0.3, 0.22, 40, 0.06), (x * 0.72, 0, 0.6), (0, math.pi / 2, 0), N, OR)
-            obj(n + '_pad', cyl_mesh(0.24, 0.08, 40), (x * 0.6, 0, 0.6), (0, math.pi / 2, 0), N, PD)
+            obj(n + '_cup', cyl_mesh(0.31, 0.24, 40, 0.07), (x * 0.74, 0, 0.6), (0, math.pi / 2, 0), N, OR)
+            obj(n + '_cap', cyl_mesh(0.19, 0.04, 32, 0.015), (x * 0.865, 0, 0.6), (0, math.pi / 2, 0), N, PD)
+            obj(n + '_pad', cyl_mesh(0.26, 0.1, 40, 0.03), (x * 0.6, 0, 0.6), (0, math.pi / 2, 0), N, PD)
 
 # ---------------- easing / timing ----------------
 def clamp(x, a=0.0, b=1.0): return a if x < a else b if x > b else x

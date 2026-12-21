@@ -1,0 +1,21 @@
+{
+ "id": "every-hug-swaps-your-ages",
+ "title": "Every hug swaps your ages.",
+ "output": "noobw_every_hug_swaps_your_ages.mp4",
+ "fps": 24,
+ "dirs": {"final": "out/pp"},
+ "speakers": {"noob": "#FFFFFF", "gm": "#FFB3E6", "old": "#FFE08A", "girl": "#FFB347"},
+ "captions": {
+  "keywords": ["hug", "ages", "grandparents", "ninety", "90", "tomorrow", "stairs", "dance", "once", "childhood", "care", "tight", "little", "photo", "found", "too"],
+  "italic": [],
+  "margin_v": 470,
+  "hook": {"text": "EVERY HUG", "sub": "SWAPS YOUR AGES", "until": 2.6, "sub_size": 110},
+  "end_cta": "WHO WOULD YOU GIVE\\NYOUR CHILDHOOD TO?"
+ },
+ "gains": {},
+ "transitions": {
+  "s01": "zoom", "s02": "whip", "s03": "zoom", "s04": "whip", "s05": "flash", "s06": "wipe", "s07": "zoom", "s08": "dip",
+  "s09": "match", "s10": "glitch", "s11": "whip", "s12": "dip", "s13": "match", "s14": "zoom", "s15": "spin", "s16": "flash",
+  "s17": "whip", "s18": "zoom", "s19": "whip", "s20": "match", "s21": "dip", "s22": "zoom", "s23": "flash", "s24": "match"
+ }
+}
