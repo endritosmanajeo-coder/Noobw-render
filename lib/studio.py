@@ -360,9 +360,12 @@ def ink_mat():
     nt.links.new(mx.outputs[0], N['Material Output'].inputs['Surface']); _INK.append(m); return m
 def add_ink(o, thick=0.03):
     me = o.data
-    while len(me.materials) < 2: me.materials.append(None)
-    o.material_slots[1].link = 'OBJECT'; o.material_slots[1].material = ink_mat()
-    md = o.modifiers.new('ink', 'SOLIDIFY'); md.thickness = thick; md.offset = 1.0; md.use_flip_normals = True; md.material_offset = 1; md.use_even_offset = True
+    if len([m for m in me.materials if m is not None]) > 1:      # multi-material mesh: put ink in a NEW last slot, shell offset past all colours (indices clamp to it)
+        n = len(me.materials); me.materials.append(ink_mat()); off = n
+    else:
+        while len(me.materials) < 2: me.materials.append(None)
+        o.material_slots[1].link = 'OBJECT'; o.material_slots[1].material = ink_mat(); off = 1
+    md = o.modifiers.new('ink', 'SOLIDIFY'); md.thickness = thick; md.offset = 1.0; md.use_flip_normals = True; md.material_offset = off; md.use_even_offset = True
 def park_all():
     for c in CHARS: c.place(0, 0, -900); c.pose()
 
