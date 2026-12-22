@@ -112,6 +112,10 @@ def main():
             lv = base - fall * 20 * math.log10(max(6, r['dist']) / 12) + (3 if r['size'] > 2 else 0) - (0 if r.get('front', True) else 2)
             if lv < base - 16 or r['t'] - last < .035: continue
             last = r['t']; x, h, l = fx(files[q % len(files)]); x = panned(x * db(min(lv, base + 3) - l), r['pan'] * .8); t2 = max(0, r['t'] - h); add(hits, x, t2); ns += 1; (log.append((r['t'], 'step_' + sh, files[q % len(files)], x, t2)) if lv > base - 6 else None)
+    nk_ = 0
+    for sh in C:                                                           # cars and benches that a shoe kicks away
+        for q, r in enumerate(TL.steps.get('kick_' + sh, [])):
+            car_ = r['what'].startswith('car'); f = ('kick_car' if car_ else ('kick_wood_1', 'kick_wood_2')[q % 2]); x, h, l = fx(f); lv = (-11.5 if car_ else -16.5) - 14 * math.log10(max(7, r['dist']) / 12) - (0 if r['front'] else 3); add(hits, panned(x * db(max(-26, min(-9.5, lv)) - l), r['pan'] * .85), max(0, r['t'] - h)); nk_ += 1
     x, h, l = fx('stomp_hero'); add(hits, x * db(-8 - l), 0.0); log.append((0.0, 'first', 'stomp_hero', x * db(-8 - l), 0.0))             # the very first picture is already a step
     # s4: the world through his headphones
     mu = np.zeros((N, 2)); st = C['s4'] + 2.75; x, h, l = fx('bong')
@@ -124,7 +128,7 @@ def main():
     if abs(len(x) - N) > 5: print('NOTE score.wav has another length: run score.py again')
     sfx = (hits * db(dn)[:, None] + bed(TL, N)) * gate[:, None]; mus = music * db(dm)[:, None] * gate[:, None]; res = {}
     low = ss.butter(1, 125 / (SR / 2), output='sos'); sfx, mus = (x - .50 * ss.sosfiltfilt(low, x, axis=0) for x in (sfx, mus))                # a phone cannot play the deep part, it only eats loudness
-    for name, y in (('mix', sfx + mus + voice), ('mix_nomusic', sfx + voice)): y, lu, tp = master(y, -14.0); sf.write(f'{B}/{name}.wav', y, SR, subtype='PCM_24'); res[name] = y; print(f'{name}.wav  {len(y) / SR:.3f} s  {lu:.1f} LUFS  true peak {tp:.2f} dB  ({ns} steps)')
+    for name, y in (('mix', sfx + mus + voice), ('mix_nomusic', sfx + voice)): y, lu, tp = master(y, -14.0); sf.write(f'{B}/{name}.wav', y, SR, subtype='PCM_24'); res[name] = y; print(f'{name}.wav  {len(y) / SR:.3f} s  {lu:.1f} LUFS  true peak {tp:.2f} dB  ({ns} steps, {nk_} things kicked away)')
     if 'dump' in sys.argv: np.savez_compressed('/tmp/stems32.npz', voice=voice.astype(np.float32), sfx=sfx.astype(np.float32), mus=mus.astype(np.float32))
     check(TL, N, voice, sfx, mus, log, res)
 def check(TL, N, voice, sfx, mus, log, res):

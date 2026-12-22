@@ -13,6 +13,7 @@ def env(x, pts): t = np.arange(len(x)) / SR; return x * np.interp(t, *zip(*pts))
 math_sin = lambda x: float(np.sin(x))
 WOODY = [(74, .5, 1.), (118, .42, .9), (171, .34, .9), (246, .26, .8), (352, .2, .7), (515, .14, .55), (760, .10, .4), (1130, .07, .3)]                                    # a whole timber house as a drum
 GLASSY = [(1730, .10, .5), (2410, .09, .7), (3260, .08, .8), (4380, .06, .6), (5700, .05, .4)]
+def GLASSBIT(r): return pk(modal(burst(3, r, 1500, 14000), [(f, t, g) for f, t, g in GLASSY], .35))
 def stomp(sd, f=1.0, near=1.0):
     """a shoe as big as a bus: deep blow, cracking road, the timber of the house answers, windows and dishes rattle"""
     r = np.random.default_rng(sd); n = int(.7 * SR); e = np.arange(n) / SR; grit_ = pk(bp(r.normal(0, 1, n) * (r.random(n) < .05), 500, 6500, 1)) * np.exp(-e / .09); wood = pk(modal(burst(6, r, 40, 2500), [(q * f * r.uniform(.96, 1.04), t, g) for q, t, g in WOODY], .7)); gl = pk(modal(burst(2, r, 800, 12000), [(q * r.uniform(.95, 1.05), t, g) for q, t, g in GLASSY], .3))
@@ -63,6 +64,9 @@ def make_new():
     F.save('ting', room(pk(modal(burst(.6, r, 2000, 16000), [(2637, 1.6, 1.), (5274, 1.0, .6), (7911, .6, .4), (3951, .9, .3)], 1.8)), .35, 1.2), .002)
     F.save('house_breath', room(lay(1.6, (rec('394732', .4, 1.5, .55, 60, 2500, fi=.1, fo=.2), 0, 1.), (rec('242909', .08, .58, .45, 60, 2500, fi=.05, fo=.2), .85, .9)), .08), .05)
     F.save('house_sit', room(lay(1.0, (big_creak(1, .8, .75), 0, 1.), (rec('399449', .3, .9, .8, 60, 3500, fi=.03, fo=.2), .1, .6), (thud(52, 60, .10, .4), .55, .9)), .14, .5), .02)
+    r2 = np.random.default_rng(77); metal = pk(modal(burst(4, r2, 150, 9000), [(q_ * r2.uniform(.97, 1.03), t_, g_) for q_, t_, g_ in ((212, .22, 1.), (347, .20, .9), (528, .17, .8), (811, .15, .7), (1244, .12, .6), (1890, .09, .5), (2870, .07, .4), (4100, .05, .3))], .6))
+    F.save('kick_car', room(grit(lay(1.1, (thud(58, 90, .10, .35), 0, 1.), (rec('413274', .54, .95, .95, 60, fo=.15), 0, .9), (metal, .0, .9), (rec('430702', .488, 1.4, 1.05, 250, fo=.3), .02, .55), (rec('424603', .75, .95, .92, 250, 5000, fo=.05), .10, .28), (GLASSBIT(r2), .05, .35)), .5, 4), .16, .6), .004)
+    for i, sd in enumerate((81, 82)): q3 = np.random.default_rng(sd); F.save(f'kick_wood_{i + 1}', room(grit(lay(.8, (pk(modal(burst(3, q3, 120, 7000), [(f_ * q3.uniform(.8, 1.3), t_, g_) for f_, t_, g_ in BED[:7]], .3)), 0, 1.), (rec('400653', (5.6, 1.2)[i], (6.1, 1.6)[i], 1.1, 200, fo=.1), .01, .7), (thud(80, 60, .05, .2), 0, .7), (rec('412157', .34, .55, .8, 120, fo=.1), 0, .5)), .4, 4), .14, .5), .003)
     F.save('pat', room(lay(.25, (pl(77), 0, .8), (thud(130, 60, .02, .08), 0, .6)), .10), .003); F.save('house_hum', room(lay(1.0, (pk(np.sin(2 * np.pi * np.cumsum(92 + 14 * np.sin(np.pi * T(.8) / .8)) / SR) * np.sin(np.pi * T(.8) / .8) ** 1.2 * (1 + .5 * np.sin(2 * np.pi * np.cumsum(2 * (92 + 14 * np.sin(np.pi * T(.8) / .8))) / SR))), 0, 1.), (big_creak(1, .5, .9, '433749', .3, .7), .1, .25)), .12), .1)
 def wind(n, seed=4): x = np.concatenate([rec('45642', 1.0, 11.0, .85, 90, 5000, fi=.5, fo=.5)] * (n // int(10 / .85 * SR) + 2))[:n]; return np.stack([x, np.roll(x, 2311)], 1)
 if __name__ == '__main__':

@@ -63,7 +63,18 @@ def stroke(c, t, k, v, dur=.19):
 def lullaby(t0, st, n=4, vel=.85, seed=3, wob=.9): return box([(t0 + i * st, M[i % 4], vel * (1 if i % 4 else 1.08)) for i in range(n)], seed, wob)
 
 L = {k: v for k, v in TL.lines.items()}; J = json.load(open('/home/claude/p31/build/real.json')); E = J['events']; S_ = J['cuts']
-def fan(c, notes, g=1.0, seed=5): d = max(t + dur for t, m, dur, v, s in notes) - min(q[0] for q in notes) + .3; t0 = min(q[0] for q in notes); c.put(brass([(t - t0, m, dur, v, s) for t, m, dur, v, s in notes], d, seed), t0, g)
+def real(notes, d):
+    """the same notes played by recorded trumpets, horns and trombones (VSCO 2 CE, CC0)"""
+    S = orch.Score(d + 1.0, seed=9)
+    for t, m, dur, v, _s in notes:
+        k = 'stac' if dur < .16 else 'sus'; inst = ('tpt_' if m >= 64 else 'hrn_' if m >= 54 else 'tbn_') + k; S.note(inst, t, m, dur, v, att=.004, rel=.10, human=.002)
+        if m >= 69: S.note('hrn_' + k, t, m - 12, dur, v * .92, att=.004, rel=.10, human=.004)
+        if m < 60: S.note('tbn_' + k, t, m, dur, v, att=.004, rel=.10, human=.004)
+    y = soxr.resample(S.render(verb=.16, verb_secs=1.2, bright=1.0, comp=False), orch.SR, SR); return y
+def fan(c, notes, g=1.0, seed=5):
+    d = max(t + dur for t, m, dur, v, s in notes) - min(q[0] for q in notes) + .3; t0 = min(q[0] for q in notes); ns = [(t - t0, m, dur, v, s) for t, m, dur, v, s in notes]; toy = brass(ns, d, seed)
+    if any(s for *_q, s in ns): c.put(toy, t0, g); return                 # a trumpet that loses its courage: only the toy one can do that
+    y = real(ns, d); n = int(min(d, .5) * SR); r = lambda x: np.sqrt((x[:n] ** 2).mean()) + 1e-9; y = y * r(toy) / r(y); m = max(len(y), len(toy)); z = np.zeros((m, 2)); z[:len(y)] += .95 * y; z[:len(toy)] += .22 * toy; c.put(z, t0, g)
 def chord(c, t, ms, dur, v, sag=None, g=1.0): fan(c, [(t + .004 * i, m, dur, v, sag) for i, m in enumerate(ms)], g, int(t * 10) + 3)
 def braam(c, t, dur, v=1.0):
     """the villain chord: low D, Eb, G#: brass, tremolo strings, piano, drum"""

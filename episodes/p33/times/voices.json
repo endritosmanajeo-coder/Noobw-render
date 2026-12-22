@@ -1,0 +1,242 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 1.87,
+"heard": "Ho, ho, ho! Merry Christmas!",
+"words": [
+{
+"word": "HO!",
+"start": 0.085,
+"end": 0.22
+},
+{
+"word": "HO!",
+"start": 0.52,
+"end": 0.52
+},
+{
+"word": "HO!",
+"start": 0.96,
+"end": 0.96
+},
+{
+"word": "MERRY",
+"start": 1.34,
+"end": 1.44
+},
+{
+"word": "CHRIST-",
+"start": 1.44,
+"end": 1.84
+}
+]
+},
+"02": {
+"len": 2.18,
+"heard": "This is not a chimney.",
+"words": [
+{
+"word": "THIS...",
+"start": 0.005,
+"end": 0.32
+},
+{
+"word": "IS",
+"start": 0.32,
+"end": 0.86
+},
+{
+"word": "NOT",
+"start": 0.86,
+"end": 1.32
+},
+{
+"word": "A",
+"start": 1.32,
+"end": 1.6
+},
+{
+"word": "CHIMNEY.",
+"start": 1.615,
+"end": 2.16
+}
+]
+},
+"03": {
+"len": 1.605,
+"heard": "Oooooooh",
+"words": [
+{
+"word": "AAAAAAH!",
+"start": 0,
+"end": 1.8
+}
+]
+},
+"04": {
+"len": 1.075,
+"heard": "That's its nose!",
+"words": [
+{
+"word": "THAT'S",
+"start": 0.01,
+"end": 0.34
+},
+{
+"word": "ITS",
+"start": 0.34,
+"end": 0.48
+},
+{
+"word": "NOSE!",
+"start": 0.48,
+"end": 1.025
+}
+]
+},
+"05": {
+"len": 2.12,
+"heard": "Ho, ho, ho!",
+"words": [
+{
+"word": "HO",
+"start": 0,
+"end": 0.6
+},
+{
+"word": "HO",
+"start": 0.88,
+"end": 0.9
+},
+{
+"word": "HOOOO!",
+"start": 1.0,
+"end": 2.07
+}
+]
+},
+"06": {
+"len": 1.58,
+"heard": "Merry Christmas.",
+"words": [
+{
+"word": "MERRY...",
+"start": 0.01,
+"end": 0.5
+},
+{
+"word": "CHRISTMAS.",
+"start": 0.5,
+"end": 1.53
+}
+]
+},
+"07": {
+"len": 1.095,
+"heard": "next house",
+"words": [
+{
+"word": "NEXT",
+"start": 0.01,
+"end": 0.44
+},
+{
+"word": "HOUSE!",
+"start": 0.44,
+"end": 1.045
+}
+]
+},
+"09": {
+"len": 1.285,
+"heard": "Now, blow!",
+"words": [
+{
+"word": "NOW...",
+"start": 0.005,
+"end": 0.34
+},
+{
+"word": "BLOW.",
+"start": 0.62,
+"end": 1.235
+}
+]
+},
+"10": {
+"len": 1.13,
+"heard": "What do we say?",
+"words": [
+{
+"word": "WHAT",
+"start": 0.005,
+"end": 0.26
+},
+{
+"word": "DO",
+"start": 0.26,
+"end": 0.4
+},
+{
+"word": "WE",
+"start": 0.4,
+"end": 0.54
+},
+{
+"word": "SAY?",
+"start": 0.54,
+"end": 1.08
+}
+]
+},
+"11": {
+"len": 1.515,
+"heard": "Thank you, Mom.",
+"words": [
+{
+"word": "THANK",
+"start": 0.005,
+"end": 0.26
+},
+{
+"word": "YOU...",
+"start": 0.26,
+"end": 0.7
+},
+{
+"word": "MOM.",
+"start": 1.02,
+"end": 1.465
+}
+]
+},
+"12": {
+"len": 0.495,
+"heard": "MOM?!",
+"words": [
+{
+"word": "MOM?!",
+"start": 0.01,
+"end": 0.76
+}
+]
+},
+"13": {
+"len": 0.6,
+"heard": "Bless you!",
+"words": [
+{
+"word": "BLESS",
+"start": 0.005,
+"end": 0.2
+},
+{
+"word": "YOU.",
+"start": 0.2,
+"end": 0.55
+}
+]
+}
+}
+}
