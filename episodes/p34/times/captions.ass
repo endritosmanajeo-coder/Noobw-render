@@ -1,0 +1,49 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,Luckiest Guy,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,9,3,5,20,20,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:25.08,T,,0,0,0,,{\pos(540,190)\fs96\c&H00FF9FC8}THE MONSTER'S MOM
+Dialogue: 1,0:00:00.00,0:00:03.12,T,,0,0,0,,{\pos(318,312)\fs100\c&H0030CDF5}DAD: ?
+Dialogue: 1,0:00:03.12,0:00:04.49,T,,0,0,0,,{\pos(318,312)\fs92\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}DAD: NOPE
+Dialogue: 1,0:00:00.00,0:00:04.49,T,,0,0,0,,{\pos(772,312)\fs84\c&H00B9B9B9}MOM: ?
+Dialogue: 1,0:00:04.49,0:00:10.85,T,,0,0,0,,{\pos(300,312)\fs76\c&H00B9B9B9}DAD: NOPE
+Dialogue: 1,0:00:04.49,0:00:10.85,T,,0,0,0,,{\pos(780,312)\fs118\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MOM:
+Dialogue: 1,0:00:10.85,0:00:25.08,T,,0,0,0,,{\pos(540,312)\fs84\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}BEST FRIENDS NOW
+Dialogue: 2,0:00:00.04,0:00:00.52,T,,0,0,0,,{\pos(540,1430)\fs138\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}WHERE...
+Dialogue: 2,0:00:00.52,0:00:01.48,T,,0,0,0,,{\pos(540,1430)\fs138\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}IS MY
+Dialogue: 2,0:00:01.48,0:00:02.31,T,,0,0,0,,{\pos(540,1430)\fs138\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}SON?!
+Dialogue: 2,0:00:03.08,0:00:04.29,T,,0,0,0,,{\pos(540,1430)\fs104\c&H00F5C878\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}WRONG HOUSE.
+Dialogue: 2,0:00:04.56,0:00:05.54,T,,0,0,0,,{\pos(540,1430)\fs140\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}IT IS...
+Dialogue: 2,0:00:05.54,0:00:06.48,T,,0,0,0,,{\pos(540,1430)\fs140\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}THREE...
+Dialogue: 2,0:00:06.48,0:00:07.04,T,,0,0,0,,{\pos(540,1430)\fs140\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}A. M.
+Dialogue: 2,0:00:08.23,0:00:08.87,T,,0,0,0,,{\pos(540,1430)\fs122\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}IS THAT...
+Dialogue: 2,0:00:08.87,0:00:10.02,T,,0,0,0,,{\pos(540,1430)\fs122\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}AVOCADO?
+Dialogue: 2,0:00:10.10,0:00:10.79,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}WITH HONEY.
+Dialogue: 2,0:00:10.85,0:00:11.92,T,,0,0,0,,{\pos(540,1430)\fs180\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}AAAAAAH!
+Dialogue: 2,0:00:11.96,0:00:12.52,T,,0,0,0,,{\pos(540,1430)\fs130\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}LOOK!
+Dialogue: 2,0:00:12.52,0:00:13.20,T,,0,0,0,,{\pos(540,1430)\fs130\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MY LITTLE
+Dialogue: 2,0:00:13.20,0:00:14.50,T,,0,0,0,,{\pos(540,1430)\fs130\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}BABY!
+Dialogue: 2,0:00:14.55,0:00:15.79,T,,0,0,0,,{\pos(540,1430)\fs200\c&H00C8E6C8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MOOOM!
+Dialogue: 2,0:00:15.81,0:00:16.62,T,,0,0,0,,{\pos(540,1430)\fs120\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HAHAHA!
+Dialogue: 2,0:00:16.69,0:00:17.92,T,,0,0,0,,{\pos(540,1430)\fs200\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MOOOM!
+Dialogue: 2,0:00:17.94,0:00:19.02,T,,0,0,0,,{\pos(540,440)\fs92\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}3 HOURS LATER
+Dialogue: 2,0:00:19.02,0:00:20.38,T,,0,0,0,,{\pos(540,440)\fs92\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}7 HOURS LATER
+Dialogue: 2,0:00:18.26,0:00:19.14,T,,0,0,0,,{\pos(540,1430)\fs108\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MOM...
+Dialogue: 2,0:00:19.14,0:00:19.66,T,,0,0,0,,{\pos(540,1430)\fs108\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}CAN WE
+Dialogue: 2,0:00:19.66,0:00:20.36,T,,0,0,0,,{\pos(540,1430)\fs108\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}GO TO BED?
+Dialogue: 2,0:00:20.44,0:00:20.73,T,,0,0,0,,{\pos(540,1430)\fs160\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}FIVE
+Dialogue: 2,0:00:20.73,0:00:21.50,T,,0,0,0,,{\pos(540,1430)\fs160\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MINUTES!
+Dialogue: 2,0:00:22.16,0:00:22.56,T,,0,0,0,,{\pos(540,1430)\fs170\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}FREEEE!
+Dialogue: 2,0:00:22.64,0:00:22.91,T,,0,0,0,,{\pos(540,1430)\fs134\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}OH!
+Dialogue: 2,0:00:22.91,0:00:23.32,T,,0,0,0,,{\pos(540,1430)\fs134\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}DID I
+Dialogue: 2,0:00:23.32,0:00:23.92,T,,0,0,0,,{\pos(540,1430)\fs134\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}TELL YOU
+Dialogue: 2,0:00:23.92,0:00:24.01,T,,0,0,0,,{\pos(540,1430)\fs134\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}ABOUT-
+Dialogue: 3,0:00:24.02,0:00:25.08,T,,0,0,0,,{\pos(540,1430)\fs200\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}NOOOO!

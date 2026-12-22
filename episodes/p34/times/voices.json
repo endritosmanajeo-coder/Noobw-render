@@ -1,0 +1,268 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 2.255,
+"heard": "Where is my son?",
+"words": [
+{
+"word": "WHERE...",
+"start": 0.005,
+"end": 0.48
+},
+{
+"word": "IS",
+"start": 0.48,
+"end": 1.08
+},
+{
+"word": "MY",
+"start": 1.08,
+"end": 1.44
+},
+{
+"word": "SON?",
+"start": 1.44,
+"end": 2.205
+}
+]
+},
+"02": {
+"len": 0.99,
+"heard": "Wrong house.",
+"words": [
+{
+"word": "WRONG",
+"start": 0.01,
+"end": 0.32
+},
+{
+"word": "HOUSE.",
+"start": 0.32,
+"end": 0.94
+}
+]
+},
+"03": {
+"len": 2.47,
+"heard": "It is 3 a .m.",
+"words": [
+{
+"word": "IT",
+"start": 0.01,
+"end": 0.322
+},
+{
+"word": "IS...",
+"start": 0.322,
+"end": 0.967
+},
+{
+"word": "THREE...",
+"start": 0.99,
+"end": 1.933
+},
+{
+"word": "A.M.",
+"start": 1.933,
+"end": 2.47
+}
+]
+},
+"04": {
+"len": 1.8,
+"heard": "Is that avocado?",
+"words": [
+{
+"word": "IS",
+"start": 0,
+"end": 0.16
+},
+{
+"word": "THAT...",
+"start": 0.16,
+"end": 0.64
+},
+{
+"word": "AVOCADO?",
+"start": 0.64,
+"end": 1.75
+}
+]
+},
+"05": {
+"len": 0.675,
+"heard": "With Honey",
+"words": [
+{
+"word": "WITH",
+"start": 0.01,
+"end": 0.14
+},
+{
+"word": "HONEY.",
+"start": 0.14,
+"end": 0.625
+}
+]
+},
+"06": {
+"len": 1.48,
+"heard": "Bye!",
+"words": [
+{
+"word": "AAAAAH!",
+"start": 0.015,
+"end": 1.43
+}
+]
+},
+"07": {
+"len": 2.415,
+"heard": "Look, my little baby!",
+"words": [
+{
+"word": "LOOK!",
+"start": 0,
+"end": 0.38
+},
+{
+"word": "MY",
+"start": 0.56,
+"end": 0.8
+},
+{
+"word": "LITTLE",
+"start": 0.8,
+"end": 1.24
+},
+{
+"word": "BABY!",
+"start": 1.24,
+"end": 2.365
+}
+]
+},
+"08": {
+"len": 1.465,
+"heard": "Ahhh!",
+"words": [
+{
+"word": "MOOOM!",
+"start": 0.01,
+"end": 1.415
+}
+]
+},
+"09": {
+"len": 1.49,
+"heard": "MOOO!",
+"words": [
+{
+"word": "MOOOM!",
+"start": 0.005,
+"end": 1.44
+}
+]
+},
+"10": {
+"len": 2.135,
+"heard": "Mom, can we go to bed?",
+"words": [
+{
+"word": "MOM...",
+"start": 0.005,
+"end": 0.32
+},
+{
+"word": "CAN",
+"start": 0.88,
+"end": 1.26
+},
+{
+"word": "WE",
+"start": 1.26,
+"end": 1.4
+},
+{
+"word": "GO",
+"start": 1.4,
+"end": 1.56
+},
+{
+"word": "TO",
+"start": 1.56,
+"end": 1.7
+},
+{
+"word": "BED?",
+"start": 1.71,
+"end": 2.085
+}
+]
+},
+"11": {
+"len": 1.035,
+"heard": "Five minutes!",
+"words": [
+{
+"word": "FIVE",
+"start": 0.005,
+"end": 0.3
+},
+{
+"word": "MINUTES!",
+"start": 0.3,
+"end": 0.985
+}
+]
+},
+"12": {
+"len": 1.755,
+"heard": "Oh, did I tell you about -",
+"words": [
+{
+"word": "OH!",
+"start": 0.005,
+"end": 0.27
+},
+{
+"word": "DID",
+"start": 0.27,
+"end": 0.54
+},
+{
+"word": "I",
+"start": 0.54,
+"end": 0.675
+},
+{
+"word": "TELL",
+"start": 0.675,
+"end": 1.012
+},
+{
+"word": "YOU",
+"start": 1.012,
+"end": 1.282
+},
+{
+"word": "ABOUT-",
+"start": 1.282,
+"end": 1.755
+}
+]
+},
+"13": {
+"len": 1.29,
+"heard": "Bye!",
+"words": [
+{
+"word": "NOOOO!",
+"start": 0,
+"end": 1.24
+}
+]
+}
+}
+}
