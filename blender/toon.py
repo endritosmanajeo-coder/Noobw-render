@@ -284,7 +284,7 @@ class Kid:
             for side, sx in (('L', -1), ('R', 1)):
                 c.sh[side].location = (sx * 1.49, 0, 1.55); aw = sp.get('arm_w', 0.475)
                 s.arm[side] = Tube(f'{name}_arm{side}', c.body, am, lambda u: (aw, aw), n=36, rings=24, e=11, end='block', bev=0.085, cut=0.45, cmax=0.36, ink=0.022)
-                if slen: s.slv[side] = Tube(f'{name}_slv{side}', c.body, s.sleeve_m, lambda u: (aw + 0.035, aw + 0.035), n=36, rings=14, e=11, end='block', u1=slen, bev=0.085, cut=0.45, cmax=0.36, ink=0.02)
+                if slen: s.slv[side] = Tube(f'{name}_slv{side}', c.body, s.sleeve_m, lambda u: (aw + 0.035, aw + 0.035), n=36, rings=14, e=11, end='block', u1=slen, bev=0.085, cut=0.45, cmax=0.36, ink=0.02); s.arm[side].ex[:5] += 0.06      # the arm starts a little inside the sleeve: two caps in one plane flicker
                 s.leg[side] = Tube(f'{name}_leg{side}', c.body, s.pants_m, lambda u: (sp.get('leg_w', 0.485),) * 2, n=36, rings=24, e=11, end='block', bev=0.06, cut=0.45, cmax=0.36, ink=0.022)
                 c.hip[side].location = (sx * 0.495, 0, 0.0); an = empty(f'{name}_an{side}', (0, 0, 0), c.body); s.shoe[side] = an
                 if sp.get('shoes'):

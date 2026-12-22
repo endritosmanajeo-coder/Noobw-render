@@ -1,0 +1,130 @@
+{
+ "sr": 48000,
+ "lines": {
+  "01": {
+   "len": 1.36,
+   "words": [
+    {
+     "word": "I",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "word": "AM",
+     "start": 0.14,
+     "end": 0.28
+    },
+    {
+     "word": "CAPTAIN",
+     "start": 0.28,
+     "end": 0.6
+    },
+    {
+     "word": "W!",
+     "start": 0.6,
+     "end": 1.0
+    }
+   ]
+  },
+  "02": {
+   "len": 1.4,
+   "words": [
+    {
+     "word": "AND",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "I'M",
+     "start": 0.24,
+     "end": 0.66
+    },
+    {
+     "word": "THE",
+     "start": 0.66,
+     "end": 0.8
+    },
+    {
+     "word": "PLUNGER!",
+     "start": 0.8,
+     "end": 1.32
+    }
+   ]
+  },
+  "03": {
+   "len": 0.95,
+   "words": [
+    {
+     "word": "WHAT",
+     "start": 0.0,
+     "end": 0.2
+    },
+    {
+     "word": "WAS",
+     "start": 0.2,
+     "end": 0.4
+    },
+    {
+     "word": "THAT?!",
+     "start": 0.4,
+     "end": 0.8
+    }
+   ]
+  },
+  "04": {
+   "len": 1.876,
+   "words": [
+    {
+     "word": "WHO",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "word": "BROKE",
+     "start": 0.74,
+     "end": 1.0
+    },
+    {
+     "word": "MY",
+     "start": 1.0,
+     "end": 1.28
+    },
+    {
+     "word": "VASE?",
+     "start": 1.28,
+     "end": 1.68
+    }
+   ]
+  },
+  "05": {
+   "len": 0.42,
+   "words": [
+    {
+     "word": "HIM!",
+     "start": 0.0,
+     "end": 0.3
+    }
+   ]
+  },
+  "06": {
+   "len": 0.42,
+   "words": [
+    {
+     "word": "HIM!",
+     "start": 0.0,
+     "end": 0.34
+    }
+   ]
+  },
+  "07": {
+   "len": 0.396,
+   "words": [
+    {
+     "word": "HIM!",
+     "start": 0.0,
+     "end": 0.3
+    }
+   ]
+  }
+ }
+}
