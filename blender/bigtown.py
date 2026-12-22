@@ -200,7 +200,7 @@ def terrain(H, m):
         X_, Y_ = r.uniform(-250, 250), r.uniform(-70, 430)
         if abs(X_) < 34 and Y_ < 160 or (abs(X_) < 9): continue
         place('bt_tree_far', H['treeme'][i % 3], None, T(X_, Y_, float(ground(np.array(X_), np.array(Y_))) - .3, rz=r.uniform(0, 6), s=r.uniform(.9, 1.9)))
-    K = Kit('path'); P = [(3.5 * math.sin(q * .03), 118 + q, .05 + float(ground(np.array(3.5 * math.sin(q * .03)), np.array(118. + q)))) for q in range(0, 260, 6)]; K.add(grid([[(x_ + w, y_, z_ + .25) for x_, y_, z_ in P] for w in (6.5, 0, -6.5)][::-1], uv=(1, 1)), m['asphalt']); K.make()
+    K = Kit('path'); P = [(3.5 * math.sin(q * .03), 118 + q, .05 + float(ground(np.array(3.5 * math.sin(q * .03)), np.array(118. + q)))) for q in range(0, 260, 6)]; K.add(grid([[(x_ + w, y_, z_ + .02 + .23 * min(1., max(0., (y_ - 124) / 18))) for x_, y_, z_ in P] for w in (6.5, 0, -6.5)][::-1], uv=(1, 1)), m['asphalt']); K.make()
 def lots(H, m, plan):
     """what stays when a house gets up and leaves: earth, a few bricks, a pipe"""
     K = Kit('lots'); r = random.Random(5)

@@ -72,14 +72,14 @@ def effects():
     ev(s('s5', 1.25 / k), plop(3, 1.15, .2), -19, 'snowman loses his head', -.4); ev(s('s5', 1.02 / k), 'whip', -22); [ev(s('s5', (1.05 + .14 * i + .70) / k), 'whip', -24, 'present', (-.3, .2)[i % 2]) for i in (1, 3, 5, 7)]; ev(s('s5', 2.02 / k), 'pat', -17, 'lamp', .4); ev(s('s5', 2.04 / k), clang(8, 1.6), -22, 'lamp', .4, 0)
     ev(s('s6', .065), choo(), -5.5, 'CHOO', hit=0); ev(s('s6', .14), 'flyaway', -15, 'Santa flies'); ev(s('s6', .27), 'hero_whoosh', -12, 'Noob flies past', -.5); [ev(s('s6', .30 + .11 * i), ('kick_wood_1', 'pillow', 'kick_wood_2')[i % 3], -18 - i * .5, 'presents', (-.6, .5, -.1, .7, -.4)[i]) for i in range(5)]; ev(s('s6', .42), rec('360942', .0, .45, .9, 90, fo=.1), -17, 'splat', .3, 0)
     ev(s('s7', .0), jingle(.0, DU['s7'] + DU['s8'] - .02, 1.0, '235465'), -20, 'sleigh bells', stop=C['s9'] + .10); ev(s('s7', .05), 'blanket_whoosh_2', -20)
-    q = np.random.default_rng(5); [ev(s('s8', .10 + .062 * i), ('pillow', 'kick_wood_1', 'step_1', 'kick_wood_2')[i % 4], -21 - q.uniform(0, 3), 'present lands', q.uniform(-.8, .8)) for i in range(12)]
+    q = np.random.default_rng(5); [ev(s('s8', .10 + .062 * i), ('pillow', 'kick_wood_1', 'step_1', 'kick_wood_2')[i % 4], -16 - q.uniform(0, 3), 'present lands', q.uniform(-.8, .8)) for i in range(12)]
     la = .16 / 1.1; ev(s('s9', la), snowthud(1), -8, 'crash'); ev(s('s9', la), 'dad_land', -14); ev(s('s9', la - .12), 'whip', -19); [ev(s('s9', x), 'cloth_rustle_1', -22, 'legs') for x in (.26, .40)]; ev(s('s9', .72 / 1.1), plop(4, .85, .5), -13, 'pops up'); ev(s('s9', 1.25), rec('360942', .0, .4, 1.2, 150, fo=.1), -25, 'drip', .2, 0)
     a = 0
     for i in range(1, 5):
         t = i * pi / (8.0 * 1.5) - (C['ma'] % (pi / 12))                   # her slippers (walkv: one step every pi/12 s)
         if .02 < t < .62: a += 1; ev(s('ma', t), f'slipper_flap_{a}', -14.5, 'slipper', .4 - .2 * a)
     bw = wd('09', 1) - C['ma']; ev(s('ma', .02), 'blanket_whoosh_1', -20, 'tissue'); ev(s('ma', .32), 'creak_2', -21, 'nose comes down', -.3); ev(s('ma', bw - .24), 'cloth_rustle_1', -18, 'tissue on the nose'); ev(s('ma', bw - .26), 'blanket_whoosh_2', -20)
-    ev(s('mb', .05), honk(.56, 11), -7, 'HONK', hit=0); ev(s('mb', .76), honk(.38, 12, .7), -8.5, 'HONK', hit=0); ev(s('mb', .10), 'creak_1', -19, 'street rattles', .5); ev(s('mb', .12), 'drag', -20, 'slippers slide', stop=s('mb', .65)); [ev(s('mb', .30 + .13 * i), 'pillow', -25, 'snow falls', (-.6, .6, -.2, .4)[i]) for i in range(4)]
+    ev(s('mb', .05), honk(.56, 11), -7, 'HONK', hit=0); ev(s('mb', .76), honk(.38, 12, .7), -8.5, 'HONK', hit=0); ev(s('mb', .10), 'creak_1', -13, 'street rattles', .5); ev(s('mb', .12), 'drag', -20, 'slippers slide', stop=s('mb', .65)); [ev(s('mb', .30 + .13 * i), 'pillow', -25, 'snow falls', (-.6, .6, -.2, .4)[i]) for i in range(4)]
     ev(s('mc', .02), 'cloth_rustle_1', -23); ev(L['11'] - .30, 'house_hum', -19, 'it hums'); ev(L['11'] - .05, 'jaw', -22); ev(wd('11', 2) + .30, 'house_hum', -17, 'happy hum')
     ev(s('md', .10), 'eyes_wide', -17); ev(s('md', .12), 'jaw_drop', -15); ev(s('md', .60), 'gulp_quick', -21)
     ev(s('s10', .12), 'point_2', -17); ev(s('s10', .47), 'lids', -15, 'one eye opens'); ev(s('s10', .52), 'head_shake', -18, 'no no no', .4); ev(s('s10', .62), 'creak_1', -20, 'it grins')
