@@ -1,0 +1,16 @@
+{
+  "id": "my-episode",
+  "title": "In this town, ...",
+  "output": "noobw_my_episode.mp4",
+  "fps": 24,
+  "speakers": {"noob": "#FFFFFF", "kid": "#A0E857", "monster": "#E8C880"},
+  "captions": {
+    "keywords": ["never", "behind", "door"],
+    "italic": ["monster"],
+    "margin_v": 520,
+    "hook": {"text": "IN THIS TOWN...", "sub": "NEVER OPEN THE BACK DOOR", "until": 2.9},
+    "end_cta": "WOULD YOU HAVE OPENED IT?"
+  },
+  "post": {"embers_start": -1},
+  "loudness": {"I": -14, "TP": -1.2, "LRA": 11}
+}

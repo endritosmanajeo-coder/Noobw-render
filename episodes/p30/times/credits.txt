@@ -1,0 +1,35 @@
+Sound credits, "Full name" (p30)
+
+Real recordings: FSD50K collection (Freesound clips), every clip CC0 1.0 (no attribution required, listed anyway). New in this video, or reused from p29:
+  144159  BreakingNeck.wav  by cinevid  https://freesound.org/s/144159/
+  148796  Footsteps, Solid Wood, Female Socks, Jumping.wav  by SpliceSound  https://freesound.org/s/148796/
+  151919  Inhale.aif  by carroll27  https://freesound.org/s/151919/
+  160828  Bone slowly being broken.wav  by animationIsaac  https://freesound.org/s/160828/
+  188209  Individual child gasps.wav  by SpliceSound  https://freesound.org/s/188209/
+  222586  BOY SCREAM  by queen_westeros  https://freesound.org/s/222586/
+  242909  relieved sigh.wav  by Reitanna  https://freesound.org/s/242909/
+  243376  human male scream 2  by JohnsonBrandEditing  https://freesound.org/s/243376/
+  248258  floorboards creaking  by stondi  https://freesound.org/s/248258/
+  273384  wood_10b_startassneakers_shuffle.wav  by sturmankin  https://freesound.org/s/273384/
+  280205  flapping cloth.wav  by memuse  https://freesound.org/s/280205/
+  320456  Notebook close  by Kukensius  https://freesound.org/s/320456/
+  346694  Body fall_02.wav  by Adam_N  https://freesound.org/s/346694/
+  360462  Tapping.mp3  by Topschool  https://freesound.org/s/360462/
+  377736  Girl sighs  by BlueSiren  https://freesound.org/s/377736/
+  388518  SlippersOnWoodenFloor.wav  by singingmonk02  https://freesound.org/s/388518/
+  389170  Fabric Flap.wav  by akennedybrewer  https://freesound.org/s/389170/
+  389999  thump- cloth  by morganveilleux  https://freesound.org/s/389999/
+  396048  hard breath.wav  by rezidentevil  https://freesound.org/s/396048/
+  402759  CrackingKnuckles.wav  by AnusProductions  https://freesound.org/s/402759/
+  406625  Bathroom door slam open_inbetween hit.wav  by tlcolbe  https://freesound.org/s/406625/
+  406628  Bathroom door slam open with handle_harder hit.wav  by tlcolbe  https://freesound.org/s/406628/
+  413274  Door Slam  by Timmeh515  https://freesound.org/s/413274/
+  418853  clean wet gulps.wav  by Wizage  https://freesound.org/s/418853/
+  426229  zombie breath  by derjuli  https://freesound.org/s/426229/
+  431535  ACRYLIC NAILS TAPPING-St.R.wav  by AnnaFalzzzz  https://freesound.org/s/431535/
+  434548  Scared Breathing 2.flac  by TheCurlyOne  https://freesound.org/s/434548/
+  434549  Scared Breathing 1.flac  by TheCurlyOne  https://freesound.org/s/434549/
+
+Strings, harp and piano: VSCO 2 Community Edition by Versilian Studios (CC0)
+Music and the other effects: made for this video
+Voices: generated locally with Qwen3-TTS; the final scream is two real recordings (222586, 243376)

@@ -1,0 +1,79 @@
+{
+ "end": 16.9,
+ "cuts": {
+  "s0": 0.0,
+  "s1": 1.25,
+  "s2": 2.75,
+  "s3": 4.1,
+  "s4": 5.25,
+  "s5": 6.8,
+  "s6": 7.85,
+  "s7a": 9.7,
+  "s7b": 10.85,
+  "s7c": 11.85,
+  "s8": 12.95,
+  "s9": 14.0,
+  "s10": 16.0
+ },
+ "lines": {
+  "01": 0.55,
+  "02": 1.48,
+  "03": 4.78,
+  "04": 5.72,
+  "05": 6.86,
+  "06": 9.95,
+  "07": 14.55
+ },
+ "events": {
+  "monster_slide": 0.0,
+  "eyes_snap": 0.28,
+  "scream": 0.55,
+  "door_slam": 1.25,
+  "plunger_pop": 1.5,
+  "dad_land": 1.42,
+  "feet": 2.75,
+  "tilt_up": 2.98,
+  "groan": 3.3,
+  "neck_creak": 3.5,
+  "eyes_up": 4.2,
+  "droop": 4.5,
+  "gulp": 4.62,
+  "blanket1": 5.27,
+  "chatter1": 5.4,
+  "head_shake": 6.3,
+  "text_mom": 6.8,
+  "scream_mom": 6.86,
+  "door_creak": 7.92,
+  "slipper_flaps": [
+   8.45,
+   8.85
+  ],
+  "slipper_taps": [
+   9.2,
+   9.36,
+   9.52
+  ],
+  "look_down": 9.75,
+  "look_up": 10.42,
+  "foot_shuffle": 11.1,
+  "push_in": 11.85,
+  "crash_zoom": 12.95,
+  "look_feet": 13.1,
+  "eyes_wide": 13.4,
+  "jaw_clack": 13.5,
+  "gulp2": 13.7,
+  "blanket2": 14.02,
+  "chatter2": 14.95,
+  "taps2": [
+   15.42,
+   15.56,
+   15.7
+  ],
+  "eyes_slide": 15.76,
+  "mom_slide": 16.0,
+  "dive": 16.08,
+  "head_snap": 0.1,
+  "jaw_drop": 0.4,
+  "mom_snap": 16.42
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "sr": 48000,
+ "lines": {
+  "01": {
+   "text": "DAAAD!",
+   "len": 0.735,
+   "file_len": 1.285,
+   "words": [
+    {
+     "word": "DAAAD",
+     "start": 0.0,
+     "end": 0.735
+    }
+   ]
+  },
+  "02": {
+   "text": "I got this, buddy!",
+   "len": 1.225,
+   "file_len": 1.703,
+   "words": [
+    {
+     "word": "I",
+     "start": 0.01,
+     "end": 0.17
+    },
+    {
+     "word": "got",
+     "start": 0.17,
+     "end": 0.49
+    },
+    {
+     "word": "this",
+     "start": 0.49,
+     "end": 0.79
+    },
+    {
+     "word": "buddy",
+     "start": 1.01,
+     "end": 1.22
+    }
+   ]
+  },
+  "03": {
+   "text": "Nope.",
+   "len": 0.38,
+   "file_len": 0.76,
+   "words": [
+    {
+     "word": "Nope",
+     "start": 0.01,
+     "end": 0.38
+    }
+   ]
+  },
+  "04": {
+   "text": "Is he gone?",
+   "len": 0.575,
+   "file_len": 0.901,
+   "words": [
+    {
+     "word": "Is he gone?",
+     "start": 0.0,
+     "end": 0.575
+    }
+   ]
+  },
+  "05": {
+   "text": "MOOOM!",
+   "len": 1.0,
+   "file_len": 1.599,
+   "words": [
+    {
+     "word": "MOOOM",
+     "start": 0.0,
+     "end": 0.98
+    }
+   ]
+  },
+  "06": {
+   "text": "Who. Walked. On my carpet?",
+   "len": 2.775,
+   "file_len": 3.265,
+   "words": [
+    {
+     "word": "Who",
+     "start": 0.0,
+     "end": 0.52
+    },
+    {
+     "word": "Walked",
+     "start": 0.86,
+     "end": 1.58
+    },
+    {
+     "word": "On",
+     "start": 1.89,
+     "end": 2.03
+    },
+    {
+     "word": "my",
+     "start": 2.03,
+     "end": 2.23
+    },
+    {
+     "word": "carpet",
+     "start": 2.23,
+     "end": 2.775
+    }
+   ]
+  },
+  "07": {
+   "text": "Is she gone?",
+   "len": 0.755,
+   "file_len": 1.189,
+   "words": [
+    {
+     "word": "Is",
+     "start": 0.0,
+     "end": 0.15
+    },
+    {
+     "word": "she",
+     "start": 0.15,
+     "end": 0.31
+    },
+    {
+     "word": "gone",
+     "start": 0.31,
+     "end": 0.74
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,175 @@
+Size,File,Mesh,BodyPart,X,Y,Z,Triangles,Materials,Controls
+Kid,cardigan_chest.glb,cardigan_chest,chest,0.0,3.0,0.0,12176,fabric fabric2 trim button,
+Kid,cardigan_belly.glb,cardigan_belly,belly,0.0,2.0,0.0,9436,fabric fabric2 trim button,
+Kid,hoodie_chest.glb,hoodie_chest,chest,0.0,3.0,0.0,13528,fabric fabric2 metal trim,
+Kid,hoodie_belly.glb,hoodie_belly,belly,0.0,2.0,0.0,7168,fabric fabric2,
+Kid,puffer_chest.glb,puffer_chest,chest,0.0,3.0,0.0,19846,fabric trim fabric2 metal,
+Kid,puffer_belly.glb,puffer_belly,belly,0.0,2.0,0.0,6414,fabric trim fabric2 metal,
+Kid,track_jacket_chest.glb,track_jacket_chest,chest,0.0,3.0,0.0,14616,fabric fabric2 trim metal,
+Kid,track_jacket_belly.glb,track_jacket_belly,belly,0.0,2.0,0.0,10888,fabric fabric2 trim metal,
+Kid,overalls_chest.glb,overalls_chest,chest,0.0,3.0,0.0,9592,fabric fabric2 button trim metal,
+Kid,overalls_belly.glb,overalls_belly,belly,0.0,2.0,0.0,7180,fabric fabric2 trim,
+Kid,apron_chest.glb,apron_chest,chest,0.0,3.0,0.0,7416,trim fabric button,
+Kid,apron_belly.glb,apron_belly,belly,0.0,2.0,0.0,10180,trim fabric button fabric2,
+Kid,scarf_chest.glb,scarf_chest,chest,0.0,3.0,0.0,13518,fabric fabric2,
+Kid,scarf_belly.glb,scarf_belly,belly,0.0,2.0,0.0,3526,fabric fabric2 trim,
+Kid,backpack_chest.glb,backpack_chest,chest,0.0,3.0,0.0,8832,fabric2 trim fabric button,
+Kid,backpack_belly.glb,backpack_belly,belly,0.0,2.0,0.0,8528,fabric2 metal trim fabric button,
+Kid,cardigan_upperarm.L.glb,cardigan_upperarm.L,upperarm.L,-1.5,3.75,0.0,3036,fabric,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,cardigan_forearm.L.glb,cardigan_forearm.L,forearm.L,-1.5,2.9,0.0,6492,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,cardigan_cap_upperarm.L.glb,cardigan_cap_upperarm.L,cap_upperarm.L,-1.5,3.75,0.0,952,fabric,
+Kid,hoodie_upperarm.L.glb,hoodie_upperarm.L,upperarm.L,-1.5,3.75,0.0,3356,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,hoodie_forearm.L.glb,hoodie_forearm.L,forearm.L,-1.5,2.9,0.0,6812,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,hoodie_cap_upperarm.L.glb,hoodie_cap_upperarm.L,cap_upperarm.L,-1.5,3.75,0.0,952,fabric,
+Kid,puffer_upperarm.L.glb,puffer_upperarm.L,upperarm.L,-1.5,3.75,0.0,5260,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,puffer_forearm.L.glb,puffer_forearm.L,forearm.L,-1.5,2.9,0.0,8716,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,puffer_cap_upperarm.L.glb,puffer_cap_upperarm.L,cap_upperarm.L,-1.5,3.75,0.0,952,fabric,
+Kid,track_jacket_upperarm.L.glb,track_jacket_upperarm.L,upperarm.L,-1.5,3.75,0.0,4316,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_jacket_forearm.L.glb,track_jacket_forearm.L,forearm.L,-1.5,2.9,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_jacket_cap_upperarm.L.glb,track_jacket_cap_upperarm.L,cap_upperarm.L,-1.5,3.75,0.0,952,fabric,
+Kid,overalls_thigh.L.glb,overalls_thigh.L,thigh.L,-0.5,2.0,0.0,4164,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,overalls_shin.L.glb,overalls_shin.L,shin.L,-0.5,1.0,0.0,6812,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_pants_thigh.L.glb,track_pants_thigh.L,thigh.L,-0.5,2.0,0.0,3772,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_pants_shin.L.glb,track_pants_shin.L,shin.L,-0.5,1.0,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,shoe_sneaker_foot.L.glb,shoe_sneaker_foot.L,foot.L,-0.5,0.25,0.0,7408,sole fabric fabric2 trim metal,
+Kid,shoe_dance_foot.L.glb,shoe_dance_foot.L,foot.L,-0.5,0.25,0.0,4464,sole fabric fabric2 trim button,
+Kid,rain_boot_shin.L.glb,rain_boot_shin.L,shin.L,-0.5,1.0,0.0,2704,fabric trim fabric2 button,
+Kid,rain_boot_foot.L.glb,rain_boot_foot.L,foot.L,-0.5,0.25,0.0,3888,sole fabric fabric2 trim,
+Kid,cardigan_upperarm.R.glb,cardigan_upperarm.R,upperarm.R,1.5,3.75,0.0,3036,fabric,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,cardigan_forearm.R.glb,cardigan_forearm.R,forearm.R,1.5,2.9,0.0,6492,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,cardigan_cap_upperarm.R.glb,cardigan_cap_upperarm.R,cap_upperarm.R,1.5,3.75,0.0,952,fabric,
+Kid,hoodie_upperarm.R.glb,hoodie_upperarm.R,upperarm.R,1.5,3.75,0.0,3356,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,hoodie_forearm.R.glb,hoodie_forearm.R,forearm.R,1.5,2.9,0.0,6812,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,hoodie_cap_upperarm.R.glb,hoodie_cap_upperarm.R,cap_upperarm.R,1.5,3.75,0.0,952,fabric,
+Kid,puffer_upperarm.R.glb,puffer_upperarm.R,upperarm.R,1.5,3.75,0.0,5260,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,puffer_forearm.R.glb,puffer_forearm.R,forearm.R,1.5,2.9,0.0,8716,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,puffer_cap_upperarm.R.glb,puffer_cap_upperarm.R,cap_upperarm.R,1.5,3.75,0.0,952,fabric,
+Kid,track_jacket_upperarm.R.glb,track_jacket_upperarm.R,upperarm.R,1.5,3.75,0.0,4316,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_jacket_forearm.R.glb,track_jacket_forearm.R,forearm.R,1.5,2.9,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_jacket_cap_upperarm.R.glb,track_jacket_cap_upperarm.R,cap_upperarm.R,1.5,3.75,0.0,952,fabric,
+Kid,overalls_thigh.R.glb,overalls_thigh.R,thigh.R,0.5,2.0,0.0,4164,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,overalls_shin.R.glb,overalls_shin.R,shin.R,0.5,1.0,0.0,6812,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_pants_thigh.R.glb,track_pants_thigh.R,thigh.R,0.5,2.0,0.0,3772,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,track_pants_shin.R.glb,track_pants_shin.R,shin.R,0.5,1.0,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Kid,shoe_sneaker_foot.R.glb,shoe_sneaker_foot.R,foot.R,0.5,0.25,0.0,7408,sole fabric fabric2 trim metal,
+Kid,shoe_dance_foot.R.glb,shoe_dance_foot.R,foot.R,0.5,0.25,0.0,4464,sole fabric fabric2 trim button,
+Kid,rain_boot_shin.R.glb,rain_boot_shin.R,shin.R,0.5,1.0,0.0,2704,fabric trim fabric2 button,
+Kid,rain_boot_foot.R.glb,rain_boot_foot.R,foot.R,0.5,0.25,0.0,3888,sole fabric fabric2 trim,
+Kid,track_pants_belly.glb,track_pants_belly,belly,0.0,2.0,0.0,1120,fabric2 trim,
+Kid,dress_skirt_belly.glb,dress_skirt_belly,belly,0.0,2.0,0.0,23296,fabric trim fabric2,Rest Stride Seated
+Adult,cardigan_chest.glb,cardigan_chest,chest,0.0,3.4125,0.0,12176,fabric fabric2 trim button,
+Adult,cardigan_belly.glb,cardigan_belly,belly,0.0,2.2625,0.0,9436,fabric fabric2 trim button,
+Adult,hoodie_chest.glb,hoodie_chest,chest,0.0,3.4125,0.0,13528,fabric fabric2 metal trim,
+Adult,hoodie_belly.glb,hoodie_belly,belly,0.0,2.2625,0.0,7168,fabric fabric2,
+Adult,puffer_chest.glb,puffer_chest,chest,0.0,3.4125,0.0,19846,fabric trim fabric2 metal,
+Adult,puffer_belly.glb,puffer_belly,belly,0.0,2.2625,0.0,6414,fabric trim fabric2 metal,
+Adult,track_jacket_chest.glb,track_jacket_chest,chest,0.0,3.4125,0.0,14616,fabric fabric2 trim metal,
+Adult,track_jacket_belly.glb,track_jacket_belly,belly,0.0,2.2625,0.0,10888,fabric fabric2 trim metal,
+Adult,overalls_chest.glb,overalls_chest,chest,0.0,3.4125,0.0,9592,fabric fabric2 button trim metal,
+Adult,overalls_belly.glb,overalls_belly,belly,0.0,2.2625,0.0,7180,fabric fabric2 trim,
+Adult,apron_chest.glb,apron_chest,chest,0.0,3.4125,0.0,7416,trim fabric button,
+Adult,apron_belly.glb,apron_belly,belly,0.0,2.2625,0.0,10180,trim fabric button fabric2,
+Adult,scarf_chest.glb,scarf_chest,chest,0.0,3.4125,0.0,13518,fabric fabric2,
+Adult,scarf_belly.glb,scarf_belly,belly,0.0,2.2625,0.0,3526,fabric fabric2 trim,
+Adult,backpack_chest.glb,backpack_chest,chest,0.0,3.4125,0.0,8832,fabric2 trim fabric button,
+Adult,backpack_belly.glb,backpack_belly,belly,0.0,2.2625,0.0,8528,fabric2 metal trim fabric button,
+Adult,cardigan_upperarm.L.glb,cardigan_upperarm.L,upperarm.L,-1.5,4.275,0.0,3036,fabric,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,cardigan_forearm.L.glb,cardigan_forearm.L,forearm.L,-1.5,3.2975,0.0,6492,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,cardigan_cap_upperarm.L.glb,cardigan_cap_upperarm.L,cap_upperarm.L,-1.5,4.275,0.0,952,fabric,
+Adult,hoodie_upperarm.L.glb,hoodie_upperarm.L,upperarm.L,-1.5,4.275,0.0,3356,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,hoodie_forearm.L.glb,hoodie_forearm.L,forearm.L,-1.5,3.2975,0.0,6812,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,hoodie_cap_upperarm.L.glb,hoodie_cap_upperarm.L,cap_upperarm.L,-1.5,4.275,0.0,952,fabric,
+Adult,puffer_upperarm.L.glb,puffer_upperarm.L,upperarm.L,-1.5,4.275,0.0,5260,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,puffer_forearm.L.glb,puffer_forearm.L,forearm.L,-1.5,3.2975,0.0,8716,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,puffer_cap_upperarm.L.glb,puffer_cap_upperarm.L,cap_upperarm.L,-1.5,4.275,0.0,952,fabric,
+Adult,track_jacket_upperarm.L.glb,track_jacket_upperarm.L,upperarm.L,-1.5,4.275,0.0,4316,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_jacket_forearm.L.glb,track_jacket_forearm.L,forearm.L,-1.5,3.2975,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_jacket_cap_upperarm.L.glb,track_jacket_cap_upperarm.L,cap_upperarm.L,-1.5,4.275,0.0,952,fabric,
+Adult,overalls_thigh.L.glb,overalls_thigh.L,thigh.L,-0.5,2.2625,0.0,4164,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,overalls_shin.L.glb,overalls_shin.L,shin.L,-0.5,1.1125,0.0,6812,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_pants_thigh.L.glb,track_pants_thigh.L,thigh.L,-0.5,2.2625,0.0,3772,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_pants_shin.L.glb,track_pants_shin.L,shin.L,-0.5,1.1125,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,shoe_sneaker_foot.L.glb,shoe_sneaker_foot.L,foot.L,-0.5,0.25,0.0,7408,sole fabric fabric2 trim metal,
+Adult,shoe_dance_foot.L.glb,shoe_dance_foot.L,foot.L,-0.5,0.25,0.0,4464,sole fabric fabric2 trim button,
+Adult,rain_boot_shin.L.glb,rain_boot_shin.L,shin.L,-0.5,1.1125,0.0,2704,fabric trim fabric2 button,
+Adult,rain_boot_foot.L.glb,rain_boot_foot.L,foot.L,-0.5,0.25,0.0,3888,sole fabric fabric2 trim,
+Adult,cardigan_upperarm.R.glb,cardigan_upperarm.R,upperarm.R,1.5,4.275,0.0,3036,fabric,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,cardigan_forearm.R.glb,cardigan_forearm.R,forearm.R,1.5,3.2975,0.0,6492,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,cardigan_cap_upperarm.R.glb,cardigan_cap_upperarm.R,cap_upperarm.R,1.5,4.275,0.0,952,fabric,
+Adult,hoodie_upperarm.R.glb,hoodie_upperarm.R,upperarm.R,1.5,4.275,0.0,3356,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,hoodie_forearm.R.glb,hoodie_forearm.R,forearm.R,1.5,3.2975,0.0,6812,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,hoodie_cap_upperarm.R.glb,hoodie_cap_upperarm.R,cap_upperarm.R,1.5,4.275,0.0,952,fabric,
+Adult,puffer_upperarm.R.glb,puffer_upperarm.R,upperarm.R,1.5,4.275,0.0,5260,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,puffer_forearm.R.glb,puffer_forearm.R,forearm.R,1.5,3.2975,0.0,8716,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,puffer_cap_upperarm.R.glb,puffer_cap_upperarm.R,cap_upperarm.R,1.5,4.275,0.0,952,fabric,
+Adult,track_jacket_upperarm.R.glb,track_jacket_upperarm.R,upperarm.R,1.5,4.275,0.0,4316,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_jacket_forearm.R.glb,track_jacket_forearm.R,forearm.R,1.5,3.2975,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_jacket_cap_upperarm.R.glb,track_jacket_cap_upperarm.R,cap_upperarm.R,1.5,4.275,0.0,952,fabric,
+Adult,overalls_thigh.R.glb,overalls_thigh.R,thigh.R,0.5,2.2625,0.0,4164,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,overalls_shin.R.glb,overalls_shin.R,shin.R,0.5,1.1125,0.0,6812,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_pants_thigh.R.glb,track_pants_thigh.R,thigh.R,0.5,2.2625,0.0,3772,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,track_pants_shin.R.glb,track_pants_shin.R,shin.R,0.5,1.1125,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Adult,shoe_sneaker_foot.R.glb,shoe_sneaker_foot.R,foot.R,0.5,0.25,0.0,7408,sole fabric fabric2 trim metal,
+Adult,shoe_dance_foot.R.glb,shoe_dance_foot.R,foot.R,0.5,0.25,0.0,4464,sole fabric fabric2 trim button,
+Adult,rain_boot_shin.R.glb,rain_boot_shin.R,shin.R,0.5,1.1125,0.0,2704,fabric trim fabric2 button,
+Adult,rain_boot_foot.R.glb,rain_boot_foot.R,foot.R,0.5,0.25,0.0,3888,sole fabric fabric2 trim,
+Adult,track_pants_belly.glb,track_pants_belly,belly,0.0,2.2625,0.0,1120,fabric2 trim,
+Adult,dress_skirt_belly.glb,dress_skirt_belly,belly,0.0,2.2625,0.0,23296,fabric trim fabric2,Rest Stride Seated
+Old,cardigan_chest.glb,cardigan_chest,chest,0.0,3.4125,0.0,12176,fabric fabric2 trim button,
+Old,cardigan_belly.glb,cardigan_belly,belly,0.0,2.2625,0.0,9436,fabric fabric2 trim button,
+Old,hoodie_chest.glb,hoodie_chest,chest,0.0,3.4125,0.0,13528,fabric fabric2 metal trim,
+Old,hoodie_belly.glb,hoodie_belly,belly,0.0,2.2625,0.0,7168,fabric fabric2,
+Old,puffer_chest.glb,puffer_chest,chest,0.0,3.4125,0.0,19846,fabric trim fabric2 metal,
+Old,puffer_belly.glb,puffer_belly,belly,0.0,2.2625,0.0,6414,fabric trim fabric2 metal,
+Old,track_jacket_chest.glb,track_jacket_chest,chest,0.0,3.4125,0.0,14616,fabric fabric2 trim metal,
+Old,track_jacket_belly.glb,track_jacket_belly,belly,0.0,2.2625,0.0,10888,fabric fabric2 trim metal,
+Old,overalls_chest.glb,overalls_chest,chest,0.0,3.4125,0.0,9592,fabric fabric2 button trim metal,
+Old,overalls_belly.glb,overalls_belly,belly,0.0,2.2625,0.0,7180,fabric fabric2 trim,
+Old,apron_chest.glb,apron_chest,chest,0.0,3.4125,0.0,7416,trim fabric button,
+Old,apron_belly.glb,apron_belly,belly,0.0,2.2625,0.0,10180,trim fabric button fabric2,
+Old,scarf_chest.glb,scarf_chest,chest,0.0,3.4125,0.0,13518,fabric fabric2,
+Old,scarf_belly.glb,scarf_belly,belly,0.0,2.2625,0.0,3526,fabric fabric2 trim,
+Old,backpack_chest.glb,backpack_chest,chest,0.0,3.4125,0.0,8832,fabric2 trim fabric button,
+Old,backpack_belly.glb,backpack_belly,belly,0.0,2.2625,0.0,8528,fabric2 metal trim fabric button,
+Old,cardigan_upperarm.L.glb,cardigan_upperarm.L,upperarm.L,-1.5,4.2561523056,0.1793238333,3036,fabric,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,cardigan_forearm.L.glb,cardigan_forearm.L,forearm.L,-1.5,3.2786523056,0.1793238333,6492,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,cardigan_cap_upperarm.L.glb,cardigan_cap_upperarm.L,cap_upperarm.L,-1.5,4.2561523056,0.1793238333,952,fabric,
+Old,hoodie_upperarm.L.glb,hoodie_upperarm.L,upperarm.L,-1.5,4.2561523056,0.1793238333,3356,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,hoodie_forearm.L.glb,hoodie_forearm.L,forearm.L,-1.5,3.2786523056,0.1793238333,6812,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,hoodie_cap_upperarm.L.glb,hoodie_cap_upperarm.L,cap_upperarm.L,-1.5,4.2561523056,0.1793238333,952,fabric,
+Old,puffer_upperarm.L.glb,puffer_upperarm.L,upperarm.L,-1.5,4.2561523056,0.1793238333,5260,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,puffer_forearm.L.glb,puffer_forearm.L,forearm.L,-1.5,3.2786523056,0.1793238333,8716,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,puffer_cap_upperarm.L.glb,puffer_cap_upperarm.L,cap_upperarm.L,-1.5,4.2561523056,0.1793238333,952,fabric,
+Old,track_jacket_upperarm.L.glb,track_jacket_upperarm.L,upperarm.L,-1.5,4.2561523056,0.1793238333,4316,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_jacket_forearm.L.glb,track_jacket_forearm.L,forearm.L,-1.5,3.2786523056,0.1793238333,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_jacket_cap_upperarm.L.glb,track_jacket_cap_upperarm.L,cap_upperarm.L,-1.5,4.2561523056,0.1793238333,952,fabric,
+Old,overalls_thigh.L.glb,overalls_thigh.L,thigh.L,-0.5,2.2625,0.0,4164,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,overalls_shin.L.glb,overalls_shin.L,shin.L,-0.5,1.1125,0.0,6812,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_pants_thigh.L.glb,track_pants_thigh.L,thigh.L,-0.5,2.2625,0.0,3772,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_pants_shin.L.glb,track_pants_shin.L,shin.L,-0.5,1.1125,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,shoe_sneaker_foot.L.glb,shoe_sneaker_foot.L,foot.L,-0.5,0.25,0.0,7408,sole fabric fabric2 trim metal,
+Old,shoe_dance_foot.L.glb,shoe_dance_foot.L,foot.L,-0.5,0.25,0.0,4464,sole fabric fabric2 trim button,
+Old,rain_boot_shin.L.glb,rain_boot_shin.L,shin.L,-0.5,1.1125,0.0,2704,fabric trim fabric2 button,
+Old,rain_boot_foot.L.glb,rain_boot_foot.L,foot.L,-0.5,0.25,0.0,3888,sole fabric fabric2 trim,
+Old,cardigan_upperarm.R.glb,cardigan_upperarm.R,upperarm.R,1.5,4.2561523056,0.1793238333,3036,fabric,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,cardigan_forearm.R.glb,cardigan_forearm.R,forearm.R,1.5,3.2786523056,0.1793238333,6492,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,cardigan_cap_upperarm.R.glb,cardigan_cap_upperarm.R,cap_upperarm.R,1.5,4.2561523056,0.1793238333,952,fabric,
+Old,hoodie_upperarm.R.glb,hoodie_upperarm.R,upperarm.R,1.5,4.2561523056,0.1793238333,3356,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,hoodie_forearm.R.glb,hoodie_forearm.R,forearm.R,1.5,3.2786523056,0.1793238333,6812,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,hoodie_cap_upperarm.R.glb,hoodie_cap_upperarm.R,cap_upperarm.R,1.5,4.2561523056,0.1793238333,952,fabric,
+Old,puffer_upperarm.R.glb,puffer_upperarm.R,upperarm.R,1.5,4.2561523056,0.1793238333,5260,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,puffer_forearm.R.glb,puffer_forearm.R,forearm.R,1.5,3.2786523056,0.1793238333,8716,fabric fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,puffer_cap_upperarm.R.glb,puffer_cap_upperarm.R,cap_upperarm.R,1.5,4.2561523056,0.1793238333,952,fabric,
+Old,track_jacket_upperarm.R.glb,track_jacket_upperarm.R,upperarm.R,1.5,4.2561523056,0.1793238333,4316,fabric trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_jacket_forearm.R.glb,track_jacket_forearm.R,forearm.R,1.5,3.2786523056,0.1793238333,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_jacket_cap_upperarm.R.glb,track_jacket_cap_upperarm.R,cap_upperarm.R,1.5,4.2561523056,0.1793238333,952,fabric,
+Old,overalls_thigh.R.glb,overalls_thigh.R,thigh.R,0.5,2.2625,0.0,4164,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,overalls_shin.R.glb,overalls_shin.R,shin.R,0.5,1.1125,0.0,6812,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_pants_thigh.R.glb,track_pants_thigh.R,thigh.R,0.5,2.2625,0.0,3772,fabric trim fabric2,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,track_pants_shin.R.glb,track_pants_shin.R,shin.R,0.5,1.1125,0.0,7132,fabric fabric2 trim,bend_000 bend_030 bend_060 bend_090 bend_120
+Old,shoe_sneaker_foot.R.glb,shoe_sneaker_foot.R,foot.R,0.5,0.25,0.0,7408,sole fabric fabric2 trim metal,
+Old,shoe_dance_foot.R.glb,shoe_dance_foot.R,foot.R,0.5,0.25,0.0,4464,sole fabric fabric2 trim button,
+Old,rain_boot_shin.R.glb,rain_boot_shin.R,shin.R,0.5,1.1125,0.0,2704,fabric trim fabric2 button,
+Old,rain_boot_foot.R.glb,rain_boot_foot.R,foot.R,0.5,0.25,0.0,3888,sole fabric fabric2 trim,
+Old,track_pants_belly.glb,track_pants_belly,belly,0.0,2.2625,0.0,1120,fabric2 trim,
+Old,dress_skirt_belly.glb,dress_skirt_belly,belly,0.0,2.2625,0.0,23296,fabric trim fabric2,Rest Stride Seated
