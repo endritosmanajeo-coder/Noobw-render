@@ -139,7 +139,7 @@ def s2(T, t, d):
     """a slide full of hair and goo: feet first, we ride in front of him"""
     sky('night', lamps=0, win=0); TUN.hide_render = False; [setattr(o, 'hide_render', False) for o in TUNX]; s_ = 8 + 36 * t; c = _path(s_); f = (_path(s_ + .5) - c).normalized(); show_(SA.hat, False); sw = math.sin(T * 17); bank = -.55 * math.sin(s_ * .105); side_ = Vector((0, 0, 1)).cross(f).normalized(); base = c + side_ * (1.1 * math.sin(bank)) + Vector((0, 0, -2.48 + .55 * (1 - math.cos(bank)) + .10 * abs(math.sin(T * 13))))
     santa(dict(w=1.2, es=1.18, pu=.8, by=1.0, bt=.9, x=base.x, y=base.y, z=base.z - 1.35, ry=yaw_to(f.x, f.y), lean=-.34, tilt=-.3 * bank, side=.8 * bank, aL=2.45 + .35 * sw, aR=2.45 - .35 * sw, sL=.45, sR=.45, lL=1.42 + .16 * math.sin(T * 23), lR=1.42 - .16 * math.sin(T * 23), mw=1.25), T, dict(talk('03', T, .9, 1.25), o=lerp(1.0, 1.25, .5 + .5 * math.sin(T * 31))))
-    q = _path(s_ + 9.4); g = _path(s_ + 8.4); p = q + Vector((.25 * math.sin(T * 5), 0, .95)); shoot(tuple(p), tuple(base + Vector((0, 0, 2.0))), 17.0, .06, T=T, roll=.30 * math.sin(s_ * .105 + .6)); TL.location = g + Vector((0, 0, 1.5)); TL.data.energy = 620; light_(tuple(base + Vector((0, 0, 2.4))), tuple(p), 150, 120, 60)
+    q = _path(s_ + 8.2); g = _path(s_ + 7.3); p = q + Vector((.25 * math.sin(T * 5), 0, .95)); shoot(tuple(p), tuple(base + Vector((0, 0, 2.0))), 17.0, .06, T=T, roll=.30 * math.sin(s_ * .105 + .6)); TL.location = g + Vector((0, 0, 1.5)); TL.data.energy = 620; light_(tuple(base + Vector((0, 0, 2.4))), tuple(p), 150, 120, 60)
 def s3(T, t, d):
     """something is in its nose"""
     t, d = t * 1.67 / d, 1.67
@@ -179,7 +179,7 @@ def s5(T, t, d):
     k = eio(t / d); p, q, le = cam5(k); shoot(p, q, le, .05 * w, T=T, roll=lerp(-.03, .05, k)); light_((6.4, 47, 3.4), p, 260, 800, 150, rc=(.6, .75, 1.0)); xl((6, 38, 6), (-10, Y0, 12), 3600); FACING.append(('noob', N, p)) if t > 1.1 else None
 def hang(T, fl, fw, away=-1.0):
     """he holds on to the lamp, the wind pulls him towards the mouth: we see his face"""
-    co = POLE + Vector((away * (1.5 + 1.1 * fl), -1.35, .25 + .35 * math.sin(T * 9) * fl)); noob_yard(T, dict(x=co.x, y=co.y, z=lerp(.6, co.z - .9, fl), ry=yaw_to(1, .05), w=1.2, es=1.15, pu=.8, by=1.0, bt=1.0, mc=-.8, lean=1.32 * fl, up=.55, lL=-.2 + .5 * fw, lR=-.2 - .5 * fw, kL=.4, kR=.4, aL=2.9, aR=2.9, sL=-.1, sR=-.1, o=1.0)); [N.reach(q, POLE + Vector((sy, -.34, sz)), None) for q, sy, sz in (('L', .42, .35), ('R', -.42, -.25))]
+    co = POLE + Vector((away * (1.5 + 1.1 * fl), -1.35, .25 + .35 * math.sin(T * 9) * fl)); noob_yard(T, dict(x=co.x, y=co.y, z=lerp(.6, co.z - .9, fl), ry=yaw_to(1, .05), w=1.2, es=1.15, pu=.8, by=1.0, bt=1.0, mc=-.8, lean=1.32 * fl, up=.55, lL=-.2 + .5 * fw, lR=-.2 - .5 * fw, kL=.4, kR=.4, aL=2.9, aR=2.9, sL=-.1, sR=-.1, o=1.0)); [N.reach(q, POLE + Vector((sy, -.34, sz)), None) for q, sy, sz in (('L', .42, -.70), ('R', -.42, .30))]
 def s6(T, t, d):
     """CHOO: the same camera, everything comes back"""
     ho = eio(seg(t, .02, .09)); u = max(0.0, t - .07); sh = bump(u, .16) * (u > 0); world(T, c=(5, Y0, 9), wind=(38 * (u > 0), 0)); WA[KN].body(0, -900, 0, 0); gone([9]); yard5(); bad(T, lerp(46, 9 + 20 * bump(u, .10), ho), pitch=lerp(-.24, .34 * math.exp(-u * 3.2) * math.cos(u * 9), ho), sq=lerp(-.10, .16 * math.exp(-u * 5) * math.cos(u * 16), ho), lid=.99 if t < .5 else .5, brow=-.6, up=.2); nose(T, bulge=1.05 * seg(u, 0, .10) if u < .12 else None, amp=1.2, wob=.10 * bump(u, .25), tip=(0, -5.5 * bump(max(0, u - .06), .25) * (u > .06), -2.5 * bump(max(0, u - .06), .25) * (u > .06)), flare=.5 * bump(u, .2)); tip = PIPE.tip
@@ -198,7 +198,7 @@ def s7(T, t, d):
 def s8(T, t, d):
     """presents for everybody"""
     t, d = t * 1.58 / d, 1.58
-    world(T, cars_off=False, night=.4, win=.25 + .75 * eio(seg(t, .5, 1.3)), c=(0, 40, 18), fall=6); bad(T, 3, lid=.45, brow=-.5, gz=.3); nose(T); eyes(lid=.04, gz=.6, brow=-.4); show_(HAT2, True); r = random.Random(21)
+    world(T, cars_off=False, night=.58, win=.25 + .75 * eio(seg(t, .5, 1.3)), c=(0, 40, 18), fall=6); bad(T, 3, lid=.45, brow=-.5, gz=.3); nose(T); eyes(lid=.04, gz=.6, brow=-.4); show_(HAT2, True); r = random.Random(21)
     for i, g_ in enumerate(GF):
         x, y = r.uniform(-14, 14), r.uniform(16, 84); top = 0.0
         for k_, h_ in HO.items():
@@ -223,8 +223,8 @@ def camM(k): return (lerp(4.4, 3.6, k), lerp(32.6, 33.6, k), lerp(2.5, 3.0, k)),
 def yardM(): clear((-8.8, 36.0), 4.2); clear((-9.5, 41.0), 1.6)
 def ma(T, t, d):
     """Mom. A giant tissue. Bless you. Now... blow. One hand on her hip."""
-    bw = LN['09'] + VL['09']['words'][1]['start'] - CUT['ma']; dn = eio(seg(t, .20, .85)); wp = seg(t, bw - .34, bw - .10); yardM(); world(T, c=(-2, 42, 9)); bad(T, 1.5, lid=.12, gz=-.85, gx=-.30, brow=lerp(.2, .9, dn), up=.25, pu=1.0); nose(T, dn=lerp(.35, 1.0, dn), wob=.012); blush(.6); tip = PIPE.tip; st = seg(t, 0, .60); x = lerp(1.2, tip.x + 3.9, eio(st)); y = lerp(41.0, Y0 - .6, eio(st)); w_ = walkv(T, 1.5) if st < 1 else {}; lk = eio(seg(t, .66, .84)); e = eio(wp)
-    v = dict(x=x, y=y, z=.05, ry=lerp(yaw_to(-1, -.55), MF, eio(seg(t, .35, .72))), w=.76, es=1.0, by=-.25, bt=-.35, mc=-.10, mw=1.0, gy=lerp(0, .25, lk), gx=lerp(0, -.45, lk), yaw=lerp(.10, -.42, lk), lean=.04 + .08 * bump(abs(t - bw + .15), .12), aL=1.35, aR=1.35, sL=.20, sR=.20)
+    bw = LN['09'] + VL['09']['words'][1]['start'] - CUT['ma']; dn = eio(seg(t, .20, .85)); wp = seg(t, bw - .34, bw - .10); yardM(); world(T, c=(-2, 42, 9)); bad(T, 1.5, lid=.12, gz=-.85, gx=-.30, brow=lerp(.2, .9, dn), up=.25, pu=1.0); nose(T, dn=lerp(.35, 1.0, dn), wob=.012); blush(.6); tip = PIPE.tip; st = seg(t, 0, .60); x = lerp(1.7, tip.x + 3.9, eio(st)); y = lerp(48.0, Y0 - .6, eio(st)); w_ = walkv(T, 1.5) if st < 1 else {}; lk = eio(seg(t, .66, .84)); e = eio(wp)
+    v = dict(x=x, y=y, z=.05, ry=lerp(yaw_to(-1, -1.1), MF, eio(seg(t, .35, .72))), w=.76, es=1.0, by=-.25, bt=-.35, mc=-.10, mw=1.0, gy=lerp(0, .25, lk), gx=lerp(0, -.45, lk), yaw=lerp(.10, -.42, lk), lean=.04 + .08 * bump(abs(t - bw + .15), .12), aL=1.35, aR=1.35, sL=.20, sR=.20)
     v.update({q: a for q, a in w_.items() if q in ('lL', 'lR', 'kL', 'kR')}); sp = {**talk('13', T, .7, 1.1), **talk('09', T, .75, 1.1)}; lady(T, v, sp); f = Vector((math.sin(v['ry']), -math.cos(v['ry']), 0)); rt = Vector((f.y, -f.x, 0)); c0 = Vector((x, y, lerp(3.55, 3.75, st))) + f * 1.62
     R0, L0 = c0 + rt * 1.25, c0 - rt * 1.25; R1 = Vector((tip.x + 1.62, Y0 - .75, tip.z - .10)); R = R0.lerp(R1, e); far_ = Vector((tip.x - 1.2, Y0 + .9, tip.z)); L = L0.lerp(Vector((x, y, 3.2)) + f * .8 - rt * 1.1, e)
     if e < .5: hands(R, L)

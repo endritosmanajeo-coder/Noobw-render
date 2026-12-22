@@ -1,0 +1,17 @@
+# titles.py (p33): the words on screen of the Santa video (same letters and helpers as p32)
+_s = open('/home/claude/p32/titles.py').read(); exec(compile(_s[:_s.index('# ---- the rule.')].replace("P = '/home/claude/p32'", "P = '/home/claude/p33'"), 'head', 'exec'))
+VI = '&H00FF9FC8'                                                          # the house speaks violet
+k3, k4, k5 = 1.67 / D['s3'], 1.66 / D['s4'], 3.5 / D['s5']
+ev(0, C['s1'], 540, 172, 'SANTA PICKED', 100, W); ev(0, C['s1'], 540, 292, 'THE WRONG HOUSE', 122, Y)
+cap('01', [(0, 'HO!'), (1, 'HO! HO!'), (2, 'HO! HO! HO!'), (3, 'MERRY CHRIST-')], 116, W, till=1.84); burst(1.845, C['s1'], 770, 900, 'PLOP!', 128, W, BL, -8, 250, 145, 3)
+cap('02', [(0, 'THIS...'), (1, 'IS NOT'), (3, 'A CHIMNEY.')], 116, till=C['s2']); cap('03', [(0, 'AAAAAAAH!')], 140, Y, till=C['s3'])
+for i, q in enumerate((.98, 1.22)): ev(C['s3'] + q / k3 - .06, C['s4'] if i else C['s3'] + 1.22 / k3 - .08, 540, 1430, ('sniff', 'sniff SNIFF')[i], (96, 116)[i], VI, POP, 2)
+cap('04', [(0, "THAT'S"), (1, 'ITS NOSE!')], 140, Y, till=C['s5'])
+for i, (a, b, t) in enumerate(((.10, .92, 'ah...'), (1.00, 1.97, 'aaah...'), (2.05, 3.06, 'AAAAAH...'))): ev(C['s5'] + a / k5, C['s5'] + b / k5, 540, 1430, t, (100, 126, 160)[i], VI, f'\\fscx70\\fscy70\\t(0,{int((b - a) / k5 * 1000)},\\fscx{112 + 6 * i}\\fscy{112 + 6 * i})', 2)
+burst(C['s6'] + .065, C['s7'], 540, 1360, 'CHOOOO!', 190, W, RED, -6, 470, 235, 6)
+cap('05', [(0, 'HO HO'), (2, 'HOOOOO!')], 130, W, till=C['s8']); cap('06', [(0, 'MERRY...'), (1, 'CHRISTMAS.')], 104, W, .2, till=C['ma'])
+cap('13', [(0, 'BLESS YOU.')], 116, PK, .04); cap('09', [(0, 'NOW...'), (1, 'BLOW.')], 132, PK, .2, till=C['mb'])
+burst(C['mb'] + .05, C['mb'] + .66, 540, 1360, 'HOOONK!', 168, W, OR, -5, 440, 215, 8); burst(C['mb'] + .76, C['mc'], 620, 1390, 'honk.', 116, W, OR, 6, 260, 150, 9)
+cap('10', [(0, 'WHAT DO'), (2, 'WE SAY?')], 124, PK, .06); cap('11', [(0, 'THANK YOU...'), (2, 'MOM.')], 126, VI, .7, till=C['md']); cap('12', [(0, 'MOM?!')], 190, Y, .4, till=C['s10'])
+cap('07', [(0, 'NEXT'), (1, 'HOUSE!')], 146, W, .1, till=C['s11'])
+open(P + '/build/captions.ass', 'w').write('\n'.join(out) + '\n'); print(len(out) - H0, 'text events')

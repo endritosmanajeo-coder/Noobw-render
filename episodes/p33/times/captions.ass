@@ -1,0 +1,51 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,Luckiest Guy,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,9,3,5,20,20,20,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:02.25,T,,0,0,0,,{\pos(540,172)\fs100\c&H00FFFFFF}SANTA PICKED
+Dialogue: 1,0:00:00.00,0:00:02.25,T,,0,0,0,,{\pos(540,292)\fs122\c&H0030CDF5}THE WRONG HOUSE
+Dialogue: 2,0:00:00.11,0:00:00.54,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HO!
+Dialogue: 2,0:00:00.54,0:00:00.98,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HO! HO!
+Dialogue: 2,0:00:00.98,0:00:01.36,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HO! HO! HO!
+Dialogue: 2,0:00:01.36,0:00:01.84,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MERRY CHRIST-
+Dialogue: 3,0:00:01.84,0:00:02.25,T,,0,0,0,,{\an7\pos(770,900)\bord8\shad5\c&H00F5B04A\frz-8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz-4)\t(200,250,\frz-8)\p1}m 238 14 l 165 34 215 82 119 75 119 126 45 98 5 151 -38 99 -117 136 -113 77 -186 78 -162 38 -224 18 -174 -10 -259 -53 -146 -56 -163 -102 -85 -89 -62 -134 -4 -101 62 -161 78 -91 164 -112 142 -59 255 -60 173 -14{\p0}
+Dialogue: 4,0:00:01.84,0:00:02.25,T,,0,0,0,,{\pos(770,900)\fs128\c&H00FFFFFF\frz-8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz-4)\t(200,250,\frz-8)}PLOP!
+Dialogue: 2,0:00:02.33,0:00:02.65,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}THIS...
+Dialogue: 2,0:00:02.65,0:00:03.65,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}IS NOT
+Dialogue: 2,0:00:03.65,0:00:04.79,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}A CHIMNEY.
+Dialogue: 2,0:00:04.85,0:00:05.92,T,,0,0,0,,{\pos(540,1430)\fs140\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}AAAAAAAH!
+Dialogue: 2,0:00:06.59,0:00:06.75,T,,0,0,0,,{\pos(540,1430)\fs96\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}sniff
+Dialogue: 2,0:00:06.77,0:00:07.17,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}sniff SNIFF
+Dialogue: 2,0:00:07.57,0:00:07.90,T,,0,0,0,,{\pos(540,1430)\fs140\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}THAT'S
+Dialogue: 2,0:00:07.90,0:00:08.62,T,,0,0,0,,{\pos(540,1430)\fs140\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}ITS NOSE!
+Dialogue: 2,0:00:08.71,0:00:09.39,T,,0,0,0,,{\pos(540,1430)\fs100\c&H00FF9FC8\fscx70\fscy70\t(0,683,\fscx112\fscy112)}ah...
+Dialogue: 2,0:00:09.46,0:00:10.27,T,,0,0,0,,{\pos(540,1430)\fs126\c&H00FF9FC8\fscx70\fscy70\t(0,808,\fscx118\fscy118)}aaah...
+Dialogue: 2,0:00:10.33,0:00:11.18,T,,0,0,0,,{\pos(540,1430)\fs160\c&H00FF9FC8\fscx70\fscy70\t(0,841,\fscx124\fscy124)}AAAAAH...
+Dialogue: 3,0:00:11.61,0:00:12.46,T,,0,0,0,,{\an7\pos(540,1360)\bord8\shad5\c&H003A3AF0\frz-6\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz-2)\t(200,250,\frz-6)\p1}m 510 26 l 310 55 430 142 223 121 231 209 85 159 9 226 -72 161 -189 189 -213 125 -404 146 -305 62 -471 34 -327 -16 -479 -85 -275 -91 -316 -171 -159 -144 -132 -246 -7 -164 99 -221 147 -147 332 -196 267 -96 469 -94 326 -23{\p0}
+Dialogue: 4,0:00:11.61,0:00:12.46,T,,0,0,0,,{\pos(540,1360)\fs190\c&H00FFFFFF\frz-6\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz-2)\t(200,250,\frz-6)}CHOOOO!
+Dialogue: 2,0:00:12.56,0:00:13.56,T,,0,0,0,,{\pos(540,1430)\fs130\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HO HO
+Dialogue: 2,0:00:13.56,0:00:13.79,T,,0,0,0,,{\pos(540,1430)\fs130\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HOOOOO!
+Dialogue: 2,0:00:15.46,0:00:15.95,T,,0,0,0,,{\pos(540,1430)\fs104\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MERRY...
+Dialogue: 2,0:00:15.95,0:00:17.04,T,,0,0,0,,{\pos(540,1430)\fs104\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}CHRISTMAS.
+Dialogue: 2,0:00:17.09,0:00:17.67,T,,0,0,0,,{\pos(540,1430)\fs116\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}BLESS YOU.
+Dialogue: 2,0:00:17.77,0:00:18.38,T,,0,0,0,,{\pos(540,1430)\fs132\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}NOW...
+Dialogue: 2,0:00:18.38,0:00:19.04,T,,0,0,0,,{\pos(540,1430)\fs132\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}BLOW.
+Dialogue: 3,0:00:19.09,0:00:19.70,T,,0,0,0,,{\an7\pos(540,1360)\bord8\shad5\c&H002E86FF\frz-5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz-1)\t(200,250,\frz-5)\p1}m 418 20 l 290 50 415 134 209 111 198 175 80 145 10 230 -67 147 -181 177 -199 115 -342 121 -286 56 -496 35 -306 -15 -394 -68 -257 -83 -315 -166 -149 -132 -115 -210 -6 -150 97 -212 137 -135 290 -167 250 -88 386 -76 305 -21{\p0}
+Dialogue: 4,0:00:19.09,0:00:19.70,T,,0,0,0,,{\pos(540,1360)\fs168\c&H00FFFFFF\frz-5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz-1)\t(200,250,\frz-5)}HOOONK!
+Dialogue: 3,0:00:19.80,0:00:20.29,T,,0,0,0,,{\an7\pos(620,1390)\bord8\shad5\c&H002E86FF\frz6\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz10)\t(200,250,\frz6)\p1}m 262 15 l 171 35 215 82 123 77 117 123 47 101 6 166 -40 102 -105 121 -118 80 -215 90 -169 39 -287 24 -181 -10 -225 -46 -152 -58 -182 -114 -88 -92 -71 -152 -4 -105 52 -133 81 -94 167 -113 148 -61 258 -60 180 -15{\p0}
+Dialogue: 4,0:00:19.80,0:00:20.29,T,,0,0,0,,{\pos(620,1390)\fs116\c&H00FFFFFF\frz6\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)\t(150,200,\frz10)\t(200,250,\frz6)}honk.
+Dialogue: 2,0:00:20.30,0:00:20.69,T,,0,0,0,,{\pos(540,1430)\fs124\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}WHAT DO
+Dialogue: 2,0:00:20.69,0:00:21.43,T,,0,0,0,,{\pos(540,1430)\fs124\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}WE SAY?
+Dialogue: 2,0:00:21.53,0:00:22.54,T,,0,0,0,,{\pos(540,1430)\fs126\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}THANK YOU...
+Dialogue: 2,0:00:22.54,0:00:23.42,T,,0,0,0,,{\pos(540,1430)\fs126\c&H00FF9FC8\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MOM.
+Dialogue: 2,0:00:23.63,0:00:24.25,T,,0,0,0,,{\pos(540,1430)\fs190\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}MOM?!
+Dialogue: 2,0:00:24.28,0:00:24.71,T,,0,0,0,,{\pos(540,1430)\fs146\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}NEXT
+Dialogue: 2,0:00:24.71,0:00:25.38,T,,0,0,0,,{\pos(540,1430)\fs146\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HOUSE!
