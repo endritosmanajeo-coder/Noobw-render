@@ -1,0 +1,580 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 1.985,
+"heard": "In this town, be home before 8.",
+"words": [
+{
+"word": "IN",
+"start": 0.005,
+"end": 0.1
+},
+{
+"word": "THIS",
+"start": 0.1,
+"end": 0.28
+},
+{
+"word": "TOWN,",
+"start": 0.28,
+"end": 0.58
+},
+{
+"word": "BE",
+"start": 0.98,
+"end": 1.06
+},
+{
+"word": "HOME",
+"start": 1.06,
+"end": 1.3
+},
+{
+"word": "BEFORE",
+"start": 1.3,
+"end": 1.6
+},
+{
+"word": "EIGHT.",
+"start": 1.6,
+"end": 1.935
+}
+]
+},
+"02": {
+"len": 2.495,
+"heard": "Because it ate your house leaves.",
+"words": [
+{
+"word": "BECAUSE",
+"start": 0.01,
+"end": 0.2
+},
+{
+"word": "AT",
+"start": 0.2,
+"end": 0.34
+},
+{
+"word": "EIGHT,",
+"start": 0.405,
+"end": 0.62
+},
+{
+"word": "YOUR",
+"start": 0.91,
+"end": 1.22
+},
+{
+"word": "HOUSE",
+"start": 1.22,
+"end": 1.62
+},
+{
+"word": "LEAVES.",
+"start": 1.62,
+"end": 2.445
+}
+]
+},
+"03": {
+"len": 1.995,
+"heard": "I always say goodnight to mine.",
+"words": [
+{
+"word": "I",
+"start": 0.005,
+"end": 0.121
+},
+{
+"word": "ALWAYS",
+"start": 0.121,
+"end": 0.544
+},
+{
+"word": "SAY",
+"start": 0.544,
+"end": 0.786
+},
+{
+"word": "GOOD",
+"start": 0.786,
+"end": 1.088
+},
+{
+"word": "NIGHT",
+"start": 1.088,
+"end": 1.451
+},
+{
+"word": "TO",
+"start": 1.47,
+"end": 1.632
+},
+{
+"word": "MINE.",
+"start": 1.632,
+"end": 1.995
+}
+]
+},
+"04": {
+"len": 0.92,
+"heard": "Goodnight, house.",
+"words": [
+{
+"word": "GOOD",
+"start": 0.005,
+"end": 0.06
+},
+{
+"word": "NIGHT,",
+"start": 0.06,
+"end": 0.32
+},
+{
+"word": "HOUSE.",
+"start": 0.58,
+"end": 0.87
+}
+]
+},
+"05": {
+"len": 1.72,
+"heard": "He talks to a house!",
+"words": [
+{
+"word": "HE",
+"start": 0.01,
+"end": 0.2
+},
+{
+"word": "TALKS",
+"start": 0.2,
+"end": 0.52
+},
+{
+"word": "TO",
+"start": 0.52,
+"end": 0.78
+},
+{
+"word": "A",
+"start": 0.78,
+"end": 1.0
+},
+{
+"word": "HOUSE!",
+"start": 1.0,
+"end": 1.67
+}
+]
+},
+"06": {
+"len": 2.305,
+"heard": "Then one day I didn't hear the bell.",
+"words": [
+{
+"word": "THEN",
+"start": 0.005,
+"end": 0.26
+},
+{
+"word": "ONE",
+"start": 0.26,
+"end": 0.56
+},
+{
+"word": "DAY,",
+"start": 0.56,
+"end": 0.88
+},
+{
+"word": "I",
+"start": 0.88,
+"end": 1.14
+},
+{
+"word": "DIDN'T",
+"start": 1.31,
+"end": 1.6
+},
+{
+"word": "HEAR",
+"start": 1.6,
+"end": 1.74
+},
+{
+"word": "THE",
+"start": 1.74,
+"end": 1.94
+},
+{
+"word": "BELL.",
+"start": 1.94,
+"end": 2.26
+}
+]
+},
+"07": {
+"len": 2.045,
+"heard": "WAIT! MOOOOM!",
+"words": [
+{
+"word": "WAIT!",
+"start": 0.01,
+"end": 0.62
+},
+{
+"word": "MOM!",
+"start": 0.94,
+"end": 1.995
+}
+]
+},
+"08": {
+"len": 1.19,
+"heard": "Noob! Jump!",
+"words": [
+{
+"word": "NOOB!",
+"start": 0.01,
+"end": 0.48
+},
+{
+"word": "JUMP!",
+"start": 0.68,
+"end": 1.14
+}
+]
+},
+"09": {
+"len": 1.13,
+"heard": "I have no hands!",
+"words": [
+{
+"word": "I",
+"start": 0.005,
+"end": 0.16
+},
+{
+"word": "HAVE",
+"start": 0.16,
+"end": 0.32
+},
+{
+"word": "NO",
+"start": 0.32,
+"end": 0.58
+},
+{
+"word": "HANDS.",
+"start": 0.58,
+"end": 1.08
+}
+]
+},
+"10": {
+"len": 2.11,
+"heard": "And then, it was quiet.",
+"words": [
+{
+"word": "AND",
+"start": 0.005,
+"end": 0.16
+},
+{
+"word": "THEN,",
+"start": 0.16,
+"end": 0.52
+},
+{
+"word": "IT",
+"start": 1.15,
+"end": 1.36
+},
+{
+"word": "WAS",
+"start": 1.36,
+"end": 1.5
+},
+{
+"word": "QUIET.",
+"start": 1.5,
+"end": 2.06
+}
+]
+},
+"11": {
+"len": 3.0,
+"heard": "One house stayed! Lights on! Door open!",
+"words": [
+{
+"word": "ONE",
+"start": 0.01,
+"end": 0.18
+},
+{
+"word": "HOUSE",
+"start": 0.18,
+"end": 0.42
+},
+{
+"word": "STAYED.",
+"start": 0.42,
+"end": 0.9
+},
+{
+"word": "LIGHTS",
+"start": 1.5,
+"end": 1.6
+},
+{
+"word": "ON.",
+"start": 1.6,
+"end": 2.04
+},
+{
+"word": "DOOR",
+"start": 2.36,
+"end": 2.44
+},
+{
+"word": "OPEN.",
+"start": 2.44,
+"end": 2.95
+}
+]
+},
+"12": {
+"len": 0.6,
+"heard": "But that house was",
+"words": [
+{
+"word": "BUT",
+"start": 0.005,
+"end": 0.16
+},
+{
+"word": "THAT",
+"start": 0.16,
+"end": 0.36
+},
+{
+"word": "HOUSE",
+"start": 0.36,
+"end": 0.6
+}
+]
+},
+"13": {
+"len": 1.26,
+"heard": "was never on our street.",
+"words": [
+{
+"word": "WAS",
+"start": 0,
+"end": 0.1
+},
+{
+"word": "NEVER",
+"start": 0.1,
+"end": 0.28
+},
+{
+"word": "ON",
+"start": 0.28,
+"end": 0.54
+},
+{
+"word": "OUR",
+"start": 0.54,
+"end": 0.8
+},
+{
+"word": "STREET.",
+"start": 0.8,
+"end": 1.21
+}
+]
+},
+"14": {
+"len": 1.19,
+"heard": "That is why they run!",
+"words": [
+{
+"word": "THAT",
+"start": 0,
+"end": 0.2
+},
+{
+"word": "IS",
+"start": 0.2,
+"end": 0.36
+},
+{
+"word": "WHY",
+"start": 0.36,
+"end": 0.58
+},
+{
+"word": "THEY",
+"start": 0.58,
+"end": 0.76
+},
+{
+"word": "RUN!",
+"start": 0.76,
+"end": 1.14
+}
+]
+},
+"15": {
+"len": 2.3,
+"heard": "Goodnight, house!",
+"words": [
+{
+"word": "GOOD",
+"start": 0.005,
+"end": 0.17
+},
+{
+"word": "NIGHT,",
+"start": 0.17,
+"end": 0.54
+},
+{
+"word": "HOUSE.",
+"start": 1.75,
+"end": 2.25
+}
+]
+},
+"16": {
+"len": 2.29,
+"heard": "No house ever came back for anyone.",
+"words": [
+{
+"word": "NO",
+"start": 0.01,
+"end": 0.24
+},
+{
+"word": "HOUSE",
+"start": 0.24,
+"end": 0.7
+},
+{
+"word": "EVER",
+"start": 0.905,
+"end": 1.08
+},
+{
+"word": "CAME",
+"start": 1.08,
+"end": 1.36
+},
+{
+"word": "BACK",
+"start": 1.36,
+"end": 1.62
+},
+{
+"word": "FOR",
+"start": 1.635,
+"end": 1.8
+},
+{
+"word": "ANYONE.",
+"start": 1.8,
+"end": 2.24
+}
+]
+},
+"17": {
+"len": 0.655,
+"heard": "Mine did.",
+"words": [
+{
+"word": "MINE",
+"start": 0.005,
+"end": 0.22
+},
+{
+"word": "DID.",
+"start": 0.22,
+"end": 0.605
+}
+]
+},
+"18": {
+"len": 1.72,
+"heard": "It's 804.",
+"words": [
+{
+"word": "IT'S",
+"start": 0.01,
+"end": 0.43
+},
+{
+"word": "EIGHT",
+"start": 0.45,
+"end": 0.946
+},
+{
+"word": "OH",
+"start": 0.946,
+"end": 1.204
+},
+{
+"word": "FOUR!",
+"start": 1.204,
+"end": 1.72
+}
+]
+},
+"19": {
+"len": 1.39,
+"heard": "Nobody laughs anymore!",
+"words": [
+{
+"word": "NOBODY",
+"start": 0.005,
+"end": 0.28
+},
+{
+"word": "LAUGHS",
+"start": 0.28,
+"end": 0.64
+},
+{
+"word": "ANYMORE.",
+"start": 0.64,
+"end": 1.34
+}
+]
+},
+"20": {
+"len": 1.47,
+"heard": "Goodnight, White House!",
+"words": [
+{
+"word": "GOOD",
+"start": 0.01,
+"end": 0.387
+},
+{
+"word": "NIGHT,",
+"start": 0.387,
+"end": 0.928
+},
+{
+"word": "HOUSE!",
+"start": 0.928,
+"end": 1.47
+}
+]
+}
+}
+}

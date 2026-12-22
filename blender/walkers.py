@@ -37,17 +37,21 @@ class Legs:
 class Dust:
     """cartoon dust: soft balls that swell and shrink. events = [(time, x, y, size)]"""
     def __init__(s, n=90, col='#e6d2b0', seed=3):
-        m = mk('dust', col, .95, .05, emit=.10); me = ball(14); K = Kit('dustball'); K.add(me, m); q = K.mesh(); s.o = [place('dust', q) for _ in range(n)]; s.r = np.random.default_rng(seed).random((400, 5)); s.off()
+        m = mk('dust', col, .95, .05, emit=.10); K = Kit('dustball'); [K.add(ball(22), m, T(x, y, z, s=k)) for x, y, z, k in ((0, 0, 0, .80), (.52, .10, .06, .54), (-.50, .18, .08, .58), (.12, -.52, .12, .54), (.02, .46, .22, .50), (-.16, -.08, .50, .54), (.40, -.30, .34, .40))]; q = K.mesh(); s.o = [place('dust', q) for _ in range(n)]; s.r = np.random.default_rng(seed).random((400, 5)); s.off()
     def off(s):
         for o in s.o: o.location = (0, -900, 0); o.scale = (.01,) * 3
-    def set(s, events, t, life=.75, k=9):
+    def near(s, p, r=5.0):
+        """no dust ball in front of the lens"""
+        for o in s.o:
+            if (o.location - Vector(p)).length < r + o.scale[0] * 1.6: o.location = (0, -900, 0)
+    def set(s, events, t, life=.62, k=11):
         i = 0
         for j, (t0, x, y, sz) in enumerate(events):
             u = (t - t0) / life
             if not 0 <= u < 1: continue
             for q in range(k):
                 if i >= len(s.o): return
-                a, b, c, d, _ = s.r[(j * 17 + q * 7) % 400]; an = 2 * math.pi * (q + a) / k; R = sz * (1.1 + 2.3 * (1 - (1 - u) ** 2.4) * (.7 + .6 * b)); g = sz * (.55 + .55 * c) * (math.sin(math.pi * min(1, u * 1.25 + .12)) if u < .72 else max(0, (1 - u) / .28) * .95); o = s.o[i]; o.location = (x + math.cos(an) * R, y + math.sin(an) * R, g * .55 + sz * .8 * u * d); o.scale = (max(.01, g),) * 3; i += 1
+                a, b, c, d, _ = s.r[(j * 17 + q * 7) % 400]; an = 2 * math.pi * (q + a) / k; R = sz * (1.0 + 1.7 * (1 - (1 - u) ** 2.4) * (.6 + .8 * b)); g = sz * (.22 + .30 * c) * (math.sin(math.pi * min(1, u * 1.25 + .12)) if u < .72 else max(0, (1 - u) / .28) * .95); o = s.o[i]; o.location = (x + math.cos(an) * R, y + math.sin(an) * R, g * .55 + sz * .8 * u * d); o.scale = (max(.01, g),) * 3; i += 1
         for o in s.o[i:]: o.location = (0, -900, 0); o.scale = (.01,) * 3
 class Walker:
     """k-th house on legs. hL = height of its floor when it stands. S = length of one step"""

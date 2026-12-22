@@ -145,11 +145,19 @@ def house(H, k, side, y, W, floors, style, col, m, roof='roof_r', shop=None, D_=
             h.window(x, H1 + (f + .52) * fh + (.6 if not shop else 0), 2.2, 3.2, 'trim', shutter, box=(f == (0 if shop else 1) and (i + k) % 2 == 0))
     if style == 'brick': h.flat(HH, 'trim' if k % 2 else 'stone')
     else: h.gable(HH, roof=roof, wall=wall)
+    A0 = h.A; g0 = h.g
+    for q, WW, base in ((-1, D_, T(-W / 2, D_ / 2, 0, rz=-PI / 2)), (1, D_, T(W / 2, D_ / 2, 0, rz=PI / 2)), (0, W, T(0, D_, 0, rz=PI))):
+        h.A = on_(h.K, M0 @ base); h.g = on_(h.G, M0 @ base)
+        for f in range(floors + (1 if shop else 0)):
+            zc = (f + .55) * fh + (.6 if not shop else 0) if not shop else (5.0 if f == 0 else H1 + (f - .48) * fh)
+            for x in ((-WW * .24, WW * .24) if (f + k) % 3 else (0.0,)): h.window(x, zc, 2.0, 3.0, 'trim', shutter if q == 0 else None)
+        if style != 'brick': h.A(rbox(WW + .1, .22, .42, .04, 1), m['beam' if style == 'timber' else 'trim'], 0, -.07, H1 if shop else fh + 1.0)
+    h.A, h.g = A0, g0
     if icon: h.sign(W * .34, 11.4 if shop else 9.0, icon)
     H['tops'][k] = (side, y, W, h.top); return h.make()
 # ---------------------------------------------------------------- street things
 def lamp(H, x, y, m):
-    q = -1 if x > 0 else 1; K = Kit('lamp'); A = on_(K, T(x, y, .4)); A(lathe([(0, 0), (.42, 0), (.42, .5), (.26, .7), (.20, 1.2), (.13, 1.5), (.10, 9.6), (.18, 9.7), (.18, 9.9), (0, 9.9)], 16), m['black']); A(tube(curve([(0, 0, 9.2), (q * .8, 0, 10.3), (q * 1.7, 0, 10.0)], 6), .07, 8), m['black']); A(lathe([(.10, 0), (.52, .28), (.06, .55), (0, .75)], 8), m['black'], q * 1.7, 0, 9.55); K.make()
+    q = -1 if x > 0 else 1; K = Kit('lamp'); A = on_(K, T(x, y, .4)); A(lathe([(0, 0), (.42, 0), (.42, .5), (.26, .7), (.20, 1.2), (.13, 1.5), (.10, 9.6), (.18, 9.7), (.18, 9.9), (0, 9.9)], 16), m['black']); A(tube(curve([(0, 0, 9.2), (q * .8, 0, 10.3), (q * 1.7, 0, 10.0)], 6), .07, 8), m['black']); A(lathe([(.10, 0), (.52, .28), (.06, .55), (0, .75)], 8), m['black'], q * 1.7, 0, 9.55); H.setdefault('poles', []).append(K.make())
     G = Kit('lampglass'); G.add(lathe([(.0, 0), (.30, 0), (.46, .95), (.0, .95)], 8), m['lamp'], T(x + q * 1.7, y, 9.0)); o = G.make(); o['lit'] = 0.0; L_ = light('POINT', (x + q * 1.7, y, 8.9), 0, (1.0, .72, .38), .35, name='bt_lamp'); L_.visible_camera = False; H['lamps'].append((o, L_))
 def tree_mesh(seed, m):
     r = random.Random(seed); K = Kit(f'tree{seed}'); K.add(tube(curve([(0, 0, 0), (.1, .05, 2.2), (-.08, .1, 4.6), (.05, 0, 6.6)], 5), [.42, .34, .30, .28, .26] * 3 + [.2], 10), m['bark']) if False else K.add(lathe([(0, 0), (.55, 0), (.36, .7), (.28, 3.2), (.24, 6.4), (0, 6.4)], 12), m['bark'])
@@ -209,12 +217,12 @@ def clouds(H, seed=2, n=11):
         o = K.make(None, T(r.uniform(-190, 190), r.uniform(230, 420), r.uniform(62, 150), s=r.uniform(.8, 1.5))); H['clouds'].append(o)
 def sky(H):
     w = bpy.context.scene.world or D.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear(); L = nt.links.new; tc = _n(nt, 'TexCoord'); sp = _n(nt, 'SeparateXYZ'); L(tc.outputs['Generated'], sp.inputs[0]); r = _n(nt, 'ValToRGB'); L(sp.outputs['Z'], r.inputs['Fac']); bg = _n(nt, 'Background'); L(r.outputs['Color'], bg.inputs['Color']); o = _n(nt, 'OutputWorld'); L(bg.outputs[0], o.inputs['Surface'])
-    e = r.color_ramp.elements; e[0].position = 0.0; e[1].position = .75; q = e.new(.16); H['sky'] = (r.color_ramp, bg); H['sun'] = light('SUN', (0, 0, 60), 3.0, (1, .9, .75), .03, name='bt_sun')
-MOODS = dict(day=(('#d9ecf7', '#8fc6ee', '#2f7fd0'), 1.0, (1.0, .95, .86), 3.8, (46, -24)), gold=(('#ffd9a0', '#f7b98c', '#5b8fd0'), .95, (1.0, .74, .44), 5.0, (24, -20)), sunset=(('#ffcf7d', '#ff9a68', '#4d62b0'), .9, (1.0, .66, .34), 5.5, (9, 172)), dusk=(('#ff9d7a', '#a56fae', '#2b3f86'), .62, (1.0, .52, .42), 1.2, (12, 160)), night=(('#33508f', '#1f3269', '#0d1838'), .55, (.55, .68, 1.0), .75, (42, 35)))
+    e = r.color_ramp.elements; e[0].position = 0.0; e[1].position = .75; q = e.new(.16); H['sky'] = (r.color_ramp, bg); H['sun'] = light('SUN', (0, 0, 60), 3.0, (1, .9, .75), .03, name='bt_sun'); K = Kit('sundisc'); K.add(ball(40), mk('sundisc', '#fff3c4', 1, 0, emit=5.0), T(s=46)); d = H['disc'] = K.make(); d.location = (118, 900, 128); d.visible_diffuse = d.visible_glossy = d.visible_shadow = d.visible_transmission = False
+MOODS = dict(day=(('#d9ecf7', '#8fc6ee', '#2f7fd0'), 1.0, (1.0, .95, .86), 3.8, (46, -24)), gold=(('#ffd9a0', '#f7b98c', '#5b8fd0'), .95, (1.0, .74, .44), 5.0, (24, -20)), sunset=(('#ffcf7d', '#ff9a68', '#4d62b0'), .9, (1.0, .66, .34), 5.5, (9, 172)), dusk=(('#ffa27e', '#b57cc0', '#3a55ad'), .95, (1.0, .58, .46), 1.3, (12, 160)), night=(('#5a78c8', '#34509c', '#182a63'), .95, (.60, .74, 1.0), 1.3, (42, 35)))
 def mood(H, name='day', b=None, k=0.0):
     A = MOODS[name]; Bm = MOODS[b] if b else A; mix = lambda p, q: p * (1 - k) + q * k; ramp, bg = H['sky']
     for e, c, d in zip(sorted(ramp.elements, key=lambda q: q.position), A[0], Bm[0]): e.color = (*[mix(p, q) for p, q in zip(lin(c), lin(d))], 1)
-    bg.inputs['Strength'].default_value = mix(A[1], Bm[1]); s = H['sun']; s.data.color = [mix(p, q) for p, q in zip(A[2], Bm[2])]; s.data.energy = mix(A[3], Bm[3]); s.data.angle = rad(2.5); el, az = [mix(p, q) for p, q in zip(A[4], Bm[4])]; s.rotation_euler = (rad(90 - el), 0, rad(az))
+    bg.inputs['Strength'].default_value = mix(A[1], Bm[1]); s = H['sun']; s.data.color = [mix(p, q) for p, q in zip(A[2], Bm[2])]; s.data.energy = mix(A[3], Bm[3]); s.data.angle = rad(2.5); el, az = [mix(p, q) for p, q in zip(A[4], Bm[4])]; s.rotation_euler = (rad(90 - el), 0, rad(az)); d = H['disc']; d.hide_render = not (abs(az) > 90 and el < 25); q = 930; d.location = (q * math.sin(rad(az)) * math.cos(rad(el)), -q * math.cos(rad(az)) * math.cos(rad(el)), q * math.sin(rad(el)) * .92 + 6)
 def lamps(H, k, i=None):
     for j, (o, L_) in enumerate(H['lamps']):
         if i is None or i == j: o['lit'] = float(k); o.update_tag(); L_.data.energy = 900 * k
@@ -222,16 +230,22 @@ def windows(H, k, i=None):
     for j, o in H['win'].items():
         if i is None or i == j: o['lit'] = float(k); o.update_tag()
 PLAN = [  # side, y, width, floors, style, colour, roof, shop(sign, goods, wood, awning), shutters, icon
-    (-1, 4, 12.5, 2, 'brick', 'red', None, ('PILLOWS', 'pillow', 'navy', 'b'), None, 'pillow'), (1, 2, 12, 2, 'plaster', 'lemon', 'roof_r', None, 'teal', None), (-1, 17.4, 13, 2, 'timber', 'cream', 'roof_r', ('SOCKS', 'sock', 'green', 'g'), None, 'sock'), (1, 15, 13, 3, 'brick', 'white', None, ('BAKERY', 'bread', 'red', 'r'), 'green', 'bread'),
-    (-1, 31, 12.5, 3, 'plaster', 'sky', 'roof_b', None, 'navy', None), (1, 28.6, 12.5, 2, 'plaster', 'rose', 'roof_b', ('TOYS', 'toy', 'purple', 'y'), None, 'toy'), (-1, 44.4, 13, 2, 'brick', 'ochre', None, ('CAKES', 'cake', 'teal', 'r'), 'red', 'cake'), (1, 42, 12.5, 3, 'timber', 'cream', 'roof_g', ('BOOKS', 'book', 'orange', 'g'), None, 'book'),
+    (-1, 4, 12.5, 2, 'brick', 'red', None, ('PILLOWS', 'pillow', 'navy', 'b'), None, 'pillow'), (1, 2, 12.4, 2, 'NOOB', '', None, None, None, None), (-1, 17.4, 13, 2, 'timber', 'cream', 'roof_r', ('SOCKS', 'sock', 'green', 'g'), None, 'sock'), (1, 15, 13, 3, 'brick', 'white', None, ('BAKERY', 'bread', 'red', 'r'), 'green', 'bread'),
+    (-1, 31, 12.5, 3, 'plaster', 'sky', 'roof_b', None, 'navy', None), (1, 28.6, 12.5, 2, 'plaster', 'rose', 'roof_b', ('TOYS', 'toy', 'purple', 'y'), None, 'toy'), (-1, 44.4, 12.6, 2, 'EXTRA', '', None, None, None, None), (1, 42, 12.5, 3, 'timber', 'cream', 'roof_g', ('BOOKS', 'book', 'orange', 'g'), None, 'book'),
     (-1, 58, 12.5, 2, 'plaster', 'peach', 'roof_r', None, 'green', None), (1, 55.4, 13, 2, 'brick', 'green', None, None, 'red', None), (-1, 71.4, 13, 3, 'brick', 'blue', None, None, None, None), (1, 69, 12.5, 2, 'plaster', 'mint', 'roof_r', None, 'blue', None), (-1, 85, 12.5, 2, 'timber', 'cream', 'roof_b', None, None, None), (1, 82.4, 13, 3, 'plaster', 'lilac', 'roof_b', None, 'navy', None),
     (-1, 98.4, 13, 2, 'plaster', 'lemon', 'roof_g', None, 'red', None), (1, 96, 12.5, 2, 'brick', 'red', None, None, 'teal', None), (-1, -9.6, 13, 3, 'plaster', 'mint', 'roof_g', None, 'red', None), (1, -11.4, 13, 2, 'brick', 'blue', None, ('LIBRARY', 'book', 'navy', 'y'), None, 'book')]
 def build(plan=PLAN, cars=True):
     B.RND = np.random.default_rng(7); H = dict(doors={}, win={}, lamps=[], cars=[], trees=[], tops={}, house={}); m = H['m'] = materials()
-    for k, (sd, y, W, fl, st, col, roof, shop, sh, ic) in enumerate(plan): house(H, k, sd, y, W, fl, 'brick' if st == 'brick' else st, col, m, roof or 'roof_r', shop, shutter=sh, icon=ic)
+    import facehouse as FH
+    for k, (sd, y, W, fl, st, col, roof, shop, sh, ic) in enumerate(plan):
+        if st == 'NOOB': H['noob'] = FH.NoobHouse(H, k, sd, y); continue
+        if st == 'EXTRA': H['extra'] = FH.ExtraHouse(H, k, sd, y); continue
+        house(H, k, sd, y, W, fl, 'brick' if st == 'brick' else st, col, m, roof or 'roof_r', shop, shutter=sh, icon=ic)
     pavement(H, m, -30, 118); terrain(H, m); lots(H, m, plan)
-    for i, y in enumerate(range(-6, 112, 24)): lamp(H, -7.9, y + 3, m); lamp(H, 7.9, y + 13, m)
-    for i, y in enumerate(range(6, 112, 24)): tree(H, -8.6, y + 9, m, .92 + .1 * (i % 3), i); tree(H, 8.6, y - 5, m, .95 + .08 * (i % 2), i + 1)
+    for y in (-3, 24.3, 51.0, 78.2, 105): lamp(H, -7.9, y, m)
+    for y in (-17.9, 21.6, 48.4, 75.4, 102.6): lamp(H, 7.9, y, m)
+    for i, y in enumerate((10.5, 37.4, 64.4, 91.6)): tree(H, -8.9, y, m, .84 + .08 * (i % 3), i)
+    for i, y in enumerate((8.6, 35.0, 62.1, 89.0)): tree(H, 8.9, y, m, .80 + .08 * (i % 2), i + 1)
     for i, y in enumerate((9, 37, 63, 89)): flags(H, y, 19.5 + (i % 2), m, i)
     if cars:
         for x, y, rz, c, t in ((-5.0, 27, 0, 'red', 0), (5.0, 34, PI, 'mint', 0), (-5.0, 52, 0, 'yellow', 1), (5.0, 60, PI, 'blue', 0), (-5.0, 80, 0, 'white', 0), (5.0, 88, PI, 'orange', 0)): car(H, x, y, rz, c, m, t)
