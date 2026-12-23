@@ -36,7 +36,7 @@ MV = (0, 400, 0); obj('mv_floor', box_mesh(60, 60, .4), (0, 400, -.2), (0, 0, 0)
 for l_, tg in zip(_mv, ((0, 400, 2), (0, 400, 2.5), (0, 400, 2))): l_.rotation_euler = (Vector(tg) - l_.location).to_track_quat('-Z', 'Y').to_euler()
 RAY = []
 for i in range(9): a_ = (i - 4) * .21; me_ = D.meshes.new('ray'); me_.from_pydata([(-.10, 0, 0), (.10, 0, 0), (1.5, 0, 30), (-1.5, 0, 30)], [], [(0, 1, 2, 3)]); me_.materials.append(mat('#6f7bd8', .9, .1, .9, 0, .16)); o_ = obj('ray', me_, (0, 421, 1), (0, a_, 0)); RAY.append((o_, a_))
-import walkers as WK; DU = WK.Dust(26) if hasattr(WK, 'Dust') else None
+import walkers as WK; DU = WK.Dust(26) if hasattr(WK, 'Dust') else None; _d = DU.o[0].data.materials[0].node_tree.nodes['Principled BSDF']; _d.inputs['Base Color'].default_value = (.55, .62, .85, 1); _d.inputs['Alpha'].default_value = .42; _d.inputs['Emission Strength'].default_value = .05
 # behind the window of the screen: the same world again, but huge
 RAY2 = []
 for i in range(11): a_ = (i - 5) * .20; me_ = D.meshes.new('ray2'); me_.from_pydata([(-.3, 0, 0), (.3, 0, 0), (3.2, 0, 60), (-3.2, 0, 60)], [], [(0, 1, 2, 3)]); me_.materials.append(mat('#8f9bff', .9, .1, .9, 0, .20)); RAY2.append((obj('ray2', me_, (0, -60, -6), (0, a_, 0)), a_))
@@ -134,6 +134,7 @@ def s7(T, t, d):
     """BRAAAM. In the movie somebody lands"""
     hit = .26; y0 = 4.6; f = seg(t, 0, hit); dn = f * f; r = eio(seg(t, .72, 1.12)); im = bump(t - hit, .14) * (t > hit); movie(1 + 1.6 * im); z = lerp(y0, 0, dn) if t < hit else 0; cr = (1 - r) * (t >= hit) + .7 * f * (t < hit)
     kid(MO, T, dict(x=0, y=400, z=z - 1.10 * cr, ry=yaw_to(.30 * cr, -1), lL=1.75 * cr, kL=1.95 * cr, lR=-.55 * cr, kR=1.75 * cr, lean=.80 * cr, aL=lerp(1.0, .3, r), eL=.0, sL=-.05, aR=lerp(-1.5, .3, r), sR=.75, eR=.2, up=-.55 * cr + .45 * eio(seg(t, .55, .85)), w=.62, bt=-1.1, by=-.5, mc=-.7, lt=-.5, lu=lerp(.93, .16, eio(seg(t, .55, .75))), sq=.10 * im))
+    if t >= hit - .02: bpy.context.view_layer.update(); MO.root.location.z += max(0, .30 - min(MO.shoe[q_].matrix_world.translation.z for q_ in 'LR'))          # her slippers stand on the floor, not in it
     for i, (o_, a_) in enumerate(RAY): o_.rotation_euler = (0, a_ + .05 * math.sin(T * .8 + i), 0)
     if DU: DU.set([(CUT['s7'] + hit, 0, 400, 3.0)], T)
     k = eio(t / d); p = (lerp(1.6, 1.0, k), lerp(392.6, 394.2, k), lerp(.7, 1.1, k)); shoot(p, (0, 400, lerp(2.0, 2.7, k)), lerp(26, 30, k), .28 * im, roll=lerp(.06, -.03, k), T=T); RG.set((0, 400, 2.4), p, key=70, rim=1100, fill=30, side=1); FACING.append(('mom', MO, p))

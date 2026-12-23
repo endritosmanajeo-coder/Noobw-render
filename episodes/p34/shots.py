@@ -112,7 +112,7 @@ def s4(T, t, d):
     """...the same green mask"""
     door(100); c = CUT['s4']; a, b = loud('04', T), loud('05', T); t5 = LN['05'] - c; so = eio(seg(t, .30, .75)); near = eio(seg(t, 0, t5)); fr = eio(seg(t, t5 - .15, t5 + .15)); big(T, (lerp(-5.5, -4.85, near), DY, 3.75 + .05 * math.sin(T * 3)), yaw_to(.80, -.75), pitch=.05 + .05 * a, roll=.14 * so - .10 * fr, lid=lerp(.45, .06, so), gx=.05, gy=-.12 + .2 * math.sin(T * 3) * so * (1 - fr), eye=lerp(1.12, 1.25, so), say_=a, jaw=4 + 24 * a)
     kid(MO, T, dict(x=-.80, y=DY - .1, z=.02, ry=yaw_to(-.55, -1), yaw=-.32 * (1 - fr), gx=-.5 * (1 - fr), w=lerp(.55, .98, eio(seg(t, .55, 1.1))), es=1.02, bt=lerp(-1.0, .15, eio(seg(t, .6, 1.2))), by=lerp(-.45, .5, eio(seg(t, .6, 1.2))), mc=lerp(-.7, .8, fr), mw=1.0, gy=.25, tilt=-.10 * so + .16 * fr, aR=lerp(.45, 1.75, fr), eR=lerp(1.75, 1.7, fr), sR=lerp(.95, .35, fr), aL=.45, sL=.95, eL=1.75, lean=.06 * near), tk('05', T, .8, 1.1))
-    k = eio(t / d); p = (lerp(-2.9, -3.0, k), lerp(-9.8, -8.5, k), lerp(3.6, 3.9, k)); shoot(p, (lerp(-2.95, -2.85, k), DY, lerp(3.75, 4.15, k)), lerp(23, 26, k), roll=lerp(.03, -.03, k), T=T); RG.set((-2.9, DY, 4.1), p, key=360, rim=1000, fill=190, side=1); FACING.append(('mom', MO, p))
+    k = eio(t / d); pn = eio(seg(t, 1.625, 2.05)); p = (lerp(-2.9, -3.0, k) + .45 * pn, lerp(-9.8, -8.5, k) - .35 * pn, lerp(3.6, 3.9, k)); shoot(p, (lerp(-2.95, -2.85, k) + 1.05 * pn, DY, lerp(3.75, 4.15, k)), lerp(23, 26, k) - .6 * pn, roll=lerp(.03, -.03, k), T=T); RG.set((-2.9, DY, 4.1), p, key=360, rim=1000, fill=190, side=1); FACING.append(('mom', MO, p))
 def s5(T, t, d):
     """AAAAH! best friends"""
     door(100); s_ = loud('06', T); j = math.sin(T * 31); b_ = abs(math.sin(T * 13)); confetti(T, CUT['s5'] + .05, (-3.0, DY - .6, 3.4)); big(T, (-4.9, DY, 3.9 + .35 * b_), yaw_to(1, -.45), pitch=-.10, roll=.12 * j, lid=.0, eye=1.32, gx=.2, gy=.05, jaw=28 + 6 * j, sq=-.05 * b_, wob=.03)
@@ -141,7 +141,7 @@ def s7(T, t, d):
     """Noob laughs. Mom takes out another photo"""
     lf = abs(math.sin(T * 17)); k = eio(t / d); moms(T, 0, 0, mom=dict(mc=.95, w=.75, gx=.1, aR=lerp(.8, 1.95, eio(seg(t, .30, .55))), sR=.12, eR=.2), ggx=.6); e = PH['noob']; rs = eio(seg(t, .30, .55)); bpy.context.view_layer.update(); e.location = (2.95, SY - 2.0, lerp(1.6, 3.95, rs)); e.rotation_euler = (-.10, -.08, .16); e.scale = (1.05,) * 3
     kid(N, T, dict(x=-1.05, y=-2.9, z=.02, ry=yaw_to(.12, -1), w=.32, es=1.05, by=.6, mc=1.0, o=.9 + .25 * lf, mw=1.35, aL=.75, eL=1.3, sL=.15, aR=.75, eR=1.3, sR=.15, lean=.12 * lf, hs=.06 * lf, blush=.4, tear=.3))
-    p = (lerp(.55, .75, k), lerp(-9.0, -8.2, k), lerp(3.2, 3.4, k)); shoot(p, (lerp(.25, .40, k), -2.0, lerp(3.2, 3.45, k)), lerp(26, 28, k), roll=lerp(.02, -.02, k), T=T); RG.set((.1, -3.0, 3.2), p, key=340, rim=1000, fill=170, side=1); FACING.append(('noob', N, p))
+    sh_ = eio(seg(t, .12, .60)); p = (lerp(.55, .75, k) - .40 * sh_, lerp(-9.0, -8.2, k), lerp(3.2, 3.4, k)); shoot(p, (lerp(.25, .40, k) - .52 * sh_, -2.0, lerp(3.2, 3.45, k)), lerp(26, 28, k), roll=lerp(.02, -.02, k), T=T); RG.set((.1, -3.0, 3.2), p, key=340, rim=1000, fill=170, side=1); FACING.append(('noob', N, p))
 def s7b(T, t, d):
     """his picture ... MOOOM!"""
     h = .46

@@ -105,7 +105,7 @@ def s0(T, t, d):
     if u < 0: BW.bulge(.0)
     kid(N, T, {**dict(x=-1.30, y=yn, ry=yaw_to(.06, -1)), **nrun(T), **FEAR, **dict(o=.95 + .25 * math.sin(T * 40), mw=1.35, pp=.35 + .65 * hb, gx=.15, up=.06)}); M.pose({**M.B0, **dict(x=1.30, y=yn + 2.6, ry=yaw_to(-.06, -1)), **srun(T), **dict(o=.72 + .14 * math.sin(T * 38), hp=.10, lid=0, pu=.7, pp=.25 + .75 * hb, gy=.0, tg=0, pr=1.0)}, T)
     py = WY + 1.2 - (u + .06) * 15.6; slip((-2.7 + .8 * eio(u / 1.4) + .3 * math.sin(T * 6), py, 6.3 - .5 * eio(u / 1.4) + .2 * math.sin(T * 9)), (.05, -1, -.12), T, 1.9, trail=eout(u / .3) if u > 0 else 0); dusty(T, y, (-1.30, 1.30), CUT['s0'])
-    k = t / d; p = (lerp(.35, -.25, k), yn - lerp(8.0, 6.8, k), lerp(5.0, 5.6, k)); shoot(p, (lerp(-.10, -.05, k), yn + 2.0, lerp(4.45, 4.35, k)), lerp(22, 23, k), .07 + .34 * hb, roll=lerp(-.05, .05, k), T=T); light_((0, yn, 3.6), p, key=300, rim=700, fill=170, side=1); FACING.append(('noob', N, p))
+    k = t / d; p = (lerp(.35, -.25, k), yn - lerp(7.3, 6.5, k), lerp(5.0, 5.6, k)); shoot(p, (lerp(-.10, -.05, k), yn + 2.0, lerp(4.45, 4.35, k)), lerp(22, 23, k), .07 + .34 * hb, roll=lerp(-.05, .05, k), T=T); light_((0, yn, 3.6), p, key=300, rim=700, fill=170, side=1); FACING.append(('noob', N, p))
 def s1(T, t, d):
     """What did you DO?! - I ate... her favorite sock."""
     outside(True); nocars(); BW.set(9); y = lambda q: 24.0 - 6.0 * (q - CUT['s1']); yn = y(T); a, b = loud('02', T), loud('03', T); e3 = LN['03'] - CUT['s1']; lk = eio(seg(t, .0, .10)) * (1 - eio(seg(t, e3 + .9, e3 + 1.2))); sh = eio(seg(t, e3 + .5, e3 + .75))
@@ -144,8 +144,8 @@ def s5(T, t, d):
     moonset(); s_ = loud('05', T); e5 = LN['05'] - CUT['s5']; la = 2.50; br = .5 + .5 * math.sin(T * 3.0); dn = eio(seg(t, la + .10, la + .30)); fl = .10 * math.sin(T * 1.7)
     kid(N, T, dict(x=-1.75, y=1400 - .1, z=.05 + .06 * br, ry=yaw_to(.08, -1), w=lerp(.72, 1.05, dn), es=1.06, by=lerp(.35, 1.0, dn), bt=lerp(.3, .6, dn), mc=lerp(.8, -.3, dn), mw=.95, gx=lerp(.12 * math.sin(T * 1.1), .35, dn), gy=lerp(.15, -.95, dn), up=lerp(.06, -.20, dn), yaw=lerp(-.10, .18, dn), aL=.25 + fl, aR=.25 - fl, sL=.40, sR=.14, eL=.4, eR=.3, pu=lerp(1.0, .7, dn)), tk('05', T, .7, 1.0))
     M.pose({**M.B0, **dict(x=1.75, y=1400 + .9, z=.02, hop=.08 * br, ry=yaw_to(-.08, -1), o=lerp(.12, .30, dn), lid=lerp(.32, .0, dn), low=lerp(.25, 0, dn), gx=lerp(-.15, -.35, dn), gy=lerp(.1, .85, dn), hp=lerp(.05 * math.sin(T * 5.5) * (t > e5 + .8), .26, dn), aL=.25 + fl, aR=.35 - fl, sL=.10, sR=.42, tg=0, pr=.9, tw=.20 * math.sin(T * 1.6), pu=lerp(1, .75, dn))}, T)
-    u = seg(t, 1.15, la - .28); v = eio(seg(t, la - .28, la)); A, B = Vector(MX(-9.5, 86, 30)), Vector(MX(-.1, -1.9, 3.3)); q = A.lerp(B, u ** 1.7) + Vector((1.6 * math.sin(u * 9) * (1 - u), 0, 1.2 * math.sin(u * 7) * (1 - u))); q = q.lerp(Vector(MX(-.05, -2.6, .06)), v)
-    if t > 1.15: slip(q, (.0, -1, 0) if u >= 1 else tuple(B - A), T, 1.15 * (1 + .9 * (1 - u)), roll=(1 - u) * 6 * math.sin(u * 4), pitch=-.35 * math.sin(PI_ * v), trail=(1 - v) * 1.5, flap=1 - v, wind=None if v < .9 else (0, 0, 0))
+    u = seg(t, 1.15, la - .28); v = eio(seg(t, la - .28, la)); A, B = Vector(MX(-9.5, 86, 30)), Vector(MX(-.1, -1.9, 3.3)); q = A.lerp(B, u ** 1.15) + Vector((2.4 * math.sin(u * 9) * (1 - u), 0, 2.0 * math.sin(u * 7) * (1 - u))); q = q.lerp(Vector(MX(-.05, -2.6, .06)), v)
+    if t > 1.15: slip(q, (.0, -1, 0) if u >= 1 else tuple(B - A), T, 1.15 * (1 + 2.6 * (1 - u)), roll=(1 - u) * 6 * math.sin(u * 4), pitch=-.35 * math.sin(PI_ * v), trail=(1 - v) * 2.2, flap=1 - v, wind=None if v < .9 else (0, 0, 0))
     DU.set([], T); k = eio(t / d); p = MX(lerp(.5, .0, k), -lerp(10.4, 9.0, k), lerp(2.3, 2.6, k)); shoot(p, MX(lerp(-.1, .0, k), 1.0, lerp(4.7, 4.3, k)), lerp(24, 25.5, k), 0, roll=lerp(-.03, .015, k), T=T); light_(MX(0, 0, 3.8), p, key=170, rim=500, fill=60, side=-1); FACING.append(('noob', N, p))
 def s6(T, t, d):
     """the slipper rings. Dinner is ready. - Yes, Mom."""
@@ -153,7 +153,10 @@ def s6(T, t, d):
     SL.pose(MX(.0, -3.1, .03), (0, 0, PI_ + .12), T, (0, 0, 0), 1.25); PH.set(MX(.03 + (.03 * math.sin(T * 90) if rg else 0), -3.50, .36), (-.12, .06 * math.sin(T * 70) if rg else 0, .10)); lt_ = lambda x: dict(gx=x, gy=-.75)
     kid(N, T, {**dict(x=-1.75, y=1400 - .1, z=.05, ry=yaw_to(.12, -1), w=lerp(1.05, .62, sd), es=1.08, pu=lerp(.62, 1.0, sd), by=lerp(1.0, .3, sd), bt=lerp(.7, 1.0, sd), mc=lerp(-.2, -.75, sd), mw=.95, up=-.16 - .22 * hg, lean=.10 + .16 * hg, yaw=.12, aL=.15, aR=.15, sL=.15, sR=.15, tr=.8 * st, sweat=.9 * (1 - sd), lu=.25 * sd, o=.05), **lt_(.35)}, tk('07', T, .6, .85))
     M.pose({**M.B0, **dict(x=1.75, y=1400 + .9, z=.02, ry=yaw_to(-.14, -1), o=.12 + .55 * b, lid=lerp(.0, .45, sd), low=.25 * sd, gx=-.35, gy=.85, hp=.20 + .18 * hg, hr=.08 * sd, lean=.06 + .12 * hg, aL=.15, aR=.15, sL=.12, sR=.12, tg=0, pr=.9, tr=.8 * st, pu=lerp(.7, 1.0, sd), tw=.1 * math.sin(T * 1.6))}, T)
-    k = eio(t / d); p = MX(lerp(1.15, .55, k), -lerp(8.0, 7.6, k), lerp(1.30, 1.45, k)); shoot(p, MX(lerp(.15, .0, k), -.4, lerp(3.15, 3.35, k)), lerp(22.5, 23.5, k), .012 if rg else 0, roll=lerp(.025, -.01, k), T=T); light_(MX(0, -.5, 3.4), p, key=170, rim=500, fill=70, side=-1); FACING.append(('noob', N, p))
+    c2 = e6 + VL['06']['words'][1]['start'] - .04
+    if t >= c2:                                                              # their faces when they understand
+        k = eio((t - c2) / (d - c2)); p = MX(lerp(-.35, .10, k), -lerp(7.4, 6.3, k), lerp(3.6, 3.5, k)); shoot(p, MX(lerp(-.22, -.18, k), .3, lerp(4.75, 4.45, k)), lerp(23.5, 24.5, k), 0, roll=lerp(-.03, .02, k), T=T); light_(MX(0, -.3, 4.2), p, key=170, rim=500, fill=70, side=1); FACING.append(('noob', N, p)); return
+    k = eio(t / c2); p = MX(lerp(1.15, .55, k), -lerp(8.0, 7.2, k), lerp(1.30, 1.45, k)); shoot(p, MX(lerp(.15, .0, k), -.4, lerp(3.15, 3.35, k)), lerp(22.5, 23.5, k), .012 if rg else 0, roll=lerp(.025, -.01, k), T=T); light_(MX(0, -.5, 3.4), p, key=170, rim=500, fill=70, side=-1); FACING.append(('noob', N, p))
 KX = lambda x, y, z=0: (x, -400 + y, z)
 def kitchen(k=1.0): outside(False); KI.lights(KH, k); [setattr(o, 'hide_render', True) for o in OLDS]
 def feet(T, which='LR', off=None):
@@ -192,7 +195,7 @@ def s9(T, t, d):
     if t < c1:
         pt = .5 + .5 * math.sin(t * 13); sk(T, dict(o=.14, lid=.55, low=.35, gx=.55, hy=.42, hp=.06 + .05 * pt, sq=.03 * pt, aL=.2, aR=.12, sL=.12, sR=.06, eL=.4, eR=.3, tw=.2 * math.sin(T * 7))); nk(T, dict(gx=.6, yaw=.4), dict(o=.12 + .16 * abs(math.sin(T * 9)), mw=.8)); mom(T, dict(x=4.45, y=-400 + 1.4, yaw=-.05, w=.55, lt=.6, by=.4, bt=.3, mc=1.0, mw=1.05, gx=-.4, aR=.4, sR=.6, eR=1.4), tk('09', T, .85, 1.05)); hn = KX(3.0, .75, 5.05 + .16 * pt); MO.reach('L', hn, None); prey(T, (hn[0], hn[1] - .22, hn[2] - .1), .5 * math.sin(T * 13))
         k = eio(t / c1); p = KX(lerp(1.2, 1.4, k), -lerp(6.6, 6.1, k), lerp(4.9, 5.0, k)); shoot(p, KX(lerp(2.55, 2.65, k), 1.6, lerp(4.8, 4.85, k)), lerp(26, 28, k), 0, roll=.01, T=T); light_(KX(3.0, 1.5, 5), p, key=190, rim=420, fill=110, side=-1); return
-    prey(T, (0, 0, 0), on=False); chew = abs(math.sin(T * 8.5)) * (1 - eio(seg(t, c2 + .35, c2 + .55)))
+    MO.free(); M.free(); prey(T, (0, 0, 0), on=False); chew = abs(math.sin(T * 8.5)) * (1 - eio(seg(t, c2 + .35, c2 + .55)))
     if t < c2:
         u = t - c1; tn = eio(seg(u, .0, .38)); mom(T, dict(ry=lerp(yaw_to(-.75, -.75), yaw_to(-.62, -1), tn), yaw=lerp(.0, -.12, tn), up=.02, w=lerp(.6, .50, tn), lt=lerp(.4, -.5, tn), lu=.30 * tn, bt=lerp(.3, -1.1, tn), by=lerp(.4, -.45, tn), mc=lerp(.7, -.4, tn), mw=.95, gx=lerp(-.5, -.55, tn), lean=.10 * tn, tilt=.06 * tn, aL=.35, aR=.35, sL=.8, sR=.8, eL=1.65, eR=1.65), tk('09', T, .8, 1.0)); nk(T, {}); sk(T, dict(lid=.1, gx=.4))
         k = eio(u / (c2 - c1)); p = KX(lerp(2.6, 2.85, k), -lerp(4.6, 3.6, k), lerp(4.9, 5.0, k)); shoot(p, KX(lerp(4.35, 4.4, k), 1.2, lerp(5.2, 5.3, k)), lerp(33, 40, k), 0, roll=lerp(.0, -.05, k), T=T); light_(KX(4.4, 1.0, 5.2), p, key=170, rim=420, fill=80, side=-1); FACING.append(('mom', MO, p)); return

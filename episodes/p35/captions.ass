@@ -12,7 +12,7 @@ Style: T,Luckiest Guy,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.00,0:00:09.19,T,,0,0,0,,{\pos(540,170)\fs78\c&H00FFFFFF}WAITING FOR THE SCENE
 Dialogue: 1,0:00:00.00,0:00:09.19,T,,0,0,0,,{\pos(540,268)\fs104\c&H0030CDF5}AFTER THE CREDITS
-Dialogue: 2,0:00:05.64,0:00:09.17,T,,0,0,0,,{\pos(540,1500)\fs120\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}3 HOURS LATER
+Dialogue: 2,0:00:05.64,0:00:09.17,T,,0,0,0,,{\pos(540,420)\fs116\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}3 HOURS LATER
 Dialogue: 2,0:00:09.19,0:00:10.50,T,,0,0,0,,{\pos(540,330)\fs124\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}3 DAYS LATER
 Dialogue: 2,0:00:10.52,0:00:14.17,T,,0,0,0,,{\pos(540,330)\fs140\c&H0030CDF5\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}1 YEAR LATER
 Dialogue: 2,0:00:00.22,0:00:01.02,T,,0,0,0,,{\pos(540,1430)\fs118\c&H007C8CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HEY, KID...
