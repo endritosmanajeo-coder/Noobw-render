@@ -19,7 +19,7 @@ Dialogue: 2,0:00:03.00,0:00:03.43,T,,0,0,0,,{\pos(540,1430)\fs128\c&H00A8E36B\fs
 Dialogue: 2,0:00:03.43,0:00:04.17,T,,0,0,0,,{\pos(540,1430)\fs128\c&H00A8E36B\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}HER FAVORITE
 Dialogue: 2,0:00:04.17,0:00:04.78,T,,0,0,0,,{\pos(540,1430)\fs128\c&H00A8E36B\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}SOCK.
 Dialogue: 2,0:00:05.38,0:00:06.30,T,,0,0,0,,{\pos(540,1500)\fs132\c&H004646FF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}RED LIGHT.
-Dialogue: 2,0:00:06.32,0:00:06.96,T,,0,0,0,,{\pos(540,1500)\fs150\c&H0060F046\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}GREEN!
+Dialogue: 2,0:00:06.32,0:00:06.92,T,,0,0,0,,{\pos(540,1500)\fs150\c&H0060F046\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}GREEN!
 Dialogue: 2,0:00:07.48,0:00:07.94,T,,0,0,0,,{\pos(540,1430)\fs124\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}IT CAN'T
 Dialogue: 2,0:00:07.94,0:00:08.94,T,,0,0,0,,{\pos(540,1430)\fs124\c&H00FFFFFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}GET IN HERE.
 Dialogue: 2,0:00:08.98,0:00:09.51,T,,0,0,0,,{\pos(540,1500)\fs132\c&H00A05CFF\fscx60\fscy60\t(0,70,\fscx118\fscy118)\t(70,150,\fscx100\fscy100)}KNOCK KNOCK

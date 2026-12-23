@@ -52,7 +52,7 @@ class Film:
     def seg(s, k, crf=16, preset='slow'):
         a, b = s.FB[k], s.FB[k + 1]; o = f'{s.P}/out/seg/s_{k:02d}'; g = s.sig(k)
         if os.path.exists(o + '.mkv') and os.path.exists(o + '.sig') and open(o + '.sig').read() == g: return 0
-        vf = f"setpts=PTS+{a / FPS:.6f}/TB,ass={s.ass},setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
+        vf = f"setpts=PTS+{a / FPS + .002:.6f}/TB,ass={s.ass},setpts=PTS-STARTPTS,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p"
         q = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-vf', vf, '-c:v', 'libx264', '-preset', preset, '-crf', str(crf), '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-threads', '2', o + '.tmp.mkv'], stdin=subprocess.PIPE)
         for y in s.frames(a, b): q.stdin.write(y.tobytes())
         q.stdin.close()
