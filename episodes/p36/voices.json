@@ -1,0 +1,250 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 1.57,
+"heard": "Gah!",
+"words": [
+{
+"word": "AAAAAAAH!",
+"start": 0,
+"end": 1.52
+}
+]
+},
+"02": {
+"len": 1.16,
+"heard": "What did you do?",
+"words": [
+{
+"word": "WHAT",
+"start": 0.005,
+"end": 0.2
+},
+{
+"word": "DID",
+"start": 0.2,
+"end": 0.38
+},
+{
+"word": "YOU",
+"start": 0.38,
+"end": 0.54
+},
+{
+"word": "DO?!",
+"start": 0.54,
+"end": 1.11
+}
+]
+},
+"03": {
+"len": 1.785,
+"heard": "I ate her favorite sock!",
+"words": [
+{
+"word": "I",
+"start": 0.005,
+"end": 0.16
+},
+{
+"word": "ATE...",
+"start": 0.16,
+"end": 0.44
+},
+{
+"word": "HER",
+"start": 0.44,
+"end": 0.84
+},
+{
+"word": "FAVORITE",
+"start": 0.84,
+"end": 1.18
+},
+{
+"word": "SOCK.",
+"start": 1.18,
+"end": 1.735
+}
+]
+},
+"04": {
+"len": 1.46,
+"heard": "I can't get in here!",
+"words": [
+{
+"word": "IT",
+"start": 0.005,
+"end": 0.14
+},
+{
+"word": "CAN'T",
+"start": 0.155,
+"end": 0.44
+},
+{
+"word": "GET",
+"start": 0.46,
+"end": 0.6
+},
+{
+"word": "IN",
+"start": 0.6,
+"end": 0.78
+},
+{
+"word": "HERE.",
+"start": 0.78,
+"end": 1.41
+}
+]
+},
+"05": {
+"len": 1.715,
+"heard": "Nobody can find us here.",
+"words": [
+{
+"word": "NOBODY",
+"start": 0.005,
+"end": 0.54
+},
+{
+"word": "CAN",
+"start": 0.545,
+"end": 0.86
+},
+{
+"word": "FIND",
+"start": 0.86,
+"end": 1.14
+},
+{
+"word": "US",
+"start": 1.14,
+"end": 1.36
+},
+{
+"word": "HERE.",
+"start": 1.36,
+"end": 1.665
+}
+]
+},
+"06": {
+"len": 1.605,
+"heard": "Boys, dinner is ready!",
+"words": [
+{
+"word": "BOYS...",
+"start": 0.03,
+"end": 0.36
+},
+{
+"word": "DINNER",
+"start": 0.9,
+"end": 0.94
+},
+{
+"word": "IS",
+"start": 0.94,
+"end": 1.2
+},
+{
+"word": "READY.",
+"start": 1.2,
+"end": 1.555
+}
+]
+},
+"07": {
+"len": 0.915,
+"heard": "Yes, Mom?",
+"words": [
+{
+"word": "YES,",
+"start": 0,
+"end": 0.24
+},
+{
+"word": "MOM.",
+"start": 0.62,
+"end": 0.865
+}
+]
+},
+"08": {
+"len": 1.725,
+"heard": "Sorry, Mom.",
+"words": [
+{
+"word": "SORRY...",
+"start": 0.02,
+"end": 0.56
+},
+{
+"word": "MOM.",
+"start": 1.105,
+"end": 1.675
+}
+]
+},
+"09": {
+"len": 3.34,
+"heard": "Good boy! And who? Ate my cookies?",
+"words": [
+{
+"word": "GOOD",
+"start": 0.015,
+"end": 0.22
+},
+{
+"word": "BOY!",
+"start": 0.435,
+"end": 0.72
+},
+{
+"word": "AND",
+"start": 1.22,
+"end": 1.36
+},
+{
+"word": "WHO...",
+"start": 1.36,
+"end": 1.7
+},
+{
+"word": "ATE",
+"start": 2.48,
+"end": 2.6
+},
+{
+"word": "MY",
+"start": 2.6,
+"end": 2.78
+},
+{
+"word": "COOKIES?",
+"start": 2.795,
+"end": 3.29
+}
+]
+},
+"10": {
+"len": 0.54,
+"heard": "Uh -oh.",
+"words": [
+{
+"word": "UH",
+"start": 0.005,
+"end": 0.18
+},
+{
+"word": "OH.",
+"start": 0.18,
+"end": 0.49
+}
+]
+}
+}
+}

@@ -48,7 +48,7 @@ def effects():
     s = lambda k, q: C[k] + q
     ev(.0, 'stomp_hero', -9, 'she is there', hit=0.0); ev(.02, 'creak_1', -19); ev(wd('01', 3) - .02, 'boom_far', -14, 'SON'); ev(s('s0', .50), 'eyes_wide', -23)
     for i, q in enumerate((.02, .15, .28)): ev(s('s1', q), f'step_{1 + i % 3}', -18, 'Dad runs')
-    c = LN_('02'); ev(s('s1', .36), 'eyes_wide', -16); ev(s('s1', .38), 'gulp_quick', -21); ev(s('s1', 1.46), plopw(), -17, 'plunger falls', .3, 0); ev(c + .72, 'door_creak', -15, 'he closes the door'); ev(c + 1.02, 'mud_squish', -11, 'on her cheek'); ev(c + 1.02, 'settle', -14)
+    c = LN_('02'); ev(s('s1', .36), 'eyes_wide', -16); ev(s('s1', .38), 'gulp_quick', -21); ev(s('s1', 1.40), plopw(), -17, 'plunger falls', .3, 0); ev(c + .72, 'door_creak', -15, 'he closes the door'); ev(c + 1.02, 'mud_squish', -11, 'on her cheek'); ev(c + 1.02, 'settle', -14)
     a = 0
     for i in range(1, 5):
         t = i * pi / 12 - (C['s2'] % (pi / 12))
