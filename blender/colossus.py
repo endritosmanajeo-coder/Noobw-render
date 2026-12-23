@@ -365,3 +365,8 @@ def nail_obj(name, w, back, over, seed, m, nu=26, nv=44):
 def scalp(n=9000, seed=1):
     """points and normals where hair grows on the real head (sculpture space), plus the head as V, F (triangles) for collisions"""
     h = real_head(2); V_ = h['V'].astype(np.float32); F3 = SC.tris(h['F'].astype(np.int32)); N = SC.normals(V_, F3); line = np.interp(V_[:, 1], [-4.6, -3.4, -2.6, -1.4, -.2, .9, 2.2, 3.4, 4.9], [3.3, 2.95, 2.0, .9, .1, -1.6, -3.4, -4.3, -4.6]); ok = (V_[:, 2] > line - .15 * (np.abs(V_[:, 0]) < .5)) & (V_[:, 2] > -5); a, b, c = V_[F3[:, 0]], V_[F3[:, 1]], V_[F3[:, 2]]; ar = np.linalg.norm(np.cross(b - a, c - a), axis=1) * ok[F3].all(1); r = np.random.default_rng(seed); k = r.choice(len(F3), n, p=ar / ar.sum()); u, v = np.sqrt(r.random(n)), r.random(n); w = np.stack([1 - u, u * (1 - v), u * v], 1)[:, :, None]; P = (V_[F3[k]] * w).sum(1); Q = (N[F3[k]] * w).sum(1); return P, Q / np.linalg.norm(Q, axis=1)[:, None], V_, F3
+
+def splat(res=.05):
+    """outline of the whole giant with its arms up, as if it ran into something: (mask 0..1, x0, z0, res) in human units (1 = 10 cm)"""
+    import cv2
+    B = Body(1, m=1); P = {**sym(upperarm01=(0, -78, 0), lowerarm01=(0, -26, 0), upperleg01=(0, -9, 0), wrist=(0, 10, 0)), 'head': (0, 6, 0)}; v, F = B.pose(P, {**STRETCH, **{k: (1.0, 1.0) for k in ('neck01', 'neck02')}}); x, z = v[:, 0], v[:, 2]; x0, z0 = x.min() - .6, z.min() - .6; n = (int((np.ptp(x) + 1.2) / res), int((np.ptp(z) + 1.2) / res)); im = np.zeros((n[1], n[0]), np.uint8); q = np.stack([(x - x0) / res, (z - z0) / res], 1); [cv2.fillConvexPoly(im, np.int32(q[f]), 255) for f in F]; return (cv2.GaussianBlur(im, (0, 0), 1.2) / 255.0).T, x0, z0, res
