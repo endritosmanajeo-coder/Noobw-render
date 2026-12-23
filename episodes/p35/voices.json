@@ -1,0 +1,220 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 1.835,
+"heard": "Hey kid, the movie is over.",
+"words": [
+{
+"word": "HEY,",
+"start": 0,
+"end": 0.22
+},
+{
+"word": "KID...",
+"start": 0.22,
+"end": 0.52
+},
+{
+"word": "THE",
+"start": 0.8,
+"end": 0.84
+},
+{
+"word": "MOVIE",
+"start": 0.84,
+"end": 1.06
+},
+{
+"word": "IS",
+"start": 1.06,
+"end": 1.28
+},
+{
+"word": "OVER.",
+"start": 1.28,
+"end": 1.785
+}
+]
+},
+"02": {
+"len": 1.7,
+"heard": "After the credits!",
+"words": [
+{
+"word": "SHHH!",
+"start": 0.0,
+"end": 0.408
+},
+{
+"word": "AFTER",
+"start": 0.68,
+"end": 0.816
+},
+{
+"word": "THE",
+"start": 0.816,
+"end": 1.088
+},
+{
+"word": "CREDITS!",
+"start": 1.088,
+"end": 1.7
+}
+]
+},
+"03": {
+"len": 2.04,
+"heard": "Who is Gary?",
+"words": [
+{
+"word": "WHO",
+"start": 0.035,
+"end": 0.62
+},
+{
+"word": "IS",
+"start": 0.62,
+"end": 1.18
+},
+{
+"word": "GARY?",
+"start": 1.18,
+"end": 1.99
+}
+]
+},
+"04": {
+"len": 1.135,
+"heard": "Nobody knows.",
+"words": [
+{
+"word": "NOBODY",
+"start": 0.01,
+"end": 0.36
+},
+{
+"word": "KNOWS.",
+"start": 0.36,
+"end": 1.085
+}
+]
+},
+"05": {
+"len": 1.57,
+"heard": "Is it now?",
+"words": [
+{
+"word": "IS",
+"start": 0.005,
+"end": 0.4
+},
+{
+"word": "IT...",
+"start": 0.4,
+"end": 0.66
+},
+{
+"word": "NOW?",
+"start": 0.88,
+"end": 1.52
+}
+]
+},
+"06": {
+"len": 1.22,
+"heard": "Oh, almost.",
+"words": [
+{
+"word": "ALMOST.",
+"start": 0.005,
+"end": 1.22
+}
+]
+},
+"07": {
+"len": 2.705,
+"heard": "Noob. It's bedtime.",
+"words": [
+{
+"word": "NOOB...",
+"start": 0.005,
+"end": 0.62
+},
+{
+"word": "IT'S...",
+"start": 1.38,
+"end": 1.54
+},
+{
+"word": "BEDTIME.",
+"start": 1.54,
+"end": 2.655
+}
+]
+},
+"08": {
+"len": 2.76,
+"heard": "Every. Single. Time.",
+"words": [
+{
+"word": "EVERY...",
+"start": 0,
+"end": 0.68
+},
+{
+"word": "SINGLE...",
+"start": 1.24,
+"end": 1.28
+},
+{
+"word": "TIME.",
+"start": 1.98,
+"end": 2.71
+}
+]
+},
+"09": {
+"len": 1.71,
+"heard": "Wait! There's a second one!",
+"words": [
+{
+"word": "WAIT!",
+"start": 0.005,
+"end": 0.32
+},
+{
+"word": "THERE'S",
+"start": 0.64,
+"end": 0.82
+},
+{
+"word": "A",
+"start": 0.82,
+"end": 0.96
+},
+{
+"word": "SECOND",
+"start": 0.96,
+"end": 1.2
+},
+{
+"word": "ONE!",
+"start": 1.2,
+"end": 1.66
+}
+]
+},
+"10": {
+"len": 1.685,
+"heard": "Bye!",
+"words": [
+{
+"word": "AAAAAAAH!",
+"start": 0,
+"end": 1.635
+}
+]
+}
+}
+}

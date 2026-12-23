@@ -13,17 +13,8 @@ def photo(name):
     k = rbox('ph_back' + name, w / 2, .02, -h / 2, h / 2, .02, mt, e, e=9, ink=.022); return e
 Kit_ = lambda n: None
 PH = {n: photo(n) for n in ('monster', 'noob')}
-wool = cloth('#f4f2ec', 'beard', folds=.8, scale=6.0)
-def beard(parent, loc, w, S=1.0):
-    e = empty('beard', loc, parent); o = loft('beard_m', [(.16, w * .80, .10, 0), (.05, w * 1.0, .16, -.02), (-.25, w * .98, .20, -.03), (-.7, w * .84, .20, -.03), (-1.2, w * .60, .17, 0), (-1.7, w * .34, .12, .03), (-2.05, w * .12, .06, .06), (-2.15, w * .03, .02, .07)], wool, e, n=60, e=2.4, ink=.014); TN.plush(o, .045, 5, 7.0); e.scale = (0, 0, 0); return e
-BN = beard(N.neck, (0, -.60, .02), .60); BT = beard(TM.o['head'], (0, -.42, 1.70), .40)
-import townsfolk as TF
-JAW = empty('oldjaw', (0, 0, .5), N.neck)
-def _jw(o): o.location.z -= .5; return o
-for sx in (-1, 1):                                                         # beard round the mouth, never over it
-    for a_, z_, r_ in ((1.16, .40, .15), (1.0, .22, .19), (.80, .06, .21), (.54, -.06, .22), (.26, -.12, .22)): _jw(TF.ball('old_beard', r_, TF.on_head(sx * a_, z_, .57), wool, JAW, (1, .8, 1.05), ink=.012))
-    TF.tube('old_mu', [TF.on_head(sx * a_, z_ - .5, TF.HR + .07) for a_, z_ in ((.02, .52), (.18, .50), (.36, .465), (.54, .43), (.70, .44))], .075, wool, JAW, ink=.012, taper=(.9, 1.15, 1.1, .8, .35))
-    _jw(TF.ball('old_brow', .10, TF.on_head(sx * .36, 1.02, TF.HR + .05), wool, JAW, (1.75, .7, .8), rot=(0, sx * .22, 0), ink=.012))
+import furry as FU, townsfolk as TF; OM = FU.old_man(N); BT = FU.beard(TM.o['head'], (0, -.40, 1.66), .22, 1.55, n=2400, depth=.11, rad=.011)          # real hair: 7,000 single white hairs for Noob, 2,400 for his friend
+BT.f[0].long = True; BT.set(0, 0)
 # 3. a cobweb between the two boys, with somebody living in it
 _wc = D.curves.new('cobweb', 'CURVE'); _wc.dimensions = '3D'; _wc.bevel_depth = .012; _wc.bevel_resolution = 0; WEB = D.objects.new('cobweb', _wc); bpy.context.scene.collection.objects.link(WEB); _wc.materials.append(mat('#f6f6ff', .6)); NW = 9
 for _ in range(2 + 8 + 4): _q = _wc.splines.new('POLY'); _q.points.add(NW * 8 if _ >= 10 else NW - 1)
@@ -43,9 +34,7 @@ def web(k, T):
         L_.append(R_ + [R_[0]])
     for sp, pts in zip(_wc.splines, L_): sp.points.foreach_set('co', [c_ for p_ in pts for c_ in (*p_, 1.0)])
     _wc.bevel_depth = .013 * k; _wc.update_tag(); y_ = .10 + .10 * math.sin(T * 2.3); SPI.location = C_ + Vector((.02, -.10, -y_)); SPI.rotation_euler = (0, .12 * math.sin(T * 3.1), 0); SPI.scale = (k,) * 3
-def beards(k):
-    for e, s in ((BN, .92), (BT, .62)): e.scale = (s * min(1, k * 1.6), s, s * k) if k > .02 else (0, 0, 0); [setattr(c, 'hide_render', k <= .02) for c in e.children_recursive]
-    JAW.scale = (lerp(.80, 1.0, min(1, k * 1.8)),) * 3; [setattr(c, 'hide_render', k <= .02) for c in JAW.children_recursive]; N.fc.mdy = 26.0 * min(1, k * 1.8)
+def beards(k, T=0.0): OM.set(T, k); BT.set(T, k); N.fc.mdy = 22.0 * min(1, k * 1.8)
 CK = empty('clock', (1.55, 6.86, 7.35)); obj('ck_rim', cyl_mesh(1.02, .16, 56, .03), (0, 0, 0), (math.pi / 2, 0, 0), CK, mat('#7b4a2c', .5)); obj('ck_face', cyl_mesh(.88, .18, 56, .01), (0, -.02, 0), (math.pi / 2, 0, 0), CK, mat('#fff8ea', .5)); HM_ = []
 for l_, w_ in ((.50, .055), (.74, .035)): h_ = empty('ck_h', (0, -.125, 0), CK); rbox('ck_hm', w_, .012, -.08, l_, .01, mat('#1c1a22', .4), h_, e=6, ink=0); HM_.append(h_)
 for i in range(12): a_ = i * math.pi / 6; rbox('ck_t', .026, .012, .70, .80, .008, mat('#1c1a22', .4), CK, loc=(0, -.118, 0), rot=(0, a_, 0), e=6, ink=0)
@@ -159,7 +148,7 @@ def s7b(T, t, d):
 def s8(T, t, d):
     """years later"""
     c = CUT['s8']; t10 = LN['10'] - c; t11 = LN['11'] - c; f_ = loud('11', T); da = (T - c) * 2.1; dn = .5 + .5 * math.cos(da * 2 * math.pi); g = eio(seg(t, .15, t10 + .6)) * .55 + .45 * eio(seg(t, t10 + .5, t11)); bl = lambda ph: max(0, math.sin(T * 15 + ph)) * (.5 + .5 * math.sin(T * 3.1 + ph)); on5 = t11 <= t < t11 + 1.0
-    moms(T, f_ if on5 else .75 * bl(0), f_ if on5 else .8 * bl(2.1), gry=yaw_to(.05, -1) if on5 else yaw_to(.85, -.6), mry=yaw_to(-.05, -1) if on5 else yaw_to(-.75, -.75), lid=.02 if on5 else .15, mgx=0 if on5 else -.2, ggx=0 if on5 else .3, mom=dict(aL=.8 + .5 * math.sin(T * 9), aR=.8 + .5 * math.sin(T * 7.3))); clock(3 + 11 * eio(t / d) * 5); mood(lerp(.42, .95, dn), lamp=lerp(1.25, .5, dn), moon=lerp(.9, 2.6, dn), mc=(lerp(.40, 1.0, dn), lerp(.60, .82, dn), lerp(1.0, .52, dn))); beards(g)
+    moms(T, f_ if on5 else .75 * bl(0), f_ if on5 else .8 * bl(2.1), gry=yaw_to(.05, -1) if on5 else yaw_to(.85, -.6), mry=yaw_to(-.05, -1) if on5 else yaw_to(-.75, -.75), lid=.02 if on5 else .15, mgx=0 if on5 else -.2, ggx=0 if on5 else .3, mom=dict(aL=.8 + .5 * math.sin(T * 9), aR=.8 + .5 * math.sin(T * 7.3))); clock(3 + 11 * eio(t / d) * 5); mood(lerp(.42, .95, dn), lamp=lerp(1.25, .5, dn), moon=lerp(.9, 2.6, dn), mc=(lerp(.40, 1.0, dn), lerp(.60, .82, dn), lerp(1.0, .52, dn))); beards(g, T)
     lk = eio(seg(t, t10 - .1, t10 + .1)); jp = bump(abs(t - t11 - .06), .12); kid(N, T, dict(x=-1.15, y=-3.2, z=-1.04, ry=yaw_to(.12, -1), w=lerp(.45, .55, lk) + .5 * jp, es=1.05, lu=.35, by=.2, bt=.9, mc=-.7, bags=.8 * g, sz=1, lL=1.5, lR=1.5, aL=.5, aR=.5, tilt=lerp(.10, -.02, lk), yaw=.35 * lk * (1 - eio(seg(t, t11 - .3, t11))), lean=.10 + .02 * math.sin(T * 2)), tk('10', T, .55, .9)); tall(T, x=1.95, y=-2.8, z=-2.45, ry=yaw_to(-.10, -1), bend=.42, mid=.3, hp=-30 + 3 * math.sin(T * 2), ht=-8, lid=.55 - .5 * jp, jaw=6, reach=.45, spread=.2, eye=1.15, gx=-.1)
     web(eio(seg(t, t10 - .3, t10 + .5)), T); k = eio(t / d); p = (lerp(.5, .45, k), lerp(-10.4, -9.2, k), lerp(3.0, 3.1, k)); shoot(p, (.16, -1.0, lerp(3.22, 3.12, k)), lerp(27, 29, k), roll=lerp(-.015, .015, k), T=T); RG.set((.4, -3.2, 2.6), p, key=260, rim=800, fill=150, side=1); FACING.append(('noob', N, p))
 def s9(T, t, d):
