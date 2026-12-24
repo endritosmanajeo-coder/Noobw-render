@@ -145,7 +145,9 @@ def build(people=(), log=True):
     return W
 def world(W, up=False):
     """which town is on the ground"""
-    g, h = ('U', 'L') if up else ('L', 'U'); W[g]['e'].matrix_world = Matrix.Scale(S, 4); W[h]['e'].matrix_world = Matrix.Translation((0, 0, GAP)) @ Matrix.Rotation(PI, 4, 'Y') @ Matrix.Scale(S, 4); W['up'] = up; d, u = W['sunD'].light_linking, W['sunU'].light_linking; d.receiver_collection = d.blocker_collection = W[f'c{g}p']; u.receiver_collection = u.blocker_collection = W[f'c{h}']
+    g, h = ('U', 'L') if up else ('L', 'U'); W[g]['e'].matrix_world = Matrix.Scale(S, 4); W[h]['e'].matrix_world = Matrix.Translation((0, 0, GAP)) @ Matrix.Rotation(PI, 4, 'Y') @ Matrix.Scale(S, 4); W['up'] = up; d, u = W['sunD'].light_linking, W['sunU'].light_linking; d.receiver_collection = W[f'c{g}p']; u.receiver_collection = W[f'c{h}']
+    # no blocker collections: they made every picture twice as slow. Both grounds, the clouds and the houses on the sun's side simply throw no shadow, so the sun shines in between the two towns (looks the same)
+    d.blocker_collection = u.blocker_collection = None; [setattr(o, 'visible_shadow', True) for o in W.get('nosh', ())]; bpy.context.view_layer.update(); n = math.hypot(SUND[0], SUND[1]); W['nosh'] = W['clouds'] + [o for k in 'LU' for o in W[k]['o'] if 'ground' in o.name or (o.matrix_world.translation.x * SUND[0] + o.matrix_world.translation.y * SUND[1]) / n > 45]; [setattr(o, 'visible_shadow', False) for o in W['nosh']]
 def show(W, on, clouds=None):
     [setattr(o, 'hide_render', not on) for k in 'LU' for o in W[k]['o']]; [setattr(o, 'hide_render', not (on if clouds is None else clouds)) for o in W['clouds']]; [setattr(W[k], 'hide_render', not on) for k in ('sunD', 'sunU', 'sunC')]
 def haze(rgb, dist, cam, near=60, far=560, k=.50, col=(.66, .84, 1.04), low=(1.0, .95, .84), sun=.0):
