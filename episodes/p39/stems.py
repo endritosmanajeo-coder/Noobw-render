@@ -1,0 +1,5 @@
+# stems.py: the voices and the effects of film 1 as two separate tracks (no music), ready to be cut into parts
+import sys; sys.argv = ['mix37.py', 'nomusic']; _s = open('/home/claude/p37/mix37.py').read(); exec(compile(_s[:_s.index("if __name__ == '__main__'")], 'mix37', 'exec')); effects(); voice = np.zeros((N, 2))
+for k, t in L.items(): x = sf.read(f'{VO_}/final_{k}.wav', dtype='float64')[0]; n = VL[k]['len']; S.add(voice, x, t, db(SPEECH[k] - talk(x[:int(n * SR)])))
+f_ = S.FX + echoes(); low = ss.butter(1, 110 / (SR / 2), output='sos'); f_ = f_ - .40 * ss.sosfiltfilt(low, f_, axis=0); np.save('/dev/shm/p39/fx.npy', f_.astype(np.float32)); np.save('/dev/shm/p39/voice.npy', voice.astype(np.float32)); print('stems', N / SR, 's', len(S.LOG), 'effects', 'voice dB', 10 * np.log10((voice ** 2).mean()), 'fx dB', 10 * np.log10((f_ ** 2).mean()))
+json.dump([[round(float(q[1]), 3), q[0]] if isinstance(q[0], str) else [round(float(q[0]), 3), str(q[1])] for q in S.LOG], open('/home/claude/p39/build/fxlog.json', 'w'))

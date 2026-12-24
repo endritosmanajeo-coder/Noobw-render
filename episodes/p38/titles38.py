@@ -5,6 +5,19 @@ WIL, DAD_, BAK, YE, SCR = '&H00D8E86A', '&H00F5B04A', '&H003C9CFF', '&H0030CDF5'
 VL, EV = V, R['events']
 KIDS = [k for k in L if re.fullmatch(r'[a-m]\d\w?', k)]
 _t = open('/home/claude/p37/titles37.py').read(); exec(_t[_t.index("def chunks("):_t.index("YP = dict(")])
+OVR = ("In this town, | nobody takes off | their shoes.", "And then | I saw | their boots.", "They weren't | angry.", "And with my | boots off, | I fall home.", "And with my | boots off | I fall home.", "Then a woman | came running.| And in her hand | was the | other shoe.", "Dad kicked off | his boots | and jumped | after me.", "She ran | as fast | as she could.", "Every year, | on my birthday, | they send | a balloon | with a box.")
+_ch = chunks; _n = lambda s: re.sub(r"[^a-z' ]", '', s.lower()).split()
+def chunks(ws):
+    """by hand where the machine cut badly: no tiny word stands alone"""
+    w = [re.sub(r"[^a-z']", '', q['word'].lower()) for q in ws]; cut = set()
+    for o in OVR:
+        g = [_n(x) for x in o.split('|')]; f = sum(g, [])
+        for i in range(len(w) - len(f) + 1):
+            if w[i:i + len(f)] == f:
+                r, j = [], 0
+                for x in g: r.append(ws[i + j:i + j + len(x)]); j += len(x)
+                return (chunks(ws[:i]) if i else []) + r + (chunks(ws[i + len(f):]) if i + len(f) < len(ws) else [])
+    return _ch(ws)
 YP = dict(b4=1330, d1=1400, i3=1500, a1=1420, h3=1420, l1=1452)
 for k in KIDS: tell(k, YP.get(k, 1400))
 ev(.0, C['a2'] - .04, 540, 178, 'NEVER TAKE OFF', 108, W, '\\bord11'); ev(.0, C['a2'] - .04, 540, 290, f'{{\\c{RED}}}YOUR SHOES', 108, W, '\\bord11')

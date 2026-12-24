@@ -1,0 +1,2 @@
+from faster_whisper import WhisperModel; import soundfile as sf, soxr, numpy as np, sys; sys.path.insert(0, '/home/claude/bl'); import soundkit as S; wm = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=2)
+for n in sys.argv[1:]: x, sr = sf.read(f'/home/claude/p39/{n}/build/mix.wav', dtype='float64'); y = soxr.resample(S.phone(x), sr, 16000).astype(np.float32); seg, _ = wm.transcribe(y, beam_size=5); print(n, ' '.join(s.text.strip() for s in seg), flush=True)
