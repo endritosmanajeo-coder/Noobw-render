@@ -19,11 +19,15 @@ def chunks(ws, mx=3, ch=15):
             elif len(j[-1]) >= 2: j.append([j[-1].pop()] + c)                      # "WANTED TO | FIND OUT." reads better than one long line
             else: j.append(c)
         else: j.append(c)
+    for a, b in zip(j, j[1:]):                                                     # "AND | EVERY NIGHT" -> "AND EVERY | NIGHT"
+        if len(a) == 1 and len(b) >= 2 and a[0]['word'].lower() in ('and', 'the', 'but', 'so', 'a', 'to') and b[0]['start'] - a[0]['start'] < .5: a.append(b.pop(0))
     return j
 def tell(k, y=1400, size=112):
     t0 = L[k]; ws = V[k]['words']; G = chunks(ws); end = t0 + V[k]['len'] + .22
     for gi, g in enumerate(G):
-        a = t0 + g[0]['start']; b = min(end, t0 + G[gi + 1][0]['start']) if gi + 1 < len(G) else end; txt = [q['word'].upper().strip(',') for q in g]; ln = len(' '.join(txt)); sz = size if ln <= 13 else round(size * 13.4 / ln)
+        a = t0 + g[0]['start']; b = min(end, t0 + G[gi + 1][0]['start']) if gi + 1 < len(G) else end; txt = [q['word'].upper().strip(',') for q in g]
+        if len(g) == 1 and b - a > .55 and gi + 1 < len(G) and not re.search(r'[.,!?]$', g[0]['word']): txt[0] += '...'      # a real pause in the voice
+        ln = len(' '.join(txt)); sz = size if ln <= 13 else round(size * 13.4 / ln)
         for wi in range(len(g)):
             u = a if wi == 0 else t0 + g[wi]['start']; v_ = t0 + g[wi + 1]['start'] if wi + 1 < len(g) else b
             if v_ - u < .02: continue
