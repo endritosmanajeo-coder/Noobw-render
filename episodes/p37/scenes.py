@@ -17,16 +17,15 @@ def a1(T, t, d):
 def a2(T, t, d):
     """And you never, EVER pull one."""
     setup('town', 'N', ropes=True, hero=True); night(T); RF.set(T, skip=(0,)); HR.set(T, tagz=4.95, tagyaw=.05); g = eio(seg(t, .35, .65)); sh = math.sin((t - .7) * 9.5) * .30 * eio(seg(t, .7, .95)) * (1 - eio(seg(t, d - .5, d - .2)))
-    kid(N, T, dict(x=.42, y=8.7, ry=yaw_to(.08, -1), yaw=sh, up=-.02, lean=.06 * g, w=lerp(.85, .60, g), by=lerp(.3, -.55, g), bt=lerp(.4, -.8, g), gx=.12, mc=-.45, mw=.8, lu=blink(T), aR=lerp(.2, 1.35, g), sR=.10, eR=lerp(.3, .55, g), aL=.15)); u = eio(t / d); p = (lerp(.75, .95, u), lerp(3.5, 4.3, u), lerp(3.7, 3.8, u)); look(p, (lerp(.95, 1.0, u), 9.0, lerp(4.05, 3.95, u)), lerp(33, 38, u), roll=lerp(-.03, .03, u), T=T); klight((.9, 8.6, 3.8), p, key=100, rim=480, fill=42, side=1); return dict(BR0, rain=.35)
+    kid(N, T, dict(x=-.34, y=8.7, ry=yaw_to(.12, -1), yaw=sh, up=-.02, lean=.06 * g, w=lerp(1.0, 1.12, g), by=lerp(.3, -.28, g), bt=lerp(.4, -.8, g), gx=.12, mc=-.45, mw=.8, lu=blink(T), aR=lerp(.2, 1.35, g), sR=.10, eR=lerp(.3, .55, g), aL=.15)); u = eio(t / d); p = (lerp(.52, .60, u), lerp(2.35, 2.95, u), lerp(3.7, 3.8, u)); look(p, (lerp(.56, .60, u), 9.0, lerp(4.02, 3.92, u)), lerp(33, 36, u), roll=lerp(-.03, .03, u), T=T); klight((.9, 8.6, 3.8), p, key=100, rim=480, fill=42, side=1); return dict(BR0, rain=.35)
 def b1(T, t, d):
     """Nobody knows what's at the top."""
     setup('town', ropes=True, hero=True); night(T); RF.set(T, skip=(0,)); HR.set(T, tagz=5.6, tagyaw=.4); u = eio(t / d); look((lerp(.6, 1.1, u), lerp(6.2, 6.9, u), lerp(1.2, 3.2, u)), (lerp(1.2, 1.9, u), lerp(9.6, 9.0, u), 60), lerp(19, 24, u), roll=lerp(-.25, .30, u), T=T); return dict(BR0, rain=.6)
 BP = (-5.0, 4.6)                                              # the neighbor's rope is number 1 of the field
 def baker(T, u):
     """he pulls at u = 0 and is gone"""
-    up = ein(seg(u, .30, .62)) * 75; g = eio(seg(u, -1.0, -.75)); z = lerp(4.6, 3.6, eio(seg(u, -.05, .10))); v = {**B0, **dict(x=-5.75, y=4.25, z=up, ry=yaw_to(.95, -.45), yaw=.45 * math.sin(seg(u, -2.2, -1.1) * 6.28) * (1 - g), w=lerp(.45, .1, g) if u < .28 else 1.25, by=.4 if u < .28 else 1.2, bt=-.4 if u < .28 else .9, mc=.7 if u < .28 else -.8, o=0 if u < .30 else .95, gx=.3, gy=.35 * g, lean=-.12 * eio(seg(u, -.05, .1)) * (u < .3), sq=.10 * eio(seg(u, -.05, .1)) * (u < .3) - .22 * (up > .5), tr=.8 * (up > .5), lL=.5 * math.sin(T * 30) * (up > .5), lR=-.5 * math.sin(T * 30) * (up > .5))}
-    if g > .02: q = Vector((BP[0] - .24, BP[1] - .18, z + up)); BA.reach('R', tuple(q + Vector((0, 0, .36))), v, (.3, -.8, -1)); BA.reach('L', tuple(q + Vector((0, 0, -.30))), v, (.3, .8, -1))
-    else: BA.free()
+    up = ein(seg(u, .30, .62)) * 75; g = eio(seg(u, -1.20, -.70)); z = lerp(4.6, 3.6, eio(seg(u, -.05, .10))); v = {**B0, **dict(x=-5.75, y=4.25, z=up, ry=yaw_to(.95, -.45), yaw=.45 * math.sin(seg(u, -2.2, -1.1) * 6.28) * (1 - g), w=lerp(.45, .1, g) if u < .28 else 1.25, by=.4 if u < .28 else 1.2, bt=-.4 if u < .28 else .9, mc=.7 if u < .28 else -.8, o=0 if u < .30 else .95, gx=.3, gy=.35 * g, lean=-.12 * eio(seg(u, -.05, .1)) * (u < .3), sq=.10 * eio(seg(u, -.05, .1)) * (u < .3) - .22 * (up > .5), tr=.8 * (up > .5), lL=.5 * math.sin(T * 30) * (up > .5), lR=-.5 * math.sin(T * 30) * (up > .5))}
+    q = Vector((BP[0] - .24, BP[1] - .18, z + up)); grab(BA, v, T, g, R=q + Vector((0, 0, .36)), L=q + Vector((0, 0, -.30)), pR=(.3, -.8, -1), pL=(.3, .8, -1))
     kid(BA, T, v); return up
 def shoes_stay(u):
     if '_sh' not in globals():
@@ -48,12 +47,13 @@ def c1(T, t, d):
         Y = y + off; x = 1.3 * math.sin(Y * .42) + dx - .6; dxdy = 1.3 * .42 * math.cos(Y * .42); v = {**walkv(T, 1.05 if ch is not LU.c else 1.6, ph), **dict(x=x, y=Y, ry=yaw_to(-dxdy, -1), up=-.52, yaw=.08 * math.sin(T * 2 + ph), w=.55, by=-.1, bt=.6, mc=-.35, gy=-.4)}; lulu(T, v, swing=(.05 * math.sin(T * 9), .04)) if ch is LU.c else kid(ch, T, v)
     u = t / d; p = (lerp(2.9, 2.3, u), y - lerp(8.2, 6.8, u), lerp(5.0, 4.4, u)); look(p, (-.5, y + 4.6, lerp(3.0, 2.7, u)), 25, roll=lerp(-.03, .02, u), T=T); klight((-.4, y + .5, 3), p, key=85, rim=320, fill=34, side=1); return dict(BR0)
 def step_m(side, x, y, z, a=0.0): return CO.world((x, y, z), rx=a, k=8.0) @ np.diag((float(side), 1.0, 1.0, 1.0))
+LEGP = [np.asarray(FTO.V)[np.abs(np.asarray(FTO.V)[:, 2] - z_) < .5].mean(0) for z_ in (13.4, 23.0)]       # the axis of the lower leg: the clouds open a little around it
 def c2(T, t, d):
     """Because every night, something walks up there."""
     setup('town', ropes=True, foot=True); s0, s1 = EV['steps'][:2]; u = T - s0; w = T - s1; night(T, 1.0 - .45 * max([bump(T - s_, .14) if T > s_ else 0 for s_ in (s0, s1)])); RF.set(T, wave=s0, src=(0, 160)); one = w < -.62
     if one: z = 112 * ein(seg(-u, 0, .60)) + 5; FTO.pose(step_m(1, -30, 212, z, 14 * seg(-u, 0, .5)))
     else: z = 112 * ein(seg(-w, 0, .55)) + 3; FTO.pose(step_m(-1, 27, 176, z, 14 * seg(-w, 0, .5)))
-    k = max(fl(u, -.14), fl(w, -.14)); NT.flash(H, .40 * k); sh = .55 * (bump(u, .22) * (u > 0) + 1.4 * bump(w, .25) * (w > 0)); q = eio(t / d); p = (lerp(14, 6, q), lerp(-52, -44, q), lerp(50, 46, q)); look(p, (lerp(-3, 1, q), 170, lerp(58, 64, q)), lerp(27, 30, q), roll=lerp(.03, -.03, q), sh=sh, T=T); glight((-24 if one else 24, 160, 60), p, key=.35, low=.22, rim=1.2, r=170, side=-1); return dict(BR0, z0=132, z1=186, rain=.55, flash=k, flashp=(0, 420, 250), flashr=300, flashsil=.6)
+    k = max(fl(u, -.14), fl(w, -.14)); NT.flash(H, .40 * k); sh = .55 * (bump(u, .22) * (u > 0) + 1.4 * bump(w, .25) * (w > 0)); q = eio(t / d); p = (lerp(14, 6, q), lerp(-52, -44, q), lerp(50, 46, q)); look(p, (lerp(-3, 1, q), 170, lerp(58, 64, q)), lerp(27, 30, q), roll=lerp(.03, -.03, q), sh=sh, T=T); glight((-24 if one else 24, 160, 60), p, key=.35, low=.22, rim=1.2, r=170, side=-1); Q = np.array(FTO.o.matrix_world); lo, hi = ((Q @ np.append(LEGP[n_], 1))[:3] for n_ in (0, 1)); return dict(BR0, movers=[AI.mover(tuple(lo), tuple(hi), r=13, rb=16, push=.5, gap=1.0, skin=1.0)], z0=132, z1=186, rain=.55, flash=k, flashp=(0, 420, 250), flashr=300, flashsil=.6)
 FS = dict(near=90, far=1100, k=.60, shade=.58, sat=1.28, col=(.72, .52, .35)); at_ = lambda n, x, y, z=None: (FD.AT[n][0] + x, FD.AT[n][1] + y, FD.gz(n, FD.AT[n][0] + x, FD.AT[n][1] + y) if z is None else z)
 def morning(d_): FD.sun(FI, d_); return dict(FS, mode='field', sun=[-q for q in d_])
 def c3(T, t, d):

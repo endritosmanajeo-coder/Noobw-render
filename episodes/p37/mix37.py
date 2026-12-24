@@ -201,10 +201,12 @@ def main():
     import time; t0 = time.time()
     if 'nofx' not in ONLY: effects(); print('effects', round(time.time() - t0, 1), flush=True)
     if 'nomusic' not in ONLY: music(); print('music', round(time.time() - t0, 1), flush=True)
+    S.MUS *= db(1.5); FREE = 'numbers' in ONLY; OUTN = 'mix_numbers.wav' if FREE else 'mix.wav'
+    if FREE: a_ = int((C['j2'] - .12) * SR); g_ = np.ones(N); g_[:a_] = 0; g_[a_:a_ + 2400] = np.linspace(0, 1, 2400); S.MUS *= g_[:, None]           # YouTube lets a song run for 90 s at most
     voice, md, fd = np.zeros((N, 2)), np.zeros(N), np.zeros(N)
     for k, t in L.items():
         x = sf.read(f'{VO_}/final_{k}.wav', dtype='float64')[0]; n = VL[k]['len']; S.add(voice, x, t, db(SPEECH[k] - talk(x[:int(n * SR)]))); i, j = int(t * SR), min(N, int((t + n) * SR)); md[i:j] = np.minimum(md[i:j], DUCK[k][0]); fd[i:j] = np.minimum(fd[i:j], DUCK[k][1])
-    md, fd = smooth_db(md), smooth_db(fd); f_ = S.FX + echoes(); f_, m_ = f_ * db(fd)[:, None], S.MUS * db(md)[:, None]; low = ss.butter(1, 110 / (SR / 2), output='sos'); f_, m_ = (x - .40 * ss.sosfiltfilt(low, x, axis=0) for x in (f_, m_)); y, lu, tp = master(f_ + m_ + voice); sf.write(B + '/mix.wav', y, SR, subtype='PCM_24'); print(f'mix.wav {len(y) / SR:.3f} s (film {END:.3f}), {lu:.2f} LUFS, true peak {tp:.2f} dB, {len(S.LOG)} effects, {time.time() - t0:.0f} s')
+    md, fd = smooth_db(md), smooth_db(fd); f_ = S.FX + echoes(); f_, m_ = f_ * db(fd)[:, None], S.MUS * db(md)[:, None]; low = ss.butter(1, 110 / (SR / 2), output='sos'); f_, m_ = (x - .40 * ss.sosfiltfilt(low, x, axis=0) for x in (f_, m_)); y, lu, tp = master(f_ + m_ + voice); sf.write(B + '/' + OUTN, y, SR, subtype='PCM_24'); print(f'{OUTN} {len(y) / SR:.3f} s (film {END:.3f}), {lu:.2f} LUFS, true peak {tp:.2f} dB, {len(S.LOG)} effects, {time.time() - t0:.0f} s')
     pv, po, pf, pm = phone(voice), phone(f_ + m_), phone(f_), phone(m_)
     for k, t in sorted(L.items(), key=lambda q: q[1]): i, j = int(t * SR), min(N, int(said(k) * SR)); m = 960; q = lambda x: (x[i:j][:(j - i) // m * m].reshape(-1, m) ** 2).mean(1); a, b, c_, d_ = q(pv), q(po), q(pf), q(pm); on = a > a.max() * .05; R = lambda z: 10 * np.log10(a[on].mean() / (z[on].mean() + 1e-12)); print(f'{k}:{R(b):+.0f}({R(c_):+.0f}/{R(d_):+.0f})', end=' ')
     print(); h = SR // 2; print('music+effects per half second, dB:', ' '.join(f'{10 * np.log10((po[i * h:(i + 1) * h] ** 2).mean() + 1e-9):.0f}' for i in range(N // h)))

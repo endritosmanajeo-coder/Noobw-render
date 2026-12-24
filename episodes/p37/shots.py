@@ -38,6 +38,11 @@ for e in FA.eyes: e.data.materials[0].node_tree.nodes['Principled BSDF'].inputs[
 for m_ in D.materials:
     try: m_.cycles.emission_sampling = 'NONE'
     except Exception: pass
+def _patches(k):
+    q = [x for x in vars(k.fc).values() if isinstance(x, F3.Patch)] + list(getattr(k.fc, 'br', []))
+    for e in getattr(k.fc, 'eyes', []): q += [x for x in vars(e).values() if isinstance(x, F3.Patch)]
+    return q
+FACEP = [p for k in (N, DA, MO, BA) for p in _patches(k)]                       # eyelids, teeth ...: parts the face itself has hidden must stay hidden when a person is switched on
 SUN0 = H['sun'].rotation_euler.copy(), H['sun'].data.energy
 def sun_(n, d, e, c, ang): l = D.lights.new(n, 'SUN'); l.energy = e; l.color = c; l.angle = ang; o = D.objects.new(n, l); SC.collection.objects.link(o); o.rotation_euler = (-Vector(d)).to_track_quat('-Z', 'Y').to_euler(); o.hide_render = True; return o
 SKS = [sun_('sky_front', (-.75, -.50, .42), 3.4, (.62, .78, 1.0), .25), sun_('sky_low', (.45, -.62, -.60), .40, (1, .66, .42), .35)]      # above the clouds: soft light from the front makes the wet hair shine
@@ -48,6 +53,8 @@ def setup(place, kids='', ropes=False, hero=False, face=False, mane=False, open_
     for o in KIT: o.hide_render = place != "kitchen"
     FD.show(FI, place == 'field'); ks = kids.split()
     for k, obs in KOB.items(): [setattr(o, 'hide_render', k not in ks) for o in obs]
+    for p_ in FACEP:
+        if not p_.on: p_.o.hide_render = True
     LU.show('LU' in ks); RF.show(ropes); HR.show(hero); [setattr(o, 'hide_render', not face) for o in FALL]; MA.show(mane); MB.show(open_); BO.o.hide_render = not body; HN.show(hand); HN2.show(hand2); FTO.o.hide_render = not foot; [setattr(o, 'hide_render', not tram) for o in TRO]; sky = place == 'sky'; SKY.show(sky); SC.world = SKY.world if sky else FI['world'] if place == 'field' else KW if place == 'kitchen' else WT; H['sun'].hide_render = place in ('field', 'kitchen'); [setattr(o, 'hide_render', not sky) for o in SKS]; H['flash'].hide_render = True; LOCK.show(False); TAPE.hide_render = True; [setattr(o, 'hide_render', True) for o in LADDER]; CR.hide(); VI.show(False); TRM.e.scale = (1, 1, 1); [setattr(c, 'hide_render', 'BA' not in ks) for q in 'LR' for c in BA.shoe[q].children]; [setattr(o, 'hide_render', True) for o in SHOEP]
     H['sun'].rotation_euler = (-Vector((.35, .85, .42))).to_track_quat('-Z', 'Y').to_euler() if sky else SUN0[0]; H['sun'].data.energy = 8.0 if sky else SUN0[1]; [setattr(l, 'hide_render', True) for l in list(LK.values()) + list(LG.values())]
 KW = D.worlds.new('kw'); KW.use_nodes = True; KW.node_tree.nodes['Background'].inputs[0].default_value = (.02, .025, .04, 1)
@@ -82,12 +89,19 @@ def mane(shot, T, Mf, wind=(0, 0, 0), settle=2.2, M=None, col=None):
     if st is None or st > k:
         _snap.clear(); MA.start(Mf(k0 / 24), settle=settle, T=k0 / 24, colliders=cl(k0 / 24)); st = k0
         if not MA._dyn:                                                        # which arrays change from picture to picture? look once
-            old = {n: (v.copy() if isinstance(v, np.ndarray) else v) for n, v in vars(MA).items() if n != '_dyn'}; MA.step((k0 + 1) / 24, Mf((k0 + 1) / 24), wind=wind, draw=False, colliders=cl((k0 + 1) / 24)); MA._dyn = tuple(n for n, v in vars(MA).items() if n != '_dyn' and (n not in old or (isinstance(v, np.ndarray) and not (isinstance(old[n], np.ndarray) and v.shape == old[n].shape and np.array_equal(v, old[n]))) or (not isinstance(v, np.ndarray) and isinstance(v, (int, float, tuple, list)) and v != old[n]))); print('hair keeps', MA._dyn, flush=True)
+            old = {n: (v.copy() if isinstance(v, np.ndarray) else v) for n, v in vars(MA).items() if n != '_dyn'}; MA.step((k0 + 1) / 24, Mf((k0 + 1) / 24), wind=wind, draw=False, colliders=cl((k0 + 1) / 24)); MA._dyn = tuple(n for n, v in vars(MA).items() if n != '_dyn' and (n not in old or (isinstance(v, np.ndarray) and not (isinstance(old[n], np.ndarray) and v.shape == old[n].shape and np.array_equal(v, old[n]))) or (isinstance(v, (int, float)) and v != old[n]))); print('hair keeps', MA._dyn, flush=True)
             MA.start(Mf(k0 / 24), settle=settle, T=k0 / 24, colliders=cl(k0 / 24))
     for q in range(st + 1, k + 1): MA.step(q / 24, Mf(q / 24), wind=wind, draw=False, colliders=cl(q / 24))
     _m.clear(); _m[shot] = k; _keep(MA, shot, k); MA.draw()
 def loud(k, T): u = T - LN[k]; return 0.0 if u < 0 or u > VL[k]['len'] else max([.25 + .75 * abs(math.sin((u - w['start']) / max(.05, w['end'] - w['start']) * PI_)) for w in VL[k]['words'] if w['start'] - .02 <= u <= w['end']] + [0.0])
 def talk_(k, T, mx=.9, mw=1.0): a = loud(k, T); return dict(o=a * mx, mw=mw * (1 - .18 * a)) if a > 0 else {}
+def grab(ch, v, T, g, R=None, L=None, pR=(.1, -.9, -1), pL=(.1, .9, -1)):
+    """hands go from hanging down to a place in the world, in a curve in front of the body (never through it). g = 0..1"""
+    ch.free(); ch.pose({**B0, **v}, T); bpy.context.view_layer.update(); M = ch.c.body.matrix_world.copy(); Mi = M.inverted()
+    if g < .015: return
+    for side, W, pole in (('R', R, pR), ('L', L, pL)):
+        if W is None: continue
+        sx = -1 if side == 'L' else 1; a = Vector((sx * 1.56, -.14, -.36)); c = Mi @ Vector(W); m = Vector((lerp(sx * 1.45, c.x, .25), min(-1.55, c.y), lerp(.1, c.z, .35))); q = a * (1 - g) ** 2 + m * 2 * g * (1 - g) + c * g * g; ch.reach(side, tuple(M @ q), v, pole)
 def what(p, d):
     """which thing does the camera see in this direction"""
     r = SC.ray_cast(bpy.context.evaluated_depsgraph_get(), Vector(p), Vector(d).normalized()); return (r[4].name if r[0] else None, tuple(round(q, 1) for q in r[1]))

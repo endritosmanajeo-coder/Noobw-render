@@ -14,7 +14,10 @@ def chunks(ws, mx=3, ch=15):
     if cur: out_.append(cur)
     j = []
     for c in out_:                                                                 # no lonely tiny word on its own
-        if j and len(c) == 1 and len(c[0]['word'].strip('.,!?')) <= 3 and len(j[-1]) < 4 and not re.search(r'[.!?]$', j[-1][-1]['word']): j[-1] += c
+        if j and len(c) == 1 and len(c[0]['word'].strip('.,!?')) <= 5 and not re.search(r'[.,!?]$', j[-1][-1]['word']):
+            if len(j[-1]) < 4 and len(' '.join(q['word'] for q in j[-1] + c)) <= 15: j[-1] += c
+            elif len(j[-1]) >= 2: j.append([j[-1].pop()] + c)                      # "WANTED TO | FIND OUT." reads better than one long line
+            else: j.append(c)
         else: j.append(c)
     return j
 def tell(k, y=1400, size=112):
@@ -25,7 +28,8 @@ def tell(k, y=1400, size=112):
             u = a if wi == 0 else t0 + g[wi]['start']; v_ = t0 + g[wi + 1]['start'] if wi + 1 < len(g) else b
             if v_ - u < .02: continue
             line = ' '.join((f'{{\\c{YE}}}{q}{{\\c{W}}}' if i == wi else q) for i, q in enumerate(txt)); ev(u, v_, 540, y, line, sz, W, POP.replace('60', '82').replace('118', '106') if wi == 0 else '', 2)
-for k in KIDS: tell(k)
+YP = dict(c3=560, f4=330)                                                                  # the town sign must stay readable
+for k in KIDS: tell(k, YP.get(k, 1400))
 ev(0, C['b1'] - .04, 540, 214, f'NEVER PULL {{\\c{RED}}}THE ROPE', 100, W, '\\bord10')
 cap('luow', [(0, 'OW.')], 130, LUL, .35, 1400); cap('luhi', [(0, 'OH!'), (1, 'HI!')], 140, LUL, .30, 1400); cap('fits', [(0, 'IT FITS.')], 146, DAD_, .55, 1400)
 cap('ow', [(0, '...OW.')], 170, GI, .25, 1400); cap('who', [(0, 'WHO...'), (1, 'PULLED...'), (2, 'MY...'), (3, 'HAIR?')], 176, GI, .30, 1400); cap('ghi', [(0, 'OH...'), (1, 'HI.')], 160, GI, .30, 1400); cap('shoes', [(0, 'HEY!'), (1, 'WHERE ARE'), (3, 'MY SHOES?!')], 128, BAK, .20, 1400); cap('gow', [(0, 'OW.')], 130, GI, .22, 1400); cap('gnight', [(0, 'GOOD NIGHT.')], 140, GI, .70, 1400)
