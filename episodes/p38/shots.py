@@ -57,6 +57,8 @@ def _patches(k):
     for e in getattr(k.fc, 'eyes', []): q += [x for x in vars(e).values() if isinstance(x, F3.Patch)]
     return q
 FACEP = [p for k in CAST.values() for p in _patches(k)]; SW = W['world']; BW = D.worlds.new('roomw'); BW.use_nodes = True; BW.node_tree.nodes['Background'].inputs[0].default_value = (.50, .58, .70, 1); BW.node_tree.nodes['Background'].inputs[1].default_value = .55
+CY = SC.cycles; CY.use_fast_gi = True; CY.fast_gi_method = 'REPLACE'; CY.ao_bounces = 1; CY.ao_bounces_render = 1; CY.denoising_prefilter = 'FAST'; CY.transparent_max_bounces = 5      # soft light from the sky without real bounces: twice as fast, just as bright
+for w_ in (SW, PW, BW): w_.light_settings.distance = 14.0; w_.light_settings.ao_factor = .92
 SUN0 = {k: (W[k].data.energy, tuple(W[k].data.color)) for k in ('sunD', 'sunU', 'sunC')}; _vis = {}
 def setup(place, kids='', *g, gold=0.0):
     """place: L = our town on the ground | U = the town above, right way up | pool | bed | shelf. kids: names like 'N DA MO'. g = groups of things. gold: late sun"""
