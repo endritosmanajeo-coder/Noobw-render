@@ -1,0 +1,1805 @@
+{
+"sr": 48000,
+"lines": {
+"a1": {
+"len": 2.829,
+"words": [
+{
+"word": "In",
+"start": 0.0,
+"end": 0.14
+},
+{
+"word": "this",
+"start": 0.14,
+"end": 0.333
+},
+{
+"word": "town,",
+"start": 0.333,
+"end": 0.684
+},
+{
+"word": "nobody",
+"start": 1.298,
+"end": 1.491
+},
+{
+"word": "takes",
+"start": 1.491,
+"end": 1.86
+},
+{
+"word": "off",
+"start": 1.86,
+"end": 2.088
+},
+{
+"word": "their",
+"start": 2.088,
+"end": 2.246
+},
+{
+"word": "shoes.",
+"start": 2.246,
+"end": 2.579
+}
+]
+},
+"a2": {
+"len": 0.715,
+"words": [
+{
+"word": "I",
+"start": 0.0,
+"end": 0.145
+},
+{
+"word": "just",
+"start": 0.145,
+"end": 0.32
+},
+{
+"word": "did.",
+"start": 0.32,
+"end": 0.618
+}
+]
+},
+"b1": {
+"len": 1.603,
+"words": [
+{
+"word": "We",
+"start": 0.0,
+"end": 0.128
+},
+{
+"word": "all",
+"start": 0.128,
+"end": 0.453
+},
+{
+"word": "wear",
+"start": 0.453,
+"end": 0.658
+},
+{
+"word": "iron",
+"start": 0.658,
+"end": 1.0
+},
+{
+"word": "boots.",
+"start": 1.0,
+"end": 1.342
+}
+]
+},
+"b2": {
+"len": 1.047,
+"words": [
+{
+"word": "We",
+"start": 0.081,
+"end": 0.115
+},
+{
+"word": "dance",
+"start": 0.115,
+"end": 0.423
+},
+{
+"word": "in",
+"start": 0.423,
+"end": 0.645
+},
+{
+"word": "them.",
+"start": 0.645,
+"end": 0.833
+}
+]
+},
+"b3": {
+"len": 1.026,
+"words": [
+{
+"word": "We",
+"start": 0.094,
+"end": 0.128
+},
+{
+"word": "sleep",
+"start": 0.128,
+"end": 0.453
+},
+{
+"word": "in",
+"start": 0.453,
+"end": 0.675
+},
+{
+"word": "them.",
+"start": 0.675,
+"end": 0.915
+}
+]
+},
+"b4": {
+"len": 2.026,
+"words": [
+{
+"word": "Swimming",
+"start": 0.299,
+"end": 0.402
+},
+{
+"word": "is",
+"start": 0.402,
+"end": 0.607
+},
+{
+"word": "difficult.",
+"start": 1.308,
+"end": 1.786
+}
+]
+},
+"c1": {
+"len": 2.633,
+"words": [
+{
+"word": "Because",
+"start": 0.0,
+"end": 0.162
+},
+{
+"word": "if",
+"start": 0.162,
+"end": 0.316
+},
+{
+"word": "you",
+"start": 0.316,
+"end": 0.47
+},
+{
+"word": "take",
+"start": 0.47,
+"end": 0.675
+},
+{
+"word": "them",
+"start": 0.675,
+"end": 0.863
+},
+{
+"word": "off,",
+"start": 0.863,
+"end": 1.137
+},
+{
+"word": "you",
+"start": 1.718,
+"end": 1.838
+},
+{
+"word": "fall",
+"start": 1.838,
+"end": 2.197
+},
+{
+"word": "UP.",
+"start": 2.197,
+"end": 2.59
+}
+]
+},
+"c2": {
+"len": 1.325,
+"words": [
+{
+"word": "Our",
+"start": 0.043,
+"end": 0.128
+},
+{
+"word": "neighbor",
+"start": 0.128,
+"end": 0.35
+},
+{
+"word": "took",
+"start": 0.35,
+"end": 0.726
+},
+{
+"word": "his",
+"start": 0.726,
+"end": 0.915
+},
+{
+"word": "off.",
+"start": 0.915,
+"end": 1.222
+}
+]
+},
+"c2b": {
+"len": 1.021,
+"words": [
+{
+"word": "We",
+"start": 0.0,
+"end": 0.107
+},
+{
+"word": "still",
+"start": 0.107,
+"end": 0.38
+},
+{
+"word": "have",
+"start": 0.38,
+"end": 0.654
+},
+{
+"word": "them.",
+"start": 0.654,
+"end": 0.927
+}
+]
+},
+"c3": {
+"len": 4.329,
+"words": [
+{
+"word": "And",
+"start": 0.0,
+"end": 0.115
+},
+{
+"word": "Mom",
+"start": 0.115,
+"end": 0.389
+},
+{
+"word": "has",
+"start": 0.389,
+"end": 0.645
+},
+{
+"word": "one",
+"start": 0.645,
+"end": 0.97
+},
+{
+"word": "tiny",
+"start": 0.97,
+"end": 1.295
+},
+{
+"word": "shoe",
+"start": 1.295,
+"end": 1.688
+},
+{
+"word": "on",
+"start": 1.688,
+"end": 1.876
+},
+{
+"word": "the",
+"start": 1.876,
+"end": 2.013
+},
+{
+"word": "shelf.",
+"start": 2.013,
+"end": 2.269
+},
+{
+"word": "She",
+"start": 2.936,
+"end": 3.141
+},
+{
+"word": "never",
+"start": 3.141,
+"end": 3.397
+},
+{
+"word": "says",
+"start": 3.397,
+"end": 3.739
+},
+{
+"word": "why.",
+"start": 3.739,
+"end": 4.115
+}
+]
+},
+"d1": {
+"len": 2.009,
+"words": [
+{
+"word": "And",
+"start": 0.0,
+"end": 0.134
+},
+{
+"word": "up",
+"start": 0.134,
+"end": 0.289
+},
+{
+"word": "there,",
+"start": 0.289,
+"end": 0.634
+},
+{
+"word": "THEY",
+"start": 1.099,
+"end": 1.392
+},
+{
+"word": "are",
+"start": 1.392,
+"end": 1.496
+},
+{
+"word": "waiting.",
+"start": 1.496,
+"end": 1.823
+}
+]
+},
+"d2": {
+"len": 3.543,
+"words": [
+{
+"word": "They",
+"start": 0.0,
+"end": 0.112
+},
+{
+"word": "stare",
+"start": 0.112,
+"end": 0.474
+},
+{
+"word": "at",
+"start": 0.474,
+"end": 0.647
+},
+{
+"word": "us",
+"start": 0.647,
+"end": 0.836
+},
+{
+"word": "all",
+"start": 0.836,
+"end": 1.129
+},
+{
+"word": "day.",
+"start": 1.129,
+"end": 1.474
+},
+{
+"word": "And",
+"start": 1.853,
+"end": 1.94
+},
+{
+"word": "they",
+"start": 1.94,
+"end": 2.095
+},
+{
+"word": "always",
+"start": 2.095,
+"end": 2.491
+},
+{
+"word": "look",
+"start": 2.491,
+"end": 2.733
+},
+{
+"word": "SO",
+"start": 2.733,
+"end": 2.991
+},
+{
+"word": "angry.",
+"start": 2.991,
+"end": 3.371
+}
+]
+},
+"e1": {
+"len": 4.056,
+"words": [
+{
+"word": "Every",
+"start": 0.0,
+"end": 0.295
+},
+{
+"word": "year,",
+"start": 0.295,
+"end": 0.603
+},
+{
+"word": "on",
+"start": 0.927,
+"end": 1.098
+},
+{
+"word": "my",
+"start": 1.098,
+"end": 1.269
+},
+{
+"word": "birthday,",
+"start": 1.269,
+"end": 1.662
+},
+{
+"word": "they",
+"start": 2.141,
+"end": 2.278
+},
+{
+"word": "send",
+"start": 2.278,
+"end": 2.585
+},
+{
+"word": "a",
+"start": 2.585,
+"end": 2.774
+},
+{
+"word": "balloon",
+"start": 2.774,
+"end": 3.081
+},
+{
+"word": "with",
+"start": 3.081,
+"end": 3.355
+},
+{
+"word": "a",
+"start": 3.355,
+"end": 3.491
+},
+{
+"word": "box.",
+"start": 3.491,
+"end": 3.816
+}
+]
+},
+"e2": {
+"len": 3.611,
+"words": [
+{
+"word": "There's",
+"start": 0.038,
+"end": 0.192
+},
+{
+"word": "an",
+"start": 0.192,
+"end": 0.295
+},
+{
+"word": "M",
+"start": 0.295,
+"end": 0.551
+},
+{
+"word": "on",
+"start": 0.551,
+"end": 0.791
+},
+{
+"word": "every",
+"start": 0.791,
+"end": 1.184
+},
+{
+"word": "box.",
+"start": 1.184,
+"end": 1.577
+},
+{
+"word": "Dad",
+"start": 2.073,
+"end": 2.192
+},
+{
+"word": "says",
+"start": 2.192,
+"end": 2.466
+},
+{
+"word": "it",
+"start": 2.466,
+"end": 2.688
+},
+{
+"word": "means",
+"start": 2.688,
+"end": 2.962
+},
+{
+"word": "MONSTER.",
+"start": 2.962,
+"end": 3.372
+}
+]
+},
+"e3": {
+"len": 4.252,
+"words": [
+{
+"word": "So",
+"start": 0.0,
+"end": 0.274
+},
+{
+"word": "he",
+"start": 0.274,
+"end": 0.513
+},
+{
+"word": "locks",
+"start": 0.513,
+"end": 0.786
+},
+{
+"word": "them",
+"start": 0.786,
+"end": 1.026
+},
+{
+"word": "away.",
+"start": 1.026,
+"end": 1.35
+},
+{
+"word": "Nine",
+"start": 2.222,
+"end": 2.222
+},
+{
+"word": "birthdays.",
+"start": 2.222,
+"end": 2.786
+},
+{
+"word": "Nine",
+"start": 3.419,
+"end": 3.504
+},
+{
+"word": "boxes.",
+"start": 3.504,
+"end": 3.932
+}
+]
+},
+"f1": {
+"len": 2.0,
+"words": [
+{
+"word": "But",
+"start": 0.0,
+"end": 0.103
+},
+{
+"word": "this",
+"start": 0.103,
+"end": 0.325
+},
+{
+"word": "year,",
+"start": 0.325,
+"end": 0.615
+},
+{
+"word": "I",
+"start": 0.906,
+"end": 1.111
+},
+{
+"word": "took",
+"start": 1.111,
+"end": 1.35
+},
+{
+"word": "the",
+"start": 1.35,
+"end": 1.573
+},
+{
+"word": "key.",
+"start": 1.573,
+"end": 1.812
+}
+]
+},
+"f2": {
+"len": 2.267,
+"words": [
+{
+"word": "There",
+"start": 0.0,
+"end": 0.129
+},
+{
+"word": "was",
+"start": 0.129,
+"end": 0.284
+},
+{
+"word": "no",
+"start": 0.284,
+"end": 0.491
+},
+{
+"word": "monster.",
+"start": 0.491,
+"end": 0.94
+},
+{
+"word": "Just",
+"start": 1.353,
+"end": 1.629
+},
+{
+"word": "shoes.",
+"start": 1.629,
+"end": 2.095
+}
+]
+},
+"f3": {
+"len": 2.94,
+"words": [
+{
+"word": "Baby",
+"start": 0.073,
+"end": 0.228
+},
+{
+"word": "shoes.",
+"start": 0.228,
+"end": 0.591
+},
+{
+"word": "Small",
+"start": 1.142,
+"end": 1.349
+},
+{
+"word": "shoes.",
+"start": 1.349,
+"end": 1.746
+},
+{
+"word": "Bigger",
+"start": 2.159,
+"end": 2.246
+},
+{
+"word": "shoes.",
+"start": 2.246,
+"end": 2.78
+}
+]
+},
+"f4": {
+"len": 2.47,
+"words": [
+{
+"word": "And",
+"start": 0.0,
+"end": 0.091
+},
+{
+"word": "the",
+"start": 0.091,
+"end": 0.194
+},
+{
+"word": "last",
+"start": 0.194,
+"end": 0.453
+},
+{
+"word": "pair",
+"start": 0.453,
+"end": 0.746
+},
+{
+"word": "was",
+"start": 0.746,
+"end": 1.194
+},
+{
+"word": "exactly",
+"start": 1.194,
+"end": 1.556
+},
+{
+"word": "my",
+"start": 1.556,
+"end": 1.884
+},
+{
+"word": "size.",
+"start": 1.884,
+"end": 2.211
+}
+]
+},
+"g1": {
+"len": 3.244,
+"words": [
+{
+"word": "So",
+"start": 0.0,
+"end": 0.205
+},
+{
+"word": "I",
+"start": 0.205,
+"end": 0.376
+},
+{
+"word": "took",
+"start": 0.376,
+"end": 0.581
+},
+{
+"word": "off",
+"start": 0.581,
+"end": 0.821
+},
+{
+"word": "my",
+"start": 0.821,
+"end": 1.026
+},
+{
+"word": "boots.",
+"start": 1.026,
+"end": 1.385
+},
+{
+"word": "Just",
+"start": 1.778,
+"end": 2.068
+},
+{
+"word": "for",
+"start": 2.068,
+"end": 2.41
+},
+{
+"word": "one",
+"start": 2.41,
+"end": 2.684
+},
+{
+"word": "second.",
+"start": 2.684,
+"end": 3.06
+}
+]
+},
+"h1": {
+"len": 4.662,
+"words": [
+{
+"word": "Dad",
+"start": 0.0,
+"end": 0.244
+},
+{
+"word": "kicked",
+"start": 0.244,
+"end": 0.551
+},
+{
+"word": "off",
+"start": 0.551,
+"end": 0.756
+},
+{
+"word": "his",
+"start": 0.756,
+"end": 0.91
+},
+{
+"word": "boots",
+"start": 0.91,
+"end": 1.184
+},
+{
+"word": "and",
+"start": 1.184,
+"end": 1.526
+},
+{
+"word": "jumped",
+"start": 1.526,
+"end": 1.782
+},
+{
+"word": "after",
+"start": 1.782,
+"end": 2.226
+},
+{
+"word": "me.",
+"start": 2.226,
+"end": 2.568
+},
+{
+"word": "But",
+"start": 3.201,
+"end": 3.406
+},
+{
+"word": "he",
+"start": 3.406,
+"end": 3.509
+},
+{
+"word": "fell",
+"start": 3.509,
+"end": 3.799
+},
+{
+"word": "back",
+"start": 3.799,
+"end": 4.107
+},
+{
+"word": "down.",
+"start": 4.107,
+"end": 4.5
+}
+]
+},
+"h2": {
+"len": 2.274,
+"words": [
+{
+"word": "Mom",
+"start": 0.141,
+"end": 0.346
+},
+{
+"word": "jumped.",
+"start": 0.346,
+"end": 0.825
+},
+{
+"word": "She",
+"start": 1.269,
+"end": 1.321
+},
+{
+"word": "fell",
+"start": 1.321,
+"end": 1.543
+},
+{
+"word": "back",
+"start": 1.543,
+"end": 1.765
+},
+{
+"word": "down.",
+"start": 1.765,
+"end": 2.141
+}
+]
+},
+"h3": {
+"len": 3.03,
+"words": [
+{
+"word": "EVERYBODY",
+"start": 0.043,
+"end": 0.47
+},
+{
+"word": "jumped.",
+"start": 0.47,
+"end": 0.915
+},
+{
+"word": "And",
+"start": 0.915,
+"end": 1.479
+},
+{
+"word": "everybody",
+"start": 1.479,
+"end": 1.838
+},
+{
+"word": "fell",
+"start": 1.838,
+"end": 2.265
+},
+{
+"word": "back",
+"start": 2.265,
+"end": 2.521
+},
+{
+"word": "down.",
+"start": 2.521,
+"end": 2.88
+}
+]
+},
+"h4": {
+"len": 2.814,
+"words": [
+{
+"word": "And",
+"start": 0.0,
+"end": 0.155
+},
+{
+"word": "then",
+"start": 0.155,
+"end": 0.318
+},
+{
+"word": "I",
+"start": 0.318,
+"end": 0.482
+},
+{
+"word": "saw",
+"start": 0.482,
+"end": 0.736
+},
+{
+"word": "their",
+"start": 0.736,
+"end": 0.955
+},
+{
+"word": "boots.",
+"start": 0.955,
+"end": 1.245
+},
+{
+"word": "They",
+"start": 1.718,
+"end": 1.918
+},
+{
+"word": "were",
+"start": 1.918,
+"end": 2.064
+},
+{
+"word": "cardboard.",
+"start": 2.064,
+"end": 2.573
+}
+]
+},
+"h5": {
+"len": 1.123,
+"words": [
+{
+"word": "They",
+"start": 0.0,
+"end": 0.118
+},
+{
+"word": "never",
+"start": 0.118,
+"end": 0.427
+},
+{
+"word": "needed",
+"start": 0.427,
+"end": 0.7
+},
+{
+"word": "them.",
+"start": 0.7,
+"end": 1.009
+}
+]
+},
+"h6": {
+"len": 1.164,
+"words": [
+{
+"word": "They",
+"start": 0.0,
+"end": 0.132
+},
+{
+"word": "wore",
+"start": 0.132,
+"end": 0.368
+},
+{
+"word": "them",
+"start": 0.368,
+"end": 0.586
+},
+{
+"word": "for",
+"start": 0.586,
+"end": 0.823
+},
+{
+"word": "me.",
+"start": 0.823,
+"end": 1.059
+}
+]
+},
+"i1": {
+"len": 3.35,
+"words": [
+{
+"word": "And",
+"start": 0.0,
+"end": 0.128
+},
+{
+"word": "I",
+"start": 0.128,
+"end": 0.487
+},
+{
+"word": "kept",
+"start": 0.487,
+"end": 0.726
+},
+{
+"word": "falling.",
+"start": 0.726,
+"end": 1.205
+},
+{
+"word": "Until",
+"start": 1.205,
+"end": 1.974
+},
+{
+"word": "the",
+"start": 1.974,
+"end": 2.128
+},
+{
+"word": "sky",
+"start": 2.128,
+"end": 2.47
+},
+{
+"word": "turned",
+"start": 2.47,
+"end": 2.795
+},
+{
+"word": "around.",
+"start": 2.795,
+"end": 3.154
+}
+]
+},
+"i2": {
+"len": 3.469,
+"words": [
+{
+"word": "They",
+"start": 0.0,
+"end": 0.125
+},
+{
+"word": "weren't",
+"start": 0.125,
+"end": 0.429
+},
+{
+"word": "angry.",
+"start": 0.429,
+"end": 0.768
+},
+{
+"word": "We",
+"start": 1.214,
+"end": 1.357
+},
+{
+"word": "just",
+"start": 1.357,
+"end": 1.589
+},
+{
+"word": "always",
+"start": 1.589,
+"end": 1.982
+},
+{
+"word": "saw",
+"start": 1.982,
+"end": 2.268
+},
+{
+"word": "them",
+"start": 2.268,
+"end": 2.464
+},
+{
+"word": "upside",
+"start": 2.464,
+"end": 2.857
+},
+{
+"word": "down.",
+"start": 2.857,
+"end": 3.304
+}
+]
+},
+"i3": {
+"len": 1.728,
+"words": [
+{
+"word": "And",
+"start": 0.018,
+"end": 0.107
+},
+{
+"word": "the",
+"start": 0.107,
+"end": 0.196
+},
+{
+"word": "M",
+"start": 0.196,
+"end": 0.446
+},
+{
+"word": "was",
+"start": 0.446,
+"end": 0.696
+},
+{
+"word": "never",
+"start": 0.696,
+"end": 1.054
+},
+{
+"word": "an",
+"start": 1.054,
+"end": 1.321
+},
+{
+"word": "M.",
+"start": 1.321,
+"end": 1.571
+}
+]
+},
+"j1": {
+"len": 1.291,
+"words": [
+{
+"word": "Then",
+"start": 0.0,
+"end": 0.136
+},
+{
+"word": "a",
+"start": 0.136,
+"end": 0.264
+},
+{
+"word": "woman",
+"start": 0.264,
+"end": 0.427
+},
+{
+"word": "came",
+"start": 0.427,
+"end": 0.755
+},
+{
+"word": "running.",
+"start": 0.755,
+"end": 1.136
+}
+]
+},
+"j2": {
+"len": 2.409,
+"words": [
+{
+"word": "And",
+"start": 0.0,
+"end": 0.095
+},
+{
+"word": "in",
+"start": 0.095,
+"end": 0.223
+},
+{
+"word": "her",
+"start": 0.223,
+"end": 0.405
+},
+{
+"word": "hand",
+"start": 0.405,
+"end": 0.714
+},
+{
+"word": "was",
+"start": 0.714,
+"end": 0.932
+},
+{
+"word": "the",
+"start": 0.932,
+"end": 1.495
+},
+{
+"word": "other",
+"start": 1.495,
+"end": 1.805
+},
+{
+"word": "shoe.",
+"start": 1.805,
+"end": 2.205
+}
+]
+},
+"k1": {
+"len": 2.741,
+"words": [
+{
+"word": "I",
+"start": 0.0,
+"end": 0.118
+},
+{
+"word": "was",
+"start": 0.118,
+"end": 0.245
+},
+{
+"word": "a",
+"start": 0.245,
+"end": 0.409
+},
+{
+"word": "baby.",
+"start": 0.409,
+"end": 0.664
+},
+{
+"word": "I",
+"start": 1.191,
+"end": 1.3
+},
+{
+"word": "held",
+"start": 1.3,
+"end": 1.573
+},
+{
+"word": "onto",
+"start": 1.573,
+"end": 1.973
+},
+{
+"word": "a",
+"start": 1.973,
+"end": 2.155
+},
+{
+"word": "balloon.",
+"start": 2.155,
+"end": 2.5
+}
+]
+},
+"k2": {
+"len": 5.073,
+"words": [
+{
+"word": "She",
+"start": 0.023,
+"end": 0.223
+},
+{
+"word": "ran",
+"start": 0.223,
+"end": 0.532
+},
+{
+"word": "as",
+"start": 0.532,
+"end": 0.823
+},
+{
+"word": "fast",
+"start": 0.823,
+"end": 1.168
+},
+{
+"word": "as",
+"start": 1.168,
+"end": 1.423
+},
+{
+"word": "she",
+"start": 1.423,
+"end": 1.568
+},
+{
+"word": "could.",
+"start": 1.568,
+"end": 1.859
+},
+{
+"word": "But",
+"start": 2.441,
+"end": 2.659
+},
+{
+"word": "all",
+"start": 2.659,
+"end": 2.968
+},
+{
+"word": "she",
+"start": 2.968,
+"end": 3.205
+},
+{
+"word": "caught",
+"start": 3.205,
+"end": 3.532
+},
+{
+"word": "was",
+"start": 3.532,
+"end": 4.059
+},
+{
+"word": "one",
+"start": 4.059,
+"end": 4.423
+},
+{
+"word": "shoe.",
+"start": 4.423,
+"end": 4.859
+}
+]
+},
+"k3": {
+"len": 2.976,
+"words": [
+{
+"word": "So",
+"start": 0.0,
+"end": 0.297
+},
+{
+"word": "every",
+"start": 0.297,
+"end": 0.807
+},
+{
+"word": "birthday,",
+"start": 0.807,
+"end": 1.373
+},
+{
+"word": "she",
+"start": 1.542,
+"end": 1.731
+},
+{
+"word": "sent",
+"start": 1.731,
+"end": 2.014
+},
+{
+"word": "me",
+"start": 2.014,
+"end": 2.203
+},
+{
+"word": "new",
+"start": 2.203,
+"end": 2.448
+},
+{
+"word": "ones.",
+"start": 2.448,
+"end": 2.863
+}
+]
+},
+"k3b": {
+"len": 1.132,
+"words": [
+{
+"word": "Just",
+"start": 0.0,
+"end": 0.222
+},
+{
+"word": "in",
+"start": 0.222,
+"end": 0.524
+},
+{
+"word": "case.",
+"start": 0.524,
+"end": 0.825
+}
+]
+},
+"l1": {
+"len": 4.624,
+"words": [
+{
+"word": "Now",
+"start": 0.0,
+"end": 0.167
+},
+{
+"word": "I",
+"start": 0.167,
+"end": 0.338
+},
+{
+"word": "have",
+"start": 0.338,
+"end": 0.509
+},
+{
+"word": "two",
+"start": 0.509,
+"end": 0.782
+},
+{
+"word": "towns.",
+"start": 0.782,
+"end": 1.278
+},
+{
+"word": "Two",
+"start": 1.91,
+"end": 2.03
+},
+{
+"word": "families.",
+"start": 2.03,
+"end": 2.509
+},
+{
+"word": "And",
+"start": 3.141,
+"end": 3.278
+},
+{
+"word": "way",
+"start": 3.278,
+"end": 3.534
+},
+{
+"word": "too",
+"start": 3.534,
+"end": 3.774
+},
+{
+"word": "many",
+"start": 3.774,
+"end": 3.944
+},
+{
+"word": "shoes.",
+"start": 3.944,
+"end": 4.321
+}
+]
+},
+"l2": {
+"len": 2.568,
+"words": [
+{
+"word": "And",
+"start": 0.021,
+"end": 0.124
+},
+{
+"word": "our",
+"start": 0.124,
+"end": 0.226
+},
+{
+"word": "neighbor?",
+"start": 0.226,
+"end": 0.432
+},
+{
+"word": "He",
+"start": 0.944,
+"end": 1.184
+},
+{
+"word": "was",
+"start": 1.184,
+"end": 1.321
+},
+{
+"word": "just",
+"start": 1.321,
+"end": 1.628
+},
+{
+"word": "on",
+"start": 1.628,
+"end": 1.885
+},
+{
+"word": "vacation.",
+"start": 1.885,
+"end": 2.192
+}
+]
+},
+"m1": {
+"len": 2.134,
+"words": [
+{
+"word": "With",
+"start": 0.0,
+"end": 0.134
+},
+{
+"word": "my",
+"start": 0.134,
+"end": 0.338
+},
+{
+"word": "boots",
+"start": 0.338,
+"end": 0.579
+},
+{
+"word": "on,",
+"start": 0.579,
+"end": 0.949
+},
+{
+"word": "I",
+"start": 1.134,
+"end": 1.338
+},
+{
+"word": "fall",
+"start": 1.338,
+"end": 1.634
+},
+{
+"word": "home.",
+"start": 1.634,
+"end": 2.023
+}
+]
+},
+"m2": {
+"len": 2.56,
+"words": [
+{
+"word": "And",
+"start": 0.023,
+"end": 0.116
+},
+{
+"word": "with",
+"start": 0.116,
+"end": 0.264
+},
+{
+"word": "my",
+"start": 0.264,
+"end": 0.486
+},
+{
+"word": "boots",
+"start": 0.486,
+"end": 0.764
+},
+{
+"word": "off",
+"start": 0.764,
+"end": 1.134
+},
+{
+"word": "I",
+"start": 1.634,
+"end": 1.782
+},
+{
+"word": "fall",
+"start": 1.782,
+"end": 2.079
+},
+{
+"word": "home.",
+"start": 2.079,
+"end": 2.449
+}
+]
+},
+"aaa": {
+"len": 2.6,
+"words": [
+{
+"word": "Ahhhhhhh!!!",
+"start": 0,
+"end": 2.54
+}
+]
+},
+"uhoh": {
+"len": 0.56,
+"words": [
+{
+"word": "Uh",
+"start": 0,
+"end": 0.28
+},
+{
+"word": "-oh.",
+"start": 0.28,
+"end": 0.44
+}
+]
+},
+"fit": {
+"len": 0.825,
+"words": [
+{
+"word": "Do",
+"start": 0,
+"end": 0.12
+},
+{
+"word": "they",
+"start": 0.12,
+"end": 0.28
+},
+{
+"word": "fit?",
+"start": 0.28,
+"end": 0.62
+}
+]
+},
+"what": {
+"len": 0.525,
+"words": [
+{
+"word": "What?",
+"start": 0,
+"end": 0.3
+}
+]
+},
+"no": {
+"len": 1.75,
+"words": [
+{
+"word": "N",
+"start": 0,
+"end": 0.22
+},
+{
+"word": "-",
+"start": 0.22,
+"end": 0.7
+},
+{
+"word": "NOBOW!",
+"start": 0.7,
+"end": 1.58
+}
+]
+},
+"got": {
+"len": 0.565,
+"words": [
+{
+"word": "Got",
+"start": 0,
+"end": 0.26
+},
+{
+"word": "you!",
+"start": 0.26,
+"end": 0.54
+}
+]
+},
+"woo": {
+"len": 3.0,
+"words": [
+{
+"word": "Woo",
+"start": 0,
+"end": 0.66
+},
+{
+"word": "-hoo",
+"start": 0.66,
+"end": 1.6
+},
+{
+"word": "-hoo",
+"start": 1.6,
+"end": 2.34
+},
+{
+"word": "-hoo!",
+"start": 2.34,
+"end": 3.38
+}
+]
+}
+}
+}
