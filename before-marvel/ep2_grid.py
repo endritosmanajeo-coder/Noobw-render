@@ -1,0 +1,10 @@
+import ep2_head; from ep2_head import P; import resource, time; t0 = time.time()
+T = '/home/claude/p44/t/'
+P.gridview('eagle3/p47.jpg', (650, 970, 1420, 1840), 1.15, T + 'p2_g_port.jpg', step=50, sat=1.2, den=3)
+P.gridview('eagle2/p52.jpg', (270, 960, 550, 1385), 2.3, T + 'p2_g_chief.jpg', step=25)
+P.gridview('eagle2/p54.jpg', (0, 610, 300, 1380), 1.35, T + 'p2_g_sad.jpg', step=25)
+P.gridview('eagle2/p54.jpg', (305, 40, 565, 480), 2.2, T + 'p2_g_swing.jpg', step=25)
+P.gridview('eagle2/p54.jpg', (5, 40, 320, 480), 2.2, T + 'p2_g_coat.jpg', step=25)
+P.gridview('eagle2/p53.jpg', (625, 830, 1000, 1375), 1.9, T + 'p2_g_two.jpg', step=25)
+P.gridview('eagle2/p56.jpg', (670, 1100, 1000, 1390), 2.6, T + 'p2_g_money.jpg', step=25)
+print(time.time() - t0, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 'MB')

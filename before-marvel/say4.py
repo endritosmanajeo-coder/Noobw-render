@@ -1,0 +1,5 @@
+# say4.py - the voice of the Battleworld film: same storyteller, two takes a line
+s = open('/home/claude/p44/say.py').read(); a = s.index('L = dict('); b = s.index("if __name__")
+L4 = dict(w01="Doom won. Every universe is dead.", w02="He took forty-one broken pieces, and glued them into one planet. Battleworld.", w03="Rule one. You can never leave your piece.", w04="If you try, they come. Not one Thor. An army of Thors.", w05="Rule two. Never say no to Doom. Or you go over the wall.", w06="Behind it? Zombies.",
+ w07="But look closer at the wall. It's alive. In the comics, that wall, is the Thing.", w08="And the sun? That's his best friend. The Human Torch. He said no to Doom. So now, he burns. Forever.", w09="And nobody remembers the old world. Only a few. And they are coming.", w10="Secret Wars. December, twenty twenty-seven.", w11="Which piece would you live in?")
+s = s[:a] + 'L = L4\n' + s[b:]; s = s.replace("for k in (1, 2, 3):", "for k in (1, 2):").replace("seed=100 * k + int(n[1:])", "seed=500 * k + int(n[1:])"); exec(compile(s, 'say4', 'exec'))

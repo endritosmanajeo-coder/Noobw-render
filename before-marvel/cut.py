@@ -1,0 +1,10 @@
+# cut.py - the final timeline (24 pictures a second). (shot, pictures shown, how the finished pictures are used: None = one by one, or a function k -> picture number)
+FPS = 24
+def slow(k): return int(k * 32 / 42) if k < 42 else k - 10                                       # the dark beginning of S07 lasts longer: 1.75 s until Doom appears
+CUT = [('S01', 70, None), ('S02', 50, None), ('P02', 48, None), ('P03', 42, None), ('S04a', 36, None), ('P04', 34, None), ('S04b', 72, None), ('S05a', 42, None), ('P05', 18, None), ('S05b', 56, None), ('S06a', 54, None), ('P06', 72, None), ('S07', 136, slow), ('S08a', 58, None), ('S08b', 68, None), ('S09', 58, None), ('S09b', 75, None), ('P10', 128, None), ('P11', 70, None)]
+A = {}; _a = 0
+for n, k, f in CUT: A[n] = _a / FPS; _a += k
+TOTAL = _a; DUR = TOTAL / FPS
+# voice: file, from, to (seconds inside the file), place in the film
+VOICE = [('l01_2', 0, 2.56, .10), ('l02_1', 0, .72, A['S02'] + .08), ('l02_1', .72, 1.98, 4.05), ('l02_1', 2.05, 3.84, 5.45), ('l03_2', 0, 1.68, A['P03'] + .10), ('l04_1', 0, 1.18, A['S04a'] + .22), ('l04_1', 1.25, 2.45, A['P04'] + .22), ('l04_1', 2.62, 3.95, A['S04b'] + .04), ('l04_1', 3.98, 5.68, 12.72), ('l05_1', 0, .80, A['S05a'] + .47), ('l05_1', .90, 2.0, A['P05'] - .02), ('l05_1', 2.20, 3.32, A['S05b'] - .20), ('l05_1', 3.34, 4.48, 18.32), ('l06_1', 0, 1.05, A['S06a'] + .25), ('l06_1', 1.35, 2.45, A['P06'] + .06), ('l06_1', 2.62, 3.72, 22.72), ('l06_1', 3.74, 4.72, 23.72), ('l07_2', .06, 1.50, A['S07'] + .10), ('l07_2', 1.86, 3.08, A['S07'] + 1.90), ('l07_2', 3.24, 4.60, A['S07'] + 3.50), ('l08_2', .50, 1.32, A['S08a'] + .04), ('l08_2', 1.64, 3.92, A['S08a'] + .95), ('l08_2', 4.24, 5.04, A['S08b'] + 1.75), ('l09_2', .66, 2.16, 35.94), ('l12_1', .46, 3.04, A['S09b'] + .08), ('l10_2', 0, 1.50, A['P10'] + .10), ('l10_2', 1.55, 2.85, A['P10'] + 1.72), ('l10_2', 2.88, 4.24, A['P10'] + 3.12), ('l11_1', 0, 2.0, A['P11'] - .10)]
+if __name__ == '__main__': print(TOTAL, round(DUR, 3)); [print(n, round(t, 3)) for n, t in A.items()]
