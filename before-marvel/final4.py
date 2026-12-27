@@ -38,7 +38,10 @@ def frame(i, W_):
     im[:3] = im[3]; im[-3:] = im[-4]; im[:, :3] = im[:, 3:4]; im[:, -3:] = im[:, -4:-3]                    # no coloured line at the edges
     t = i / FPS; act = [L for L in W_ if L[0][1] - .06 <= t <= L[-1][2] + .22]
     if act:
-        y0, y1 = 1180, 1620; z = im[y0:y1, :, ::-1].astype(np.float32) / 255; full = np.zeros((1920, 1080, 3), np.float32); full[y0:y1] = z; full = LT.caption(full, act[-1], t, y=.728); im[y0:y1] = (np.clip(full[y0:y1], 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1]
+        y0, y1 = 1180, 1620; z = im[y0:y1, :, ::-1].astype(np.float32) / 255; full = np.zeros((1920, 1080, 3), np.float32); full[y0:y1] = z; full = LT.caption(full, act[-1], t, y=.792 if 17.6 < t < 19.21 else .728); im[y0:y1] = (np.clip(full[y0:y1], 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1]
+    if .08 <= t < 2.08:                                                                                    # fair warning, and it makes curious
+        if 'sp' not in _T: _T['sp'] = LT.box('SPOILER: DOOMSDAY', 64, fill='#ff4a2e')
+        u = min(1, (t - .08) / .13); k = 1.7 - .7 * u ** 2.2; z = np.zeros((1920, 1080, 3), np.float32); z[:420] = im[:420, :, ::-1].astype(np.float32) / 255; z = LT.place(z, _T['sp'], 1080 * .44, 1920 * .082, k, 2.5, min(1, .35 + u)); im[:420] = (np.clip(z[:420], 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1]
     return im, n, q
 if __name__ == '__main__':
     W_ = words()
