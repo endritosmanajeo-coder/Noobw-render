@@ -103,7 +103,7 @@ Y_, C_, W_ = (255, 226, 130), (130, 246, 232), (250, 248, 255)
 def sumroom(w, t, d, items, hx=.48, hz=-.35): m, h = w.who('mimi', 0, 1), w.who('hero'); q, r = lie(m, -.42, turn_=.1, z=-1.62); m.set(q, r); m.look(open=0); q, r = stand(h, hx, hz, pi - .25); q = look(q, r, (-.6, 1.8, -2.2), .8); h.set(q, r); h.look(open=1., brow=-.6); return dict(a=[m, h], w=room_(w, papers=0, lamp_=0., on=0., lumps=LM(-.42), rise=.03, top=-1.50, clock_=(4.35, 1)) + [wallsum(w, t, d, items)], l=lamp(lamp(indoor(0., 1.1), (-.6, 1.8, -1.5), (.62, .56, .80), 2.6), (-.4, 1.2, -.4), (.20, .20, .36), 2.4), center=(-.2, 1, -1.2), ext=2.6, wind=(0, -1, 0))
 IT4 = lambda T: lambda t: [('8 hours', -530, -240, 112, seg(t, T[0], T[0] + .2), W_), ('x 365 nights', 120, -240, 112, seg(t, T[1], T[1] + .2), W_), ('x 3 years', -430, -100, 112, seg(t, T[2], T[2] + .2), W_)]
 @shot('l04')
-def l4(w, t, d): I_ = IT4((d * .40, d * .58, d * .82)); cam(w, t, d, (-.15, 1.62, 1.85), (-.30, 1.45, -2.2), 48, (-.60, 1.66, .95), (-.60, 1.62, -2.2), 44); return sumroom(w, t, d, I_)
+def l4(w, t, d): I_ = IT4((d * .335, d * .507, d * .82)); cam(w, t, d, (-.15, 1.62, 1.85), (-.30, 1.45, -2.2), 48, (-.60, 1.66, .95), (-.60, 1.62, -2.2), 44); return sumroom(w, t, d, I_)
 @shot('l05')
 def l5(w, t, d): I0 = IT4((-1, -1, -1)); I_ = lambda t: I0(t) + [('= 8,760 hours', -210, 66, 150, seg(t, .1, .35), Y_), ('÷ 24', 530, 66, 150, seg(t, d * .72, d * .72 + .2), W_)]; cam(w, t, d, (-1.45, 1.66, -.45), (-1.05, 1.76, -2.24), 44, (-.35, 1.72, -.55), (-.45, 1.74, -2.24), 46, -.02); return sumroom(w, t, d, I_, .9, .5)
 @shot('l06')

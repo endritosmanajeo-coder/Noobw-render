@@ -49,7 +49,7 @@ def m03(c): t = lull(c, 34.1, .78, (1, 2, 3), ('glock', 'harp'), .42, 'harp'); l
 @cue(47.75, 56.3, -28.5, verb=.32, stops=[(56.05, 56.33, .2)])
 def m04(c): wash(c, 47.9, 2.9, 43, (62, 67, 71), .34); wash(c, 50.8, 2.9, 40, (64, 67, 71), .34); wash(c, 53.7, 2.6, 45, (62, 64, 69), .36); c.n('fl_sus', 53.9, 81, .8, .35, att=.2); c.n('fl_sus', 54.7, 83, .8, .35, att=.2); c.n('fl_sus', 55.4, 85, .8, .4, att=.2); [c.n('harp', 47.9 + i * .72, (55, 62, 67, 71, 52, 59, 64, 71, 45, 57, 62, 64)[i], 1.4, .34) for i in range(12)]
 @cue(56.33, 65.1, -26.5, verb=.34, drums=0)
-def m05(c): wash(c, 56.4, 2.3, 35 + 12, (62, 66, 71, 74), .42); T = 58.73; c.drum('timp', T, -6, midi=43, vel=.8); c.drum('crash', T, -20); wash(c, T, 2.9, 43, (62, 67, 71, 79), .62, .06); c.n('hrn_sus', T, (55, 59, 62), 2.6, .5, att=.08); gliss(c, T, (55, 59, 62, 67, 71, 74, 79, 83, 86, 91), .07, .55); wash(c, 61.7, 3.2, 40, (59, 64, 67), .36, .7); [c.n('piano', 62.2 + i * .62, (76, 74, 71, 67)[i], 1.6, .4) for i in range(4)]
+def m05(c): wash(c, 56.4, 2.9, 35 + 12, (62, 66, 71, 74), .42); T = 59.33; c.drum('timp', T, -6, midi=43, vel=.8); c.drum('crash', T, -20); wash(c, T, 2.4, 43, (62, 67, 71, 79), .62, .06); c.n('hrn_sus', T, (55, 59, 62), 2.2, .5, att=.08); gliss(c, T, (55, 59, 62, 67, 71, 74, 79, 83, 86, 91), .07, .55); wash(c, 61.7, 3.2, 40, (59, 64, 67), .36, .7); [c.n('piano', 62.2 + i * .62, (76, 74, 71, 67)[i], 1.6, .4) for i in range(4)]
 # ---------------------------------------------------------------- 2. the clock
 def tickt(c, t0, t1, b=.25, ms=(74, 81, 77, 81, 73, 81, 77, 81), v=.38, ins=('harp', 'glock')):
     k = 0
@@ -60,7 +60,7 @@ def m06(c):
     c.n('piano', 80.4, (26 + 12, 50), 1.6, .5); tickt(c, 82.1, 85.6, .25, (74, 81, 76, 81, 77, 81, 76, 81), .4); wash(c, 82.1, 3.5, 38, (62, 65, 69), .42, .9); c.n('vln_sus', 82.6, (76, 81), 3., .34, att=1.); wash(c, 85.6, 3.0, 34, (62, 65, 70), .6, .5); c.n('hrn_sus', 85.8, (50, 58), 2.8, .6, att=1.); gliss(c, 86.2, DMIN, .19, .55); c.roll(86., 88.6, 46, -26, -12); c.swell(88.62, 2.0, -12); c.n('vln_trem', 86.4, (86, 89), 2.3, .5, att=1.4); c.n('harp', 88.62, (50, 57, 62, 69, 74, 81), 1.8, .7); c.drum('timp', 88.62, -8, midi=38, vel=.8)
 @cue(89.12, 107.42, -27.5, verb=.22, drums=1, stops=[(107.2, 107.42, .1)])
 def m07(c):
-    quirky(c, 89.2, 96.2, .255, .5, 0); q = .163; motor(c, 96.4, 104.2, lambda t: 38 if t < 98.9 else 43 if t < 101.1 else 45, .42, .75, q, hi=True); [c.war(96.4 + i * q * 4, .35 + .03 * i, i, (-.4, .4)[i % 2]) for i in range(12)]; theme(c, 50, (98.2, 98.6, 99., 99.4, 99.9), 100.3, .55, (0, 5, 7, 16, 14)); c.drum('timp', 100.36, -4, midi=43, vel=.9); c.drum('crash', 100.36, -18); c.n('hrn_sus', 100.36, (55, 59, 62), 1.6, .6); c.n('tpt_stac', 101.16, (69, 73, 76), .25, .7); c.drum('timp', 101.16, -4, midi=45, vel=.9); [c.n('tpt_stac', 101.9 + i * .163, (69, 69, 69, 74)[i], .15, .5) for i in range(4)]
+    quirky(c, 89.2, 96.2, .255, .5, 0); q = .163; motor(c, 96.4, 104.2, lambda t: 38 if t < 97.9 else 43 if t < 101.1 else 45, .42, .75, q, hi=True); [c.war(96.4 + i * q * 4, .35 + .03 * i, i, (-.4, .4)[i % 2]) for i in range(12)]; theme(c, 50, (97.2, 97.6, 98., 98.4, 98.9), 99.25, .55, (0, 5, 7, 16, 14)); c.drum('timp', 99.31, -4, midi=43, vel=.9); c.drum('crash', 99.31, -18); c.n('hrn_sus', 99.31, (55, 59, 62), 1.6, .6); c.n('tpt_stac', 101.16, (69, 73, 76), .25, .7); c.drum('timp', 101.16, -4, midi=45, vel=.9); [c.n('tpt_stac', 101.9 + i * .163, (69, 69, 69, 74)[i], .15, .5) for i in range(4)]
     quirky(c, 104.45, 107.2, .24, .55, 0); c.n('xylo', 104.45, (86, 90, 93), .3, .5)
 @cue(107.42, 132.0, -25.5, verb=.36, drums=3, stops=[(121.0, 121.28, .25)])
 def m08(c):
@@ -129,7 +129,7 @@ def m24(c):
 def m25(c):
     a, b = 324.0, 335.35; q = .25; k = 0
     while a + k * q < b: c.sp('vc_sus', a + k * q, (47, 47, 54, 47, 47, 52, 47, 54)[k % 8] - (4 if 330.1 < a + k * q < 333 else 0), .34 + .012 * k); k % 4 == 0 and c.n('piano', a + k * q, 35 + 12, .8, .36); k += 1
-    for t, m in ((326.41, (59, 66)), (327.51, (62, 67)), (328.98, (64, 69)), (330.25, (55, 62, 67, 71)), (333.35, (61, 66))): c.n('piano', t, m, 1.6, .6); c.drum('timp', t, -9, midi=47 if len(m) < 4 else 43, vel=.7); c.n('hrn_sus', t, m[0], 1.2, .45, att=.05)
+    for t, m in ((326.01, (59, 66)), (327.06, (62, 67)), (328.98, (64, 69)), (330.25, (55, 62, 67, 71)), (333.35, (61, 66))): c.n('piano', t, m, 1.6, .6); c.drum('timp', t, -9, midi=47 if len(m) < 4 else 43, vel=.7); c.n('hrn_sus', t, m[0], 1.2, .45, att=.05)
     c.swell(335.43, 1.8, -10); T = 335.43; tutti(c, T, 35, .9, .8, 3); wash(c, T + .9, 2.2, 43, (62, 66, 71), .42, .2); T = 338.66; c.n('piano', T, (30 + 12, 42 + 12, 61, 66), 2.4, .7); wash(c, T, 1.7, 42, (58, 61, 66, 73), .55, .05); c.drum('timp', T, -7, midi=42, vel=.8)
 @cue(340.25, 349.05, -30, verb=.48, secs=3.2)
 def m26(c): c.n('vln_sus', 340.4, 83, 8., .14, att=2.); c.n('cb_sus', 340.4, 47 - 12, 3.6, .3, att=1.); c.n('piano', 340.5, (47, 54), 2.6, .34); c.n('piano', 342.2, 74, 1.8, .32); [c.n('glock', 344.05 + i * .32, (81, 86, 90)[i], 1.2, .4) for i in range(3)]; c.n('glock', 345.55, 88, 1.4, .34); c.n('harp', 345.5, (45, 57, 61), 1.8, .34); c.n('glock', 347.3, 83, 1.6, .32); c.n('piano', 347.3, (43, 55), 1.8, .32); c.n('piano', 348.2, 71, 1.6, .28)
@@ -142,7 +142,7 @@ def m28(c):
     a, b = 364.95, 368.3; q = (b - a) / 26; motor(c, a, b, 38, .6, 1., q); wars(c, a, 26, q, .4, 1.); theme(c, 50, [a + q * k for k in (4, 6, 8, 14, 18)], b, 1., TH, ('tpt', 'hrn', 'tbn', 'xyl')); c.swell(b, 1.8, -5)
 @cue(368.58, 375.95, -29.5, verb=.46, secs=3.2, stops=[(375.6, 375.93, .25)])
 def m29(c): c.n('vln_sus', 368.8, 81, 3.3, .24, att=1.); c.n('piano', 369.0, 74, 2., .34); c.n('piano', 370.2, 73, 2., .32); c.n('fl_sus', 370.9, 86, 1.6, .28, att=.4); wash(c, 372.1, 3.6, 38, (57, 62, 64), .34, 1.2); c.n('piano', 372.4, (50, 57), 2.4, .32); c.n('piano', 374.4, 69, 1.6, .34); c.n('vln_trem', 373.6, (81, 86), 2.2, .22, att=1.4)
-@cue(375.93, 390.2, -18, verb=.38, secs=2.6, drums=1, stops=[(387.9, 388.6, .6)])
+@cue(375.93, 390.2, -16.5, verb=.38, secs=2.6, drums=1, stops=[(387.9, 388.6, .6)])
 def m30(c):                                                                                 # the hug
     T = 375.95; b_ = .95; c.drum('gong', T, -10, k=3, secs=4.); c.drum('timp', T, -5, midi=38, vel=1.); c.drum('crash', T, -13); gliss(c, T - .02, DMAJ, .045, .7, 2.); lull(c, T, b_, (1, 2), ('vln_sus', 'tpt_sus', 'fl_sus', 'glock'), .72, 'full', .66); c.n('vln_sus', T, (90, 86), 2.8, .4, att=.1); lull(c, T + 6 * b_, .92, (3,), ('vln_sus', 'harp', 'glock'), .5, ('str', 'harp'), .42); lull(c, T + 6 * b_ + 2.76, 1.0, (4,), ('piano',), .40, ('harp',), .28, last=3.4); c.n('vla_sus', T + 8.5, (62, 66), 3., .24, att=.6)
 @cue(390.25, 393.66, -34, verb=.6, secs=4.)
@@ -170,7 +170,7 @@ def m37(c):
     [c.n('glock', 464.1 + i * .5, 86 if i % 2 == 0 else 81, .6, .36) for i in range(4)]; quirky(c, 466.3, 470.2, .245, .45); c.n('cl_stac', 471.3, 81, .3, .5); c.n('xylo', 471.3, 93, .3, .4); [lull(c, t, b_, (k,), ('glock', 'harp'), .44, 'harp') for k, t, b_ in ((1, 472.25, .47), (2, 473.7, .39), (3, 474.9, .27))]; lull(c, 475.75, 1., (4,), ('glock', 'harp'), .42, 'harp', last=3.2); c.n('vla_sus', 475.75, (62, 66), 3., .3, att=.4); [c.n('bsn_stac', 476.5 + i * .4, 57 - 2 * i - (i > 2), .3, .40 - .04 * i) for i in range(5)]
 @cue(479.0, END, -20.5, verb=.42, secs=3., drums=1, ring=.1)
 def m38(c):                                                                                 # and now all of it
-    T = 479.2; b_ = .605; c.n('cb_sus', T, 38, 1.8, .5, att=.4); t = lull(c, T, b_, (1, 2), ('hrn_sus', 'harp', 'vla_sus'), .56, ('harp', 'str'), .48); t = lull(c, t, b_, (3, 4), ('vln_sus', 'hrn_sus', 'glock'), .60, ('harp', 'str'), .52); t = lull(c, t, b_, (5, 6), ('vln_sus', 'fl_sus', 'glock', 'tpt_sus'), .66, 'full', .56); c.swell(t, 1.4, -16); t = lull(c, t, b_ * 1.04, (7,), ('vln_sus', 'fl_sus', 'glock'), .6, 'full', .54); lull(c, t, b_, (8,), ('vln_sus', 'harp', 'glock'), .5, ('str', 'harp'), .46, last=END - t + 1.); gliss(c, t + .3, DMAJ, .11, .42, 2.)
+    T = 479.2; b_ = .605; c.n('cb_sus', T, 38, 1.8, .5, att=.4); t = lull(c, T, b_, (1, 2), ('vc_sus', 'vla_sus', 'harp'), .60, ('harp', 'str'), .48); t = lull(c, t, b_, (3, 4), ('vln_sus', 'vla_sus', 'glock'), .60, ('harp', 'str'), .52); t = lull(c, t, b_, (5, 6), ('vln_sus', 'fl_sus', 'glock', 'tpt_sus'), .66, 'full', .56); c.swell(t, 1.4, -16); t = lull(c, t, b_ * 1.04, (7,), ('vln_sus', 'fl_sus', 'glock'), .6, 'full', .54); lull(c, t, b_, (8,), ('vln_sus', 'harp', 'glock'), .5, ('str', 'harp'), .46, last=END - t + 1.); gliss(c, t + .3, DMAJ, .11, .42, 2.)
 def main_():
     os.makedirs(OUT + 'cues', exist_ok=True); src = open(__file__).read(); want = sys.argv[1:]; head = hashlib.md5(src[:src.index('# ------------------------------')].encode()).hexdigest()[:6]
     for nm, a, b, lv, kw, f in Q8:
