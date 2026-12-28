@@ -50,8 +50,8 @@ class Clip:
         o = {a: np.array(q) for a, q in zip(nm, off)}; sc = (np.linalg.norm(J0['shiL'] - J0['thiL']) + np.linalg.norm(J0['footL'] - J0['shiL'])) / (np.linalg.norm(o['LeftLeg']) + np.linalg.norm(o['LeftFoot'])); Q = np.zeros((n_, 19, 4)); nx = dict(armL='foreL', foreL='handL', thiL='shiL', shiL='footL', armR='foreR', foreR='handR', thiR='shiR', shiR='footR')
         for b in BN: m = MAP[b]; A = a2b(J0[nx[b]] - J0[b], o[MAP[nx[b]]]) if b in nx else a2b(J0['handL' if b[-1] == 'L' else 'handR'] - J0['foreL' if b[-1] == 'L' else 'foreR'], o['LeftHand' if b[-1] == 'L' else 'RightHand']) if b[:4] == 'hand' else np.array([1., 0, 0, 0]); Q[:, BI[b]] = qmul(G[m], np.tile(A, (n_, 1)))
         s.q = Q.astype(F); s.root = (root * sc).astype(F); X = np.array([fk(s.q[i], s.root[i])[0][[BI['footL'], BI['footR']], 1].min() for i in range(0, n_, 3)]); s.root[:, 1] -= np.percentile(X, 12) - .085; s.root[:, [0, 2]] -= s.root[0, [0, 2]]; s.dur = n_ * s.dt; np.savez(fn, q=s.q, r=s.root, dt=s.dt)
-    def at(s, t, mirror=0):
-        x = cl(t / s.dt, 0, len(s.q) - 1.001); i = int(x); k = x - i; q = nl(s.q[i], s.q[i + 1], k); r = s.root[i] * (1 - k) + s.root[i + 1] * k
+    def at(s, t, mirror=0):                                                                    # picture 0 of every recording is the actor with his arms out: never show it
+        x = cl(t / s.dt, 1., len(s.q) - 1.001); i = int(x); k = x - i; q = nl(s.q[i], s.q[i + 1], k); r = s.root[i] * (1 - k) + s.root[i + 1] * k
         if mirror: q = q[MI] * np.array([1, 1, -1, -1]); r = r * np.array([-1, 1, 1])
         return q, r.astype(float)
     def yaw(s, t): f = qm(s.at(t)[0][None, 0])[0][:, 2]; return atan2(f[0], f[2])
