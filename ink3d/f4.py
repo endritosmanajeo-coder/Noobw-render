@@ -9,14 +9,14 @@ def blurov(V, k): k > .02 and V.a.__setitem__(slice(None), cv2.resize(cv2.Gaussi
 def shut(V, g, col=(255, 236, 170), a=1.):                                                    # the big one closes its eyes
     for s_ in (-1, 1):
         P_ = [V.pt(g.bone('head', (s_ * (.024 + .050 * u), .134 - .017 * sin(pi * u) - .016 * u, .117 - .016 * u))) for u in np.linspace(0, 1, 9)]
-        if min(p[2] for p in P_) > .3: w_ = V.f / np.mean([p[2] for p in P_]) * g.size * .0058; V.c.drawPath(poly([(p[0], p[1]) for p in P_], False), T2.stk(col, w_, a, False)); [V.c.drawPath(poly([V.pt(g.bone('head', (s_ * x, y, .110)))[:2] for x, y in ((x0, y0), (x0 + .010, y0 - .013))], False), T2.stk(col, w_ * .8, a, False)) for x0, y0 in ((.074, .118), (.062, .1125), (.050, .1105))]
+        if min(p[2] for p in P_) > .3: w_ = V.f / np.mean([p[2] for p in P_]) * g.size * .0044; V.c.drawPath(poly([(p[0], p[1]) for p in P_], False), T2.stk(col, w_, a, False)); [V.c.drawPath(poly([V.pt(g.bone('head', (s_ * x, y, .110)))[:2] for x, y in ((x0, y0), (x0 + .009, y0 - .010))], False), T2.stk(col, w_ * .8, a, False)) for x0, y0 in ((.074, .118), (.062, .1125), (.050, .1105))]
 def bigface(w, P_, yaw=MOON + pi, pitch=.9, off=(0, .06, .112), who_='giant2', arms=None, tilt=0.):  # the big one bends down until this point of its face is at P_
     g = w.who(who_); q, r = rest(); q, _ = place(q, r, (0, 0, 0), yaw); X_ = (cos(yaw), 0, -sin(yaw)); Z_ = (sin(yaw), 0, cos(yaw)); q = bend(q, spine=(X_, .34 * pitch), chest=(X_, .26 * pitch), neck=(X_, .24 * pitch), head=(X_, .16 * pitch)); q = bend(q, head=(Z_, tilt)) if tilt else q; g.set(q, np.zeros(3)); m = g.bone('head', off); r0 = np.array(P_, float) - m
     if arms: q = grab(q, r0, 'L', arms[0], g.size, (0, -1, 0)); q = grab(q, r0, 'R', arms[1], g.size, (0, -1, 0))
     g.set(q, r0); return g
 def ribbon(p0, t, wd, eye, L_=1.5, n=60, seed=0, w_=.0125, col=(246, 240, 230)):
     s = np.linspace(0, 1, n); wd = np.array(wd, float); sd = nrm(np.cross(wd, (0, 1, 0)) + 1e-6); P_ = np.array(p0, float)[None] + wd[None] * (s * L_ * min(1, .25 + t * 1.2))[:, None] + sd[None] * (.10 * s * np.sin(s * 4.5 - t * 6 + seed))[:, None] + np.array([0, 1., 0])[None] * (.09 * s * np.sin(s * 4 - t * 5 + seed * 2 + 1))[:, None]; return (strips(P_[None], np.full((1, n), w_), eye), {14: col}, 1., 1)
-SD = np.cross((0, 1, 0), MD); BR = (142, 72, 44)
+SD = np.cross((0, 1, 0), MD); BR = (164, 84, 50)
 # ---------- the key turns both ways
 @shot('n01')
 def n1(w, t, d):
