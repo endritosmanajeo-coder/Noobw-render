@@ -31,6 +31,7 @@ M_ = [(C['s1'], 'BED MONSTER', 3, .2), (C['s2'] + 1.12, 'BIGGEST MONSTER', 3, .0
 def meter(c, t):
     if t < M_[0][0]:
         word(c, 'WHEN MOM MEETS', 540, 186, 104, WH, 0, 1, .18); word(c, 'THE BIGGEST MONSTER', 540, 300, 98, YE, 0, 1 + .02 * math.sin(t * 5), .17); return
+    if C['s8'] <= t + 1e-3 < C['s8c'] - 1e-3: return                                         # his eyes are up there while he cleans up
     if t >= L['17'] - .06: return                                                            # now everybody looks at her hair
     low = C['s2'] <= t + 1e-3 < C['s4'] - 1e-3; c.save(); c.translate(0, 640 if low else 0)                    # while he looks into the room his eyes need the place at the top
     i = max(j for j, q in enumerate(M_) if q[0] <= t); t0, who, v, slow = M_[i]; pv = M_[i - 1][2] if i and M_[i - 1][1] == who else v; u = ease((t - t0) / slow); val = pv + (v - pv) * u; b = math.exp(-(t - t0) / .10) if pv != v or not i or who != M_[i - 1][1] else 0.; big = val > 100; sh = 4 * math.sin(t * 70) * (1 if val > 95 and t - t0 < .8 else 0)
@@ -48,8 +49,17 @@ def draw(img, t):
             f = font(z).measureText(w_); z = z * min(1, 910 / f); q = back((t - t0 + .03) / .10); q = 1. if t0 <= 0 else q; word(c, w_, x + shk * math.sin(t * 80), y, z, col, 0, .70 + .30 * q)
     return a[:, :, :3]
 HITS = [(0., .03), (C['s2'] + 1.04, .05), (C['s3'], .04), (C['s4'] + .14, .05), (w0('05', 5) - .08, .025), (C['s8'] + .56, .025), (C['s8b'] + .36, .02), (L['12'], .045)]; yy, xx = np.mgrid[0:H, 0:W]; VIG = (1 - .16 * np.clip(((xx - 540) / 540) ** 2 * .6 + ((yy - 960) / 960) ** 2 * .5, 0, 1.3)); VIG = cv2.merge([(VIG * 255).astype(np.uint8)] * 3)
+def clean(im, n):
+    """a small black slip of the ink line on Mom's sleeve (scene 9): painted over. Only small dark spots with pink all round them"""
+    if not C['s9'] * 24 - 1 <= n < C['s10'] * 24: return im
+    h, w = im.shape[:2]; x0, x1, y0, y1 = int(.425 * w), int(.66 * w), int(.52 * h), int(.70 * h); r = im[y0:y1, x0:x1]; m = (r.max(2) < 92).astype(np.uint8); pk = ((r[:, :, 2] > 120) & (r[:, :, 2].astype(int) - r[:, :, 1] > 35) & (r[:, :, 0].astype(int) - r[:, :, 1] > 5)).astype(np.uint8); k, lb, st_, _ = cv2.connectedComponentsWithStats(m, connectivity=8); q = np.zeros_like(m)
+    for i in range(1, k):
+        if 4 <= st_[i][4] <= 420 and max(st_[i][2], st_[i][3]) < 60:
+            c_ = (lb == i).astype(np.uint8); ring = cv2.dilate(c_, np.ones((9, 9), np.uint8)) - cv2.dilate(c_, np.ones((3, 3), np.uint8)); q[lb == i] = 255 if pk[ring > 0].mean() > .86 else 0
+    if q.any(): q = cv2.dilate(q, np.ones((7, 7), np.uint8)); im = im.copy(); im[y0:y1, x0:x1] = cv2.inpaint(r, q, 5, cv2.INPAINT_TELEA)
+    return im
 def picture(n, src=None):
-    t = n / 24.; im = cv2.imread(src or f'{P}/out/fr/g_{n:04d}.jpg'); u = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.32, cv2.GaussianBlur(u, (0, 0), 1.4), -.32, 0); z = 1 + sum(g * math.exp(-(t - t0) / .13) for t0, g in HITS if t >= t0)
+    t = n / 24.; im = clean(cv2.imread(src or f'{P}/out/fr/g_{n:04d}.jpg'), n); u = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.32, cv2.GaussianBlur(u, (0, 0), 1.4), -.32, 0); z = 1 + sum(g * math.exp(-(t - t0) / .13) for t0, g in HITS if t >= t0)
     if z > 1.002: u = cv2.warpAffine(u, np.float32([[z, 0, 540 * (1 - z)], [0, z, 900 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     u = cv2.multiply(u, VIG, scale=1 / 255.); return draw(cv2.cvtColor(u, cv2.COLOR_BGR2RGB), t + .004)
 if __name__ == '__main__':

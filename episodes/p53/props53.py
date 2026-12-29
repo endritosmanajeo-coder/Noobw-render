@@ -41,8 +41,9 @@ class Glow:
             o = light('AREA', (0, 0, -9000), 0, c, z, name=nm); o.visible_camera = False; o.light_linking.receiver_collection = s.c; o.light_linking.blocker_collection = s.c; s.L.append((o, Vector(p), e, z))
     def set(s, M, key=1., fill=1., rim=1., side=1):
         k = M.kk; r = M.r.location; t = r + Vector((0, 0, 16)) * k
-        for (o, p, e, z), q in zip(s.L, (key, fill, rim)): o.location = r + Vector((p.x * side, p.y, p.z)) * k; o.rotation_euler = (t - o.location).to_track_quat('-Z', 'Y').to_euler(); o.data.energy = e * k * k * q; o.data.size = z * k
-    def off(s): [setattr(o.data, 'energy', 0) for o, *_ in s.L]
+        for (o, p, e, z), q in zip(s.L, (key, fill, rim)): o.location = r + Vector((p.x * side, p.y, p.z)) * k; o.rotation_euler = (t - o.location).to_track_quat('-Z', 'Y').to_euler(); o.data.energy = e * k * k * q; o.data.size = z * k; o.hide_render = False
+    def off(s): [(setattr(o.data, 'energy', 0), setattr(o, 'hide_render', True)) for o, *_ in s.L]
+    def link(s, on): [setattr(o.light_linking, 'blocker_collection', s.c if on else None) for o, *_ in s.L]          # on = only the giant throws shadows in this light: prettier, but twice as slow
 GLK = Glow([o_ for o_ in K.all if o_.type != 'EMPTY'] + HL.all + HRt.all + AL.all + AR.all, 'gk'); GLG = Glow([o_ for o_ in G.all if o_.type != 'EMPTY'] + HM_.all + AM.all, 'gg')
 def HMx(w, f, p, k):
     """a hand: wrist at w, fingers point along f, the inside looks along p"""
@@ -72,12 +73,12 @@ class Bits:
     def park(s): [setattr(o, 'location', (0, -9000, 0)) for o, *_ in s.o]
 LEAF = Bits('leaf', 70, ('#6fbf4a', '#3d8f4c', '#e08a2e', '#d8b13a'), (.16, .28), 3); PAPR = Bits('paper', 34, ('#fff6e0', '#ffe28a', '#bfe3ff', '#ffc4d8'), (.34, .46), 4)
 class Birds:
-    def __init__(s, n=22, seed=2):
-        s.n = n; s.q = np.random.default_rng(seed).random((n, 6)); me = D.meshes.new('birds'); me.from_pydata([(0, 0, 0)] * (6 * n), [], [t for i in range(n) for t in ((6 * i, 6 * i + 1, 6 * i + 2), (6 * i, 6 * i + 3, 6 * i + 1), (6 * i + 4, 6 * i, 6 * i + 5))]); me.materials.append(mat('#f3f6ff', .6, emit=.35)); s.o = D.objects.new('birds', me); bpy.context.scene.collection.objects.link(s.o); s.o.location = (0, -9000, 0)
-    def set(s, t, c, k=1.0, sp=1.0):
+    def __init__(s, n=46, seed=2):
+        s.n = n; s.q = np.random.default_rng(seed).random((n, 6)); me = D.meshes.new('birds'); me.from_pydata([(0, 0, 0)] * (6 * n), [], [t for i in range(n) for t in ((6 * i, 6 * i + 1, 6 * i + 2), (6 * i, 6 * i + 3, 6 * i + 1), (6 * i + 4, 6 * i, 6 * i + 5))]); me.materials.append(mat('#ffffff', .6, emit=.8)); s.o = D.objects.new('birds', me); bpy.context.scene.collection.objects.link(s.o); s.o.location = (0, -9000, 0)
+    def set(s, t, c, k=1.0, sp=1.0, size=.55):
         """t = seconds since they flew up from the point c"""
         V = []
-        for q in s.q: a = q[0] * 2 * PI; r = (4 + 16 * q[1] + 26 * sp * t * (.6 + .8 * q[2])) * k; p = Vector((r * math.cos(a), r * math.sin(a) * .5, (6 * q[3] + (22 * t - 3 * t * t) * (.5 + .9 * q[4])) * k)); fl = .9 * math.sin(t * 26 + q[5] * 6); d = Vector((math.cos(a), .5 * math.sin(a), .35)).normalized(); sd = d.cross(Vector((0, 0, 1))).normalized(); w = 2.0 * k; up = Vector((0, 0, 1)); V += [p, p + d * .9 * w, p + sd * w + up * fl * w, p - sd * w + up * fl * w, p - d * .8 * w + sd * .3 * w, p - d * .8 * w - sd * .3 * w]
+        for q in s.q: a = q[0] * 2 * PI; r = (4 + 16 * q[1] + 26 * sp * t * (.6 + .8 * q[2])) * k; p = Vector((r * math.cos(a), r * math.sin(a) * .5, (6 * q[3] + (22 * t - 3 * t * t) * (.5 + .9 * q[4])) * k)); fl = .9 * math.sin(t * 26 + q[5] * 6); d = Vector((math.cos(a), .5 * math.sin(a), .35)).normalized(); sd = d.cross(Vector((0, 0, 1))).normalized(); w = 2.0 * k * size; up = Vector((0, 0, 1)); V += [p, p + d * 1.3 * w, p + sd * 1.5 * w + up * fl * w + d * .2 * w, p - sd * 1.5 * w + up * fl * w + d * .2 * w, p - d * 1.1 * w + sd * .35 * w, p - d * 1.1 * w - sd * .35 * w]
         s.o.location = c; s.o.data.vertices.foreach_set('co', np.array([v[:] for v in V], np.float32).ravel()); s.o.data.update()
     def park(s): s.o.location = (0, -9000, 0)
 BIRD = Birds()
@@ -85,4 +86,5 @@ BIRD = Birds()
 MUG = empty('mug', (0, -9000, 0)); _cm = mat('#fff3df', .35); loft('mg', [(0, .30, .30, 0), (.06, .34, .34, 0), (.62, .36, .36, 0), (.70, .37, .37, 0)], _cm, MUG, n=30, e=2.0, ink=.016, close=(True, False)); obj('mgc', cyl_mesh(.325, .02, 30, 0), (0, 0, .58), (0, 0, 0), MUG, mat('#4a2413', .15)); _tp = [(.34 + .24 * math.sin(a), 0, .36 - .20 * math.cos(a)) for a in np.linspace(.25, PI - .25, 12)]; TF.tube('mgh', _tp, .055, _cm, MUG, ink=.012)
 _hp = [(.0, .16), (.10, .24), (.19, .20), (.21, .10), (.13, -.02), (0, -.15), (-.13, -.02), (-.21, .10), (-.19, .20), (-.10, .24)]; _ht = TF.plate('mgp', _hp, 0, mat('#e5383b', .5), MUG, ink=0, th=.02); _ht.location = (0, -.365, .33)
 STM = [loft('steam', [(z_, .05 + .05 * math.sin(z_ * 3), .05 + .05 * math.sin(z_ * 3), .10 * math.sin(z_ * 7 + i)) for z_ in np.linspace(0, .9, 14)], mat('#ffffff', .9, alpha=.28), MUG, loc=(.12 * (i * 2 - 1), 0, .66), n=10, e=2, ink=0) for i in (0, 1)]
-def park53(): K.park(); G.park(); [h.park() for h in (HL, HRt, HM_)]; [a.park() for a in (AL, AR, AM)]; GLK.off(); GLG.off(); LEAF.park(); PAPR.park(); BIRD.park(); MUG.location = (0, -9000, 0); MOON.location = (0, -9000, 0); MOONL.data.energy = 0; town(False); house(False); room(True); STARS.hide_render = True; CEIL.location = (0, 7.4, 10.5); CEIL.rotation_euler = (0, 0, 0); HR_.location = (0, -1, 10.95); HR_.rotation_euler = (0, 0, 0)
+def slink(on): GLK.link(on); GLG.link(on)
+def park53(): slink(False); K.park(); G.park(); [h.park() for h in (HL, HRt, HM_)]; [a.park() for a in (AL, AR, AM)]; GLK.off(); GLG.off(); LEAF.park(); PAPR.park(); BIRD.park(); MUG.location = (0, -9000, 0); MOON.location = (0, -9000, 0); MOONL.data.energy = 0; town(False); house(False); room(True); STARS.hide_render = True; CEIL.location = (0, 7.4, 10.5); CEIL.rotation_euler = (0, 0, 0); HR_.location = (0, -1, 10.95); HR_.rotation_euler = (0, 0, 0)

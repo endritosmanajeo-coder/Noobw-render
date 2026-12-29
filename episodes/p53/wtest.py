@@ -1,0 +1,1 @@
+import sys; sys.argv = ['shots.py', 'none']; exec(open('/home/claude/p53/head53.py').read()); print('rooms', len(ROOM), 'town', len(TWO), 'gone', len(GONE), [ (k, h.get('e') is not None) for k, h in list(TWN['house'].items())[:5]])
