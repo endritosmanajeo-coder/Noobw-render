@@ -17,16 +17,17 @@ CAP = [('04', 0, 'HUH?', 130), ('09', 0, 'THERE.', 130), ('09', 1, "NOW YOU'RE C
 CAP = [(L[k] + VJ[k]['words'][i]['start'], k, s, z) for k, i, s, z in CAP]; CAP.append((C['s10'] - .42, 'mw', 'MWAAAH!', 230)); CAP.sort(key=lambda q: q[0]); CAP = [(t, min(CAP[j + 1][0] - .03 if j + 1 < len(CAP) else 99, (L[k] + VJ[k]['len'] + .22) if k in L else C['s10'] + .10, *[c for c in C.values() if c > max(t, 0) + .12 and k != 'mw'][:1] or [END]), k, s, z) for j, (t, k, s, z) in enumerate(CAP)]
 NUMS = [(L[f'n{n}'], str(n), GR if n > 6 else YE if n > 1 else (255, 96, 84), 300 + 16 * (10 - n)) for n in range(10, 0, -1)]
 w0 = lambda k, i: L[k] + VJ[k]['words'][i]['start']
-M_ = [(Z - .18, 'MONSTER', 100, 0), (Z + .42, 'MONSTER', 0, 0), (C['s7'], 'MONSTER', 3, 1), (C['s7'] + .44, 'MONSTER', 100, 1), (C['s8'] + .14, 'HIS MOM', 9999, 1), (C['s10'], 'MONSTER', 1000, 1), (C['s12'], 'MONSTER', 1, 0)]
+M_ = [(Z - .18, 'MONSTER', 100, 0), (Z + .42, 'MONSTER', 0, 0), (C['s7'], 'MONSTER', 3, 1), (C['s7'] + .44, 'MONSTER', 100, 1), (C['s8'] + .14, 'HIS MOM', 9999, 1), (C['s10'], 'MONSTER', 1000, 1), (C['s12'], 'MONSTER ', 1, 0)]
 def meter(c, t):
+    if C['s6'] - 1e-3 <= t < C['s7'] - 1e-3: return                                    # his eyes need the place
     if t < M_[0][0]:
         word(c, 'MONSTERS ONLY COME OUT', 540, 200, 78, WH, 0, 1, .18); word(c, 'AT MIDNIGHT', 540, 306, 124, YE, 0, 1 + .02 * math.sin(t * 5), .17); return
     i = max(j for j, q in enumerate(M_) if q[0] <= t); t0, who, v, cu = M_[i]; pv = M_[i - 1][2] if i and M_[i - 1][1] == who else v; u = ease((t - t0) / .22); val = pv + (v - pv) * u; b = math.exp(-(t - t0) / .10) if i else 0.; sh = 5 * math.sin(t * 70) if val > 95 else 0; big = val > 100
     word(c, 'CUTE LEVEL' if cu else 'SCARY LEVEL', 540 + sh * .4, 196, 62, WH, 0, 1, .19); x0, x1, y0, y1 = 170, 910, 246, 322; full = min(1., val / 100.); col = (255, 120, 180) if cu else (255, 70, 60) if val > 80 else (255, 160, 50) if val > 40 else (120, 220, 110); R = lambda a, b_, q, w_: skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(a - w_ + sh, y0 - w_, b_ + w_ + sh, y1 + w_), q, q)
     c.save(); c.translate(540, 284); c.scale(1 + .05 * b, 1 + .10 * b); c.translate(-540, -284); c.drawRRect(R(x0, x1, 46, 9), paint((16, 10, 26))); c.drawRRect(R(x0, x1, 38, 0), paint((70, 58, 92)))
     if full > .015: c.save(); c.clipRRect(R(x0, x1, 38, 0), True); c.drawRect(skia.Rect.MakeLTRB(x0 + sh, y0, x0 + (x1 - x0) * full + sh, y1), paint(col)); c.drawRect(skia.Rect.MakeLTRB(x0 + sh, y0 + 6, x0 + (x1 - x0) * full + sh, y0 + 24), paint((255, 255, 255, 80))); c.restore()
-    word(c, f'{who}: {int(round(val))}%', 540 + sh, 284, 60 if not big else 66, YE if big else WH, 0, 1 + .10 * b, .20); c.restore()
-POPS = [(C['s7'] + .42, .40, 'POP!', 330, 620, 130, -10, YE), (C['s8'] + .12, .45, 'SLAM!', 262, 700, 140, -9, YE), (C['s3'] - .04, .42, 'BANG!', 300, 640, 150, -10, YE)]
+    word(c, f'{who.strip()}: {int(round(val))}%', 540 + sh, 284, 60 if not big else 66, YE if big else WH, 0, 1 + .10 * b, .20); c.restore()
+POPS = [(C['s7'] + .42, .40, 'POP!', 330, 620, 130, -10, YE), (C['s8'] + .12, .45, 'SLAM!', 262, 700, 140, -9, YE), (C['s3'] - .04, .42, 'BANG!', 800, 545, 128, 8, YE)]
 def draw(img, t):
     a = np.ascontiguousarray(np.dstack([img, np.full(img.shape[:2], 255, np.uint8)])); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a); c = s.getCanvas(); meter(c, t)
     for t0, d, w_, x, y, z, r, col in POPS:
@@ -42,7 +43,7 @@ def draw(img, t):
         if t0 - .03 <= t < t1:
             f = font(z).measureText(w_); z = z * min(1, 880 / f); q = back((t - t0 + .03) / .10); sh = 7 * math.sin(t * 80) if k in ('10', 'mw') else 0; word(c, w_, 540 + sh, YC.get(k, 1392), z, WHO[k], 0, .70 + .30 * q)
     return a[:, :, :3]
-YC = {'04': 1560, '13': 1470, 'mw': 1400, '14': 1560, '10': 1500}
+YC = {'04': 1560, '13': 1470, 'mw': 1400, '14': 1650, '10': 1500}
 HITS = [(L[f'n{n}'], .010 + .003 * (10 - n)) for n in range(1, 11)] + [(Z - .14, .05), (Z + .22, .05), (C['s8'] + .14, .06), (C['s10'] - .04, .06), (C['s3'], .03)]; yy, xx = np.mgrid[0:H, 0:W]; VIG = (1 - .16 * np.clip(((xx - 540) / 540) ** 2 * .6 + ((yy - 960) / 960) ** 2 * .5, 0, 1.3)); VIG = cv2.merge([(VIG * 255).astype(np.uint8)] * 3)
 _ph = {}
 def photo(n, src):
@@ -51,12 +52,12 @@ def photo(n, src):
     if u is None: im = cv2.imread(src or f'{P}/out/fr/g_{n0:04d}.jpg'); h, w = im.shape[:2]; y0, y1 = int(h * .235), int(h * .235) + int(w * 1.02); u = _ph['u'] = cv2.resize(im[y0:y1], (900, int(900 * 1.02)), interpolation=cv2.INTER_LANCZOS4)
     bg = np.zeros((H, W, 3), np.uint8); bg[:] = (92, 40, 38); rr = np.random.default_rng(3)
     for i in range(90): x, y = int(rr.integers(0, W)), int((rr.integers(0, H) + t * 130 * rr.uniform(.4, 1.2)) % H); cv2.ellipse(bg, (x, y), (int(rr.integers(7, 15)), int(rr.integers(4, 9))), float(rr.integers(0, 180)) + t * 200, 0, 360, tuple(int(q) for q in RB[i % 6][::-1]), -1, cv2.LINE_AA)
-    pw, ph_ = 1000, 1290; card = np.full((ph_, pw, 3), 250, np.uint8); card[50:50 + u.shape[0], 50:950] = u; k = back((t - PH) / .16, 1.6); r = math.radians(-4 + 8 * (1 - k)); sc = 1.25 - .25 * k; c_, s_ = math.cos(r) * sc, math.sin(r) * sc; Mx = np.float32([[c_, -s_, 540 - c_ * pw / 2 + s_ * ph_ / 2], [s_, c_, 985 - s_ * pw / 2 - c_ * ph_ / 2]]); m = cv2.warpAffine(np.full((ph_, pw), 255, np.uint8), Mx, (W, H), flags=cv2.INTER_LINEAR); sd = cv2.GaussianBlur(cv2.warpAffine(np.full((ph_, pw), 255, np.uint8), Mx + np.float32([[0, 0, 16], [0, 0, 26]]), (W, H)), (0, 0), 16); bg = (bg * (1 - .5 * sd[:, :, None] / 255.)).astype(np.uint8); w_ = cv2.warpAffine(card, Mx, (W, H), flags=cv2.INTER_AREA); u2 = np.where(m[:, :, None] > 127, w_, bg); a = np.ascontiguousarray(np.dstack([cv2.cvtColor(u2, cv2.COLOR_BGR2RGB), np.full((H, W), 255, np.uint8)])); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a); c = s.getCanvas(); c.save(); c.translate(540, 985); c.rotate(-4 + 8 * (1 - k)); c.scale(sc, sc)
+    pw, ph_ = 1000, 1290; card = np.full((ph_, pw, 3), 250, np.uint8); card[50:50 + u.shape[0], 50:950] = u; k = back((t - PH) / .16, 1.6); r = math.radians(-4 + 8 * (1 - k)); sc = 1.14 - .24 * k; c_, s_ = math.cos(r) * sc, math.sin(r) * sc; Mx = np.float32([[c_, -s_, 540 - c_ * pw / 2 + s_ * ph_ / 2], [s_, c_, 985 - s_ * pw / 2 - c_ * ph_ / 2]]); m = cv2.warpAffine(np.full((ph_, pw), 255, np.uint8), Mx, (W, H), flags=cv2.INTER_LINEAR); sd = cv2.GaussianBlur(cv2.warpAffine(np.full((ph_, pw), 255, np.uint8), Mx + np.float32([[0, 0, 16], [0, 0, 26]]), (W, H)), (0, 0), 16); bg = (bg * (1 - .5 * sd[:, :, None] / 255.)).astype(np.uint8); w_ = cv2.warpAffine(card, Mx, (W, H), flags=cv2.INTER_AREA); u2 = np.where(m[:, :, None] > 127, w_, bg); a = np.ascontiguousarray(np.dstack([cv2.cvtColor(u2, cv2.COLOR_BGR2RGB), np.full((H, W), 255, np.uint8)])); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a); c = s.getCanvas(); c.save(); c.translate(540, 985); c.rotate(-4 + 8 * (1 - k)); c.scale(sc, sc)
     f = font(104); x = -f.measureText('HAPPY NEW YEAR') / 2; [(c.drawString(ch, x + f.measureText('HAPPY NEW YEAR'[:i]), 460, f, paint(RB[i % 6]))) for i, ch in enumerate('HAPPY NEW YEAR')]; f = font(150); c.drawString('2027', -f.measureText('2027') / 2, 600, f, paint((40, 30, 60))); c.restore(); fl = cl(1 - (t - PH) / .22); o = a[:, :, :3].astype(np.float32); return np.clip(o * (1 - fl) + 255 * fl, 0, 255).astype(np.uint8)
 def picture(n, src=None):
     t = n / 24.; 
     if PH <= t + 1e-3 < C['s12'] - .001: return photo(n, src)
-    im = cv2.imread(src or f'{P}/out/fr/g_{n:04d}.jpg'); u = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.32, cv2.GaussianBlur(u, (0, 0), 1.4), -.32, 0); z = 1 + sum(g * math.exp(-(t - t0) / .13) for t0, g in HITS if t >= t0)
+    im = cv2.imread(src or f'{P}/out/fr/g_{n:04d}.jpg'); u = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.32, cv2.GaussianBlur(u, (0, 0), 1.4), -.32, 0); z = 1 + sum(g * math.exp(-(t - t0) / .13) for t0, g in HITS if t >= t0) + (.95 * ease((t - C['s10'] + .27) / .26) ** 2 if C['s10'] - .27 < t < C['s10'] - 1e-3 else 0)
     if z > 1.002: u = cv2.warpAffine(u, np.float32([[z, 0, 540 * (1 - z)], [0, z, 900 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     u = cv2.multiply(u, VIG, scale=1 / 255.); return draw(cv2.cvtColor(u, cv2.COLOR_BGR2RGB), t + .004)
 if __name__ == '__main__':

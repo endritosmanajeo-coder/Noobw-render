@@ -37,12 +37,13 @@ exec(_s[_s.index("ENV = {}\n"):_s.index("def yaw_to")]); FACING = []; B0 = dict(
 def seg(t, a, b): return clamp((t - a) / max(1e-6, b - a))
 def eio(u): u = clamp(u); return u * u * (3 - 2 * u)
 def eout(u): u = clamp(u); return 1 - (1 - u) ** 3
-def shoot(p, look, lens, sh=0.0, roll=0.0, T=0.0, f=None, on=None): cam_set(cam, Vector(p), Vector(look), lens, roll=roll, shake=sh, t=T, fstop=f, focus=on)
+SHK = float(os.environ.get('SHK', 1))
+def shoot(p, look, lens, sh=0.0, roll=0.0, T=0.0, f=None, on=None): cam_set(cam, Vector(p), Vector(look), lens, roll=roll, shake=sh * SHK, t=T, fstop=f, focus=on)
 def tk(k, T, mx=.8, mw=1.0): return talk(k, T, mx, mw)
 def mood(k=1.0, lamp=None, moon=None): [setattr(o_.data, 'energy', e_ * (lamp if (lamp is not None and o_ is H['lamp']) else moon if (moon is not None and o_ is H['moon']) else k)) for o_, e_ in LMP]
 def door(deg): H['door'].rotation_euler = (0, 0, math.radians(deg)); H['hall'].data.energy = HALL_E * clamp(deg / 25)
 def park():
-    park51()
+    park51(); [setattr(o_, 'hide_render', False) for o_ in [GH.no] + list(GH.pe)]
     for ch in (N, MO, DA): ch.root.matrix_parent_inverse = Matrix(); ch.root.location = (0, -900, 0); ch.free(); hide_arms(ch, False)
     TM.root.matrix_parent_inverse = Matrix(); TM.park(); GH.park(); RG.off(); mood(); door(0); PHN.park(); PHN.e.parent = None; sash(0); BL.set([], T=0.0); spikes()
     for o in HANDS + [PLA, UE]: o.location = (0, -900, 0); o.visible_shadow = True
@@ -146,7 +147,7 @@ def s8(T, t, d):
 def s9(T, t, d):
     """the kiss comes nearer. And nearer"""
     k = t / d; f_ = k ** 2.2; sash(1); C = Vector((1.6, 1.9, 5.5)); big(T, (lerp(8.6, 3.2, f_), lerp(WY, 1.95, f_), lerp(5.3, 4.9, f_)), yaw_to(-1, -.02), pitch=-.10 * f_, roll=.10 * f_, S=2.42, lid=lerp(.1, .95, eio(seg(t, .15, .45))), gx=0, gy=0, eye=1.18, jaw=lerp(14, 3, f_), bend=.15, anc=[(17, 1.7, 5.2), (11.5, 1.95, 5.2)]); bpy.context.view_layer.update(); HT['gh'].on(GH.h.matrix_world @ GHAT)
-    FACEL.location = (2.2, WY - 2.5, WZ + 2.6); FACEL.rotation_euler = (Vector((7.5, WY, WZ)) - FACEL.location).to_track_quat('-Z', 'Y').to_euler(); FACEL.data.energy = 330; p = C + Vector((-1.6 - .4 * f_, 0, 0)); shoot(p, (8.4, WY, 5.5), lerp(33, 26, k), .02 + .03 * f_, roll=-.05 * f_, T=T); RG.set((6.5, WY, 6.0), p, key=300, rim=420, fill=190, side=1)
+    [setattr(o_, 'hide_render', True) for o_ in [GH.no] + list(GH.pe)]; FACEL.location = (2.2, WY - 2.5, WZ + 2.6); FACEL.rotation_euler = (Vector((7.5, WY, WZ)) - FACEL.location).to_track_quat('-Z', 'Y').to_euler(); FACEL.data.energy = 330; p = C + Vector((-1.6 - .4 * f_, 0, 0)); shoot(p, (8.4, WY, 5.5), lerp(33, 26, k), .02 + .03 * f_, roll=-.05 * f_, T=T); RG.set((6.5, WY, 6.0), p, key=300, rim=420, fill=190, side=1)
 def s10(T, t, d):
     """MOM! Not in front of the human!"""
     a = say('13', T); k = eio(t / d); tk_ = LN['13'] - CUT['s10']; lk = eio(seg(t, tk_ + .45, tk_ + .65)); bed(T, shake=.15); j = math.sin(T * 34); tmh(T, up=.90, dx=.16, tilt=8 + 2.5 * j * a, hy=lerp(-14, 22, lk), hp=4, jaw=7 + 20 * a, lid=lerp(-.35, .12, lk), eye=1.24, gx=lerp(-.7, .9, lk), gy=.05, tr=.3 * a); hat_tm(1.0, .42, kiss=True)
