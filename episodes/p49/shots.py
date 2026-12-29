@@ -36,7 +36,8 @@ exec(_s[_s.index("ENV = {}\n"):_s.index("def yaw_to")]); FACING = []; B0 = dict(
 def seg(t, a, b): return clamp((t - a) / max(1e-6, b - a))
 def eio(u): u = clamp(u); return u * u * (3 - 2 * u)
 def eout(u): u = clamp(u); return 1 - (1 - u) ** 3
-def shoot(p, look, lens, sh=0.0, roll=0.0, T=0.0, f=None, on=None): cam_set(cam, Vector(p), Vector(look), lens, roll=roll, shake=sh, t=T, fstop=f, focus=on)
+SHK = float(os.environ.get('SHK', 1))
+def shoot(p, look, lens, sh=0.0, roll=0.0, T=0.0, f=None, on=None): cam_set(cam, Vector(p), Vector(look), lens, roll=roll, shake=sh * SHK, t=T, fstop=f, focus=on)
 def tk(k, T, mx=.8, mw=1.0): return talk(k, T, mx, mw)
 def mood(k=1.0, lamp=None, moon=None): [setattr(o_.data, 'energy', e_ * (lamp if (lamp is not None and o_ is H['lamp']) else moon if (moon is not None and o_ is H['moon']) else k)) for o_, e_ in LMP]
 def door(deg): H['door'].rotation_euler = (0, 0, math.radians(deg)); H['hall'].data.energy = HALL_E * clamp(deg / 25)

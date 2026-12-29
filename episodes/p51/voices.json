@@ -1,0 +1,319 @@
+{
+"sr": 48000,
+"lines": {
+"n10": {
+"len": 0.87,
+"heard": "TEN!",
+"words": [
+{
+"word": "TEN...",
+"start": 0,
+"end": 0.82
+}
+]
+},
+"n9": {
+"len": 0.84,
+"heard": "NINE",
+"words": [
+{
+"word": "NINE...",
+"start": 0,
+"end": 0.79
+}
+]
+},
+"n8": {
+"len": 0.835,
+"heard": "It's...",
+"words": [
+{
+"word": "EIGHT...",
+"start": 0.025,
+"end": 1.68
+}
+]
+},
+"n7": {
+"len": 0.885,
+"heard": "seven",
+"words": [
+{
+"word": "SEVEN...",
+"start": 0,
+"end": 0.835
+}
+]
+},
+"n6": {
+"len": 0.39,
+"heard": "TICK!",
+"words": [
+{
+"word": "SIX!",
+"start": 0,
+"end": 0.34
+}
+]
+},
+"n5": {
+"len": 0.545,
+"heard": "Bye!",
+"words": [
+{
+"word": "FIVE!",
+"start": 0,
+"end": 0.495
+}
+]
+},
+"n4": {
+"len": 0.515,
+"heard": "For...",
+"words": [
+{
+"word": "FOUR!",
+"start": 0,
+"end": 0.84
+}
+]
+},
+"n3": {
+"len": 0.5,
+"heard": "Three!",
+"words": [
+{
+"word": "THREE!",
+"start": 0,
+"end": 0.45
+}
+]
+},
+"n2": {
+"len": 0.555,
+"heard": "TOO!",
+"words": [
+{
+"word": "TWO!",
+"start": 0.005,
+"end": 0.58
+}
+]
+},
+"n1": {
+"len": 0.65,
+"heard": "What?",
+"words": [
+{
+"word": "ONE!",
+"start": 0,
+"end": 0.6
+}
+]
+},
+"04": {
+"len": 0.29,
+"heard": "",
+"words": [
+{
+"word": "HUH?",
+"start": 0.0,
+"end": 0.29
+}
+]
+},
+"07": {
+"len": 1.2,
+"heard": "Happy New Year!",
+"words": [
+{
+"word": "HAPPY",
+"start": 0.005,
+"end": 0.28
+},
+{
+"word": "NEW",
+"start": 0.28,
+"end": 0.54
+},
+{
+"word": "YEAR!",
+"start": 0.54,
+"end": 1.15
+}
+]
+},
+"08": {
+"len": 1.605,
+"heard": "AAAAAAAAAA",
+"words": [
+{
+"word": "AAAAAH!",
+"start": 0,
+"end": 1.555
+}
+]
+},
+"09": {
+"len": 1.475,
+"heard": "There, now you're cute.",
+"words": [
+{
+"word": "THERE.",
+"start": 0.01,
+"end": 0.26
+},
+{
+"word": "NOW",
+"start": 0.7,
+"end": 0.84
+},
+{
+"word": "YOU'RE",
+"start": 0.84,
+"end": 1.1
+},
+{
+"word": "CUTE.",
+"start": 1.1,
+"end": 1.425
+}
+]
+},
+"10": {
+"len": 1.875,
+"heard": "WHERE IS MY BABY?!",
+"words": [
+{
+"word": "WHERE",
+"start": 0,
+"end": 0.26
+},
+{
+"word": "IS",
+"start": 0.26,
+"end": 0.48
+},
+{
+"word": "MY",
+"start": 0.48,
+"end": 0.74
+},
+{
+"word": "BABY?",
+"start": 0.74,
+"end": 2.0
+}
+]
+},
+"13": {
+"len": 3.14,
+"heard": "Boom! Not in front of the human!",
+"words": [
+{
+"word": "MOM!",
+"start": 0,
+"end": 0.44
+},
+{
+"word": "NOT",
+"start": 0.96,
+"end": 1.68
+},
+{
+"word": "IN",
+"start": 1.68,
+"end": 1.88
+},
+{
+"word": "FRONT",
+"start": 1.88,
+"end": 2.04
+},
+{
+"word": "OF",
+"start": 2.04,
+"end": 2.2
+},
+{
+"word": "THE",
+"start": 2.2,
+"end": 2.38
+},
+{
+"word": "HUMAN!",
+"start": 2.38,
+"end": 3.09
+}
+]
+},
+"14": {
+"len": 2.36,
+"heard": "Next year, I'm gonna be so scary!",
+"words": [
+{
+"word": "NEXT",
+"start": 0,
+"end": 0.32
+},
+{
+"word": "YEAR,",
+"start": 0.32,
+"end": 0.64
+},
+{
+"word": "I'M",
+"start": 0.9,
+"end": 1.02
+},
+{
+"word": "GONNA",
+"start": 1.02,
+"end": 1.1
+},
+{
+"word": "BE",
+"start": 1.1,
+"end": 1.24
+},
+{
+"word": "SO",
+"start": 1.24,
+"end": 1.58
+},
+{
+"word": "SCARY.",
+"start": 1.58,
+"end": 2.31
+}
+]
+},
+"15": {
+"len": 1.91,
+"heard": "Everybody smile!",
+"words": [
+{
+"word": "EVERYBODY",
+"start": 0,
+"end": 0.64
+},
+{
+"word": "SMILE!",
+"start": 0.64,
+"end": 1.86
+}
+]
+},
+"20": {
+"len": 1.725,
+"heard": "YEAH!",
+"words": [
+{
+"word": "RAAAH!",
+"start": 0.015,
+"end": 1.675
+}
+]
+}
+}
+}
