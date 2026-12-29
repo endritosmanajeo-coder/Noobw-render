@@ -1,0 +1,224 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 3.145,
+"heard": "Mom! There's a human under my bed!",
+"words": [
+{
+"word": "MOM!",
+"start": 0,
+"end": 0.54
+},
+{
+"word": "THERE'S",
+"start": 1.195,
+"end": 1.5
+},
+{
+"word": "A",
+"start": 1.5,
+"end": 1.58
+},
+{
+"word": "HUMAN",
+"start": 1.58,
+"end": 1.9
+},
+{
+"word": "UNDER",
+"start": 1.9,
+"end": 2.18
+},
+{
+"word": "MY",
+"start": 2.18,
+"end": 2.42
+},
+{
+"word": "BED!",
+"start": 2.42,
+"end": 3.095
+}
+]
+},
+"02": {
+"len": 1.4,
+"heard": "AGAIN!",
+"words": [
+{
+"word": "AGAIN?",
+"start": 0,
+"end": 1.35
+}
+]
+},
+"03": {
+"len": 2.85,
+"heard": "Sweetie, humans aren't real.",
+"words": [
+{
+"word": "SWEETIE...",
+"start": 0.005,
+"end": 1.06
+},
+{
+"word": "HUMANS",
+"start": 1.52,
+"end": 1.76
+},
+{
+"word": "AREN'T",
+"start": 1.76,
+"end": 2.24
+},
+{
+"word": "REAL.",
+"start": 2.24,
+"end": 2.8
+}
+]
+},
+"04": {
+"len": 2.93,
+"heard": "Humans aren't real. Humans aren't real.",
+"words": [
+{
+"word": "HUMANS",
+"start": 0,
+"end": 0.52
+},
+{
+"word": "AREN'T",
+"start": 0.52,
+"end": 0.94
+},
+{
+"word": "REAL.",
+"start": 0.94,
+"end": 1.22
+},
+{
+"word": "HUMANS",
+"start": 1.68,
+"end": 1.86
+},
+{
+"word": "AREN'T",
+"start": 1.86,
+"end": 2.76
+},
+{
+"word": "REAL.",
+"start": 2.76,
+"end": 2.88
+}
+]
+},
+"05": {
+"len": 0.38,
+"heard": "Boo!",
+"words": [
+{
+"word": "BOO!",
+"start": 0,
+"end": 0.33
+}
+]
+},
+"06": {
+"len": 1.66,
+"heard": "Oh, hi sweetie!",
+"words": [
+{
+"word": "OH!",
+"start": 0.005,
+"end": 0.3
+},
+{
+"word": "HI,",
+"start": 0.32,
+"end": 0.74
+},
+{
+"word": "SWEETIE!",
+"start": 0.74,
+"end": 1.61
+}
+]
+},
+"07": {
+"len": 1.2,
+"heard": "You can see him?",
+"words": [
+{
+"word": "YOU",
+"start": 0.005,
+"end": 0.18
+},
+{
+"word": "CAN",
+"start": 0.18,
+"end": 0.4
+},
+{
+"word": "SEE",
+"start": 0.4,
+"end": 0.82
+},
+{
+"word": "HIM?!",
+"start": 0.82,
+"end": 1.15
+}
+]
+},
+"08": {
+"len": 1.765,
+"heard": "Hello, have you seen my son?",
+"words": [
+{
+"word": "HELLO.",
+"start": 0.01,
+"end": 0.34
+},
+{
+"word": "HAVE",
+"start": 0.86,
+"end": 0.96
+},
+{
+"word": "YOU",
+"start": 0.96,
+"end": 1.08
+},
+{
+"word": "SEEN",
+"start": 1.08,
+"end": 1.24
+},
+{
+"word": "MY",
+"start": 1.24,
+"end": 1.42
+},
+{
+"word": "SON?",
+"start": 1.42,
+"end": 1.715
+}
+]
+},
+"09": {
+"len": 1.605,
+"heard": "Ahhhh!",
+"words": [
+{
+"word": "AAAAAH!",
+"start": 0,
+"end": 1.555
+}
+]
+}
+}
+}
