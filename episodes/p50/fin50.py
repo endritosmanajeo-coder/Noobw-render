@@ -13,7 +13,7 @@ def word(c, s, x, y, z, col, rot=0., k=1., ink=.17, a=255):
 WH, YE, RE, BL = (255, 255, 255), (255, 214, 60), (255, 96, 84), (140, 210, 255)
 CAP = [('a1', 0, 'IN THIS TOWN,', 116, WH), ('a1', 3, 'THIS MACHINE', 122, YE), ('a1', 5, 'GIVES YOU', 130, WH), ('a1', 7, "WHAT YOU'LL NEED", 104, WH), ('a2', 0, 'ON MONDAY,', 120, WH), ('a2', 2, 'IT GAVE ME', 118, WH), ('a2', 5, 'AN UMBRELLA.', 132, YE), ('a3', 0, 'ON TUESDAY,', 118, WH), ('a3', 2, 'A BAND-AID.', 142, YE), ('a4', 0, 'IT IS', 120, WH), ('a4', 2, 'NEVER WRONG.', 134, RE), ('a5', 0, 'SO EVERY NIGHT,', 108, WH), ('a5', 3, 'THE WHOLE TOWN', 108, WH), ('a5', 6, 'STANDS IN LINE.', 114, YE), ('b1', 0, 'BUT LAST NIGHT...', 104, WH), ('b1', 3, 'MOM GOT A', 118, WH), ('b1', 6, 'FLASHLIGHT.', 134, YE), ('b2', 0, 'DAD GOT A', 118, WH), ('b2', 3, 'FLASHLIGHT.', 134, YE), ('b3', 0, 'EVERYBODY GOT A', 104, WH), ('b3', 3, 'FLASHLIGHT.', 134, YE), ('b4', 0, 'AND ME?', 160, WH), ('b5', 0, 'I GOT...', 130, WH), ('b5', 2, 'SUNGLASSES.', 142, YE),
        ('c1', 0, 'THIS MORNING,', 116, WH), ('c1', 2, 'IT WAS', 116, WH), ('c1', 4, "EIGHT O'CLOCK.", 124, YE), ('c2', 0, 'AND IT WAS', 112, WH), ('c2', 3, 'STILL DARK.', 142, BL), ('c3', 0, 'SO THE WHOLE TOWN', 98, WH), ('c3', 4, 'POINTED THEIR', 110, WH), ('c3', 6, 'FLASHLIGHTS UP.', 114, YE), ('c4', 0, 'AND THE SKY', 116, WH), ('c4', 3, 'WAS...', 120, WH), ('c4', 4, 'BREATHING.', 156, RE), ('c5', 0, 'THE SUN', 122, WH), ('c5', 2, 'DID COME UP.', 124, YE), ('c6', 0, 'SOMETHING IS JUST', 98, WH), ('c6', 3, 'STANDING', 130, WH), ('c6', 4, 'IN FRONT OF IT.', 116, RE), ('d1', 0, 'OH!', 170, WH), ('d1', 1, "THAT'S WHY!", 146, YE), ('e1', 0, 'AND TONIGHT?', 122, WH), ('e2', 0, 'EVERYBODY GOT...', 104, WH), ('e2', 2, 'RUNNING SHOES.', 124, YE)]
-CAP = [(L[k]['words'][i][1], k, s, z, c) for k, i, s, z, c in CAP]; CAP = [(t, min(CAP[j + 1][0] if j + 1 < len(CAP) else END, le(k) + .16), k, s, z, c) for j, (t, k, s, z, c) in enumerate(CAP)]
+CAP = [(L[k]['words'][i][1], k, s, z, c) for k, i, s, z, c in CAP]; CAP = [(t, min(CAP[j + 1][0] if j + 1 < len(CAP) else END, le(k) + .16, *[q for q in CU if q > t + .12][:1]), k, s, z, c) for j, (t, k, s, z, c) in enumerate(CAP)]
 te = le('c6') + .12; tb = wd('a3', 3) + .03
 CHIP = [(CU[2], 'MONDAY', None), (CU[3], 'TUESDAY', None), (CU[4], 'EVERY NIGHT', None), (CU[6], 'LAST NIGHT', None), (CU[10], 'THIS MORNING, 8:00', None), (CU[17], 'TONIGHT', None)]; COL = {'MONDAY': (74, 163, 224), 'TUESDAY': (228, 87, 46), 'EVERY NIGHT': (96, 72, 170), 'LAST NIGHT': (96, 72, 170), 'THIS MORNING, 8:00': (235, 150, 40), 'TONIGHT': (200, 45, 45)}
 def label(c, t):
@@ -39,8 +39,18 @@ def light(im, t, rays):
         for _ in range(5): k_ = 1 + .055 * 2 ** _; q = .5 * q + .5 * cv2.warpAffine(q, np.float32([[k_, 0, cx * (1 - k_)], [0, k_, cy * (1 - k_)]]), (270, 480), flags=cv2.INTER_LINEAR)
         g += cv2.GaussianBlur(q, (0, 0), 1.2) * .55 * rays
     return cv2.resize(np.clip(g, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)
+def clean(im, n):
+    """small black triangles of the ink line in the bend of his sleeve: painted over (only spots that lie fully in the red cloth)"""
+    if n > 36: return im
+    h, w = im.shape[:2]; x0, x1, y0, y1 = int(w * .22), int(w * .52), int(h * .53), int(h * .74); r = im[y0:y1, x0:x1]; m = (r.max(2) < 74).astype(np.uint8); k, lb, st_, _ = cv2.connectedComponentsWithStats(m, connectivity=4); q = np.zeros_like(m); red = ((r[:, :, 2] > 95) & (r[:, :, 1] < 85) & (r[:, :, 0] < 85)).astype(np.uint8)
+    for i in range(1, k):
+        if not 10 < st_[i][4] < 2600: continue
+        c = (lb == i).astype(np.uint8); ring = cv2.dilate(c, np.ones((7, 7), np.uint8)) - cv2.dilate(c, np.ones((3, 3), np.uint8))
+        if (red * ring).sum() > .62 * ring.sum(): q |= c
+    if q.any(): q = cv2.dilate(q, np.ones((5, 5), np.uint8)) * 255; im = im.copy(); im[y0:y1, x0:x1] = cv2.inpaint(r, q, 5, cv2.INPAINT_TELEA)
+    return im
 def picture(n, src=None):
-    t = n / 24.; im = cv2.imread(src or f'{P}/out/fr/g_{n:04d}.jpg'); u = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.36, cv2.GaussianBlur(u, (0, 0), 1.5), -.36, 0); ry = ease((t - CU[14]) / 1.6) if CU[14] <= t < CU[16] else 0.; u = cv2.add(u, light(im, t, ry)); z = 1 + sum(g * math.exp(-(t - t0) / .13) for t0, g in HITS if t >= t0)
+    t = n / 24.; im = clean(cv2.imread(src or f'{P}/out/fr/g_{n:04d}.jpg'), n); u = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.36, cv2.GaussianBlur(u, (0, 0), 1.5), -.36, 0); ry = ease((t - CU[14]) / 1.6) if CU[14] <= t < CU[16] else 0.; u = cv2.add(u, light(im, t, ry)); z = 1 + sum(g * math.exp(-(t - t0) / .13) for t0, g in HITS if t >= t0)
     if z > 1.002: u = cv2.warpAffine(u, np.float32([[z, 0, 540 * (1 - z)], [0, z, 900 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     if CU[16] <= t < CU[17]: u = cv2.add(u, cv2.multiply(EDGE, np.array((150, 190, 205, 0), np.float64), scale=1 / 255.) if False else (EDGE.astype(np.float32) * (np.array((95, 135, 150), np.float32) / 255.)).astype(np.uint8))
     else: u = cv2.multiply(u, VIG, scale=1 / 255.)
