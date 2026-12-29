@@ -1,0 +1,4 @@
+# cover52.py picture-number : the picture for the channel page
+import sys; sys.path.insert(0, '/home/claude/p52'); n = int(sys.argv[1]); sys.argv = ['x']; import fin52 as F, cv2, numpy as np, skia
+im = cv2.imread(f'/home/claude/p52/out/fr/g_{n:04d}.jpg'); u = cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_LANCZOS4); u = cv2.addWeighted(u, 1.32, cv2.GaussianBlur(u, (0, 0), 1.4), -.32, 0); u = cv2.multiply(u, F.VIG, scale=1 / 255.); a = np.ascontiguousarray(np.dstack([cv2.cvtColor(u, cv2.COLOR_BGR2RGB), np.full((1920, 1080), 255, np.uint8)])); s = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(1080, 1920, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a); c = s.getCanvas()
+F.word(c, 'HUMANS', 540, 236, 168, F.WH, -2); F.word(c, "AREN'T REAL?", 540, 404, 150, F.YE, -2); cv2.imwrite('/home/claude/p52/out/Cover Human under his bed.jpg', a[:, :, 2::-1], [1, 94])
