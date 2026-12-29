@@ -1,0 +1,381 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 0.925,
+"heard": "What was that?",
+"words": [
+{
+"word": "WHAT",
+"start": 0,
+"end": 0.16
+},
+{
+"word": "WAS",
+"start": 0.16,
+"end": 0.32
+},
+{
+"word": "THAT?!",
+"start": 0.505,
+"end": 0.875
+}
+]
+},
+"02": {
+"len": 1.05,
+"heard": "That wasn't me!",
+"words": [
+{
+"word": "THAT",
+"start": 0.005,
+"end": 0.12
+},
+{
+"word": "WASN'T",
+"start": 0.12,
+"end": 0.48
+},
+{
+"word": "ME!",
+"start": 0.48,
+"end": 1.0
+}
+]
+},
+"03": {
+"len": 1.795,
+"heard": "AHHHHHHHHHHHHHHHHH",
+"words": [
+{
+"word": "AAAAAH!",
+"start": 0.005,
+"end": 1.88
+}
+]
+},
+"04": {
+"len": 1.22,
+"heard": "Excuse me?",
+"words": [
+{
+"word": "EXCUSE",
+"start": 0.01,
+"end": 0.7
+},
+{
+"word": "ME?!",
+"start": 0.7,
+"end": 1.17
+}
+]
+},
+"05": {
+"len": 2.775,
+"heard": "Do you have any idea what time it is?",
+"words": [
+{
+"word": "DO",
+"start": 0.01,
+"end": 0.2
+},
+{
+"word": "YOU",
+"start": 0.2,
+"end": 0.36
+},
+{
+"word": "HAVE",
+"start": 0.36,
+"end": 0.58
+},
+{
+"word": "ANY",
+"start": 0.58,
+"end": 0.98
+},
+{
+"word": "IDEA",
+"start": 0.98,
+"end": 1.58
+},
+{
+"word": "WHAT",
+"start": 1.58,
+"end": 2.0
+},
+{
+"word": "TIME",
+"start": 2.005,
+"end": 2.3
+},
+{
+"word": "IT",
+"start": 2.3,
+"end": 2.46
+},
+{
+"word": "IS?!",
+"start": 2.46,
+"end": 2.725
+}
+]
+},
+"06": {
+"len": 1.415,
+"heard": "Uh, three?",
+"words": [
+{
+"word": "UHH...",
+"start": 0,
+"end": 0.18
+},
+{
+"word": "THREE?",
+"start": 0.44,
+"end": 1.365
+}
+]
+},
+"07": {
+"len": 1.845,
+"heard": "And who's gonna clean up this mess?",
+"words": [
+{
+"word": "AND",
+"start": 0.005,
+"end": 0.14
+},
+{
+"word": "WHO'S",
+"start": 0.14,
+"end": 0.48
+},
+{
+"word": "GONNA",
+"start": 0.48,
+"end": 0.64
+},
+{
+"word": "CLEAN",
+"start": 0.64,
+"end": 0.92
+},
+{
+"word": "UP",
+"start": 0.92,
+"end": 1.12
+},
+{
+"word": "THIS",
+"start": 1.125,
+"end": 1.36
+},
+{
+"word": "MESS?!",
+"start": 1.36,
+"end": 1.795
+}
+]
+},
+"09": {
+"len": 1.05,
+"heard": "You missed a spot.",
+"words": [
+{
+"word": "YOU",
+"start": 0.01,
+"end": 0.14
+},
+{
+"word": "MISSED",
+"start": 0.14,
+"end": 0.36
+},
+{
+"word": "A",
+"start": 0.36,
+"end": 0.58
+},
+{
+"word": "SPOT.",
+"start": 0.71,
+"end": 1.0
+}
+]
+},
+"10": {
+"len": 1.565,
+"heard": "Your mom is scary.",
+"words": [
+{
+"word": "YOUR",
+"start": 0,
+"end": 0.22
+},
+{
+"word": "MOM",
+"start": 0.22,
+"end": 0.46
+},
+{
+"word": "IS",
+"start": 0.46,
+"end": 0.72
+},
+{
+"word": "SCARY.",
+"start": 0.72,
+"end": 1.515
+}
+]
+},
+"11": {
+"len": 0.765,
+"heard": "I know.",
+"words": [
+{
+"word": "I",
+"start": 0,
+"end": 0.16
+},
+{
+"word": "KNOW.",
+"start": 0.16,
+"end": 0.715
+}
+]
+},
+"12": {
+"len": 1.455,
+"heard": "Kevin!",
+"words": [
+{
+"word": "KEVIN!",
+"start": 0.015,
+"end": 1.405
+}
+]
+},
+"13": {
+"len": 0.655,
+"heard": "Uh -oh.",
+"words": [
+{
+"word": "UH-OH!",
+"start": 0.005,
+"end": 0.655
+}
+]
+},
+"14": {
+"len": 2.055,
+"heard": "Do you know what time it is?",
+"words": [
+{
+"word": "DO",
+"start": 0.005,
+"end": 0.1
+},
+{
+"word": "YOU",
+"start": 0.1,
+"end": 0.28
+},
+{
+"word": "KNOW",
+"start": 0.28,
+"end": 0.54
+},
+{
+"word": "WHAT",
+"start": 0.54,
+"end": 0.82
+},
+{
+"word": "TIME",
+"start": 0.82,
+"end": 1.12
+},
+{
+"word": "IT",
+"start": 1.12,
+"end": 1.26
+},
+{
+"word": "IS?!",
+"start": 1.26,
+"end": 2.005
+}
+]
+},
+"15": {
+"len": 1.025,
+"heard": "Thank you!",
+"words": [
+{
+"word": "THANK",
+"start": 0.005,
+"end": 0.26
+},
+{
+"word": "YOU!",
+"start": 0.275,
+"end": 0.975
+}
+]
+},
+"16": {
+"len": 2.295,
+"heard": "Alalalala",
+"words": [
+{
+"word": "OW!",
+"start": 0.0,
+"end": 0.574
+},
+{
+"word": "OW!",
+"start": 0.574,
+"end": 1.148
+},
+{
+"word": "OW!",
+"start": 1.148,
+"end": 1.721
+},
+{
+"word": "OW!",
+"start": 1.721,
+"end": 2.295
+}
+]
+},
+"17": {
+"len": 1.685,
+"heard": "Love the hair, sweetie!",
+"words": [
+{
+"word": "LOVE",
+"start": 0.01,
+"end": 0.48
+},
+{
+"word": "THE",
+"start": 0.48,
+"end": 0.7
+},
+{
+"word": "HAIR,",
+"start": 0.7,
+"end": 1.06
+},
+{
+"word": "SWEETIE!",
+"start": 1.3,
+"end": 1.72
+}
+]
+}
+}
+}
