@@ -1,0 +1,7 @@
+# cover54.py : the cover, 1080x1920, everything important between y 150 and 1770
+import sys; sys.argv = ['fin54.py', 'none']; exec(open('/home/claude/p54/fin54.py').read().split("if __name__ == '__main__':")[0])
+pg = cv2.cvtColor(cv2.imread(P + '/build/page1.png'), cv2.COLOR_BGR2RGB).astype(np.float32) / 255; ph, pw = pg.shape[:2]; sc = 1.13 * W / pw; rot = -2.2; M = cv2.getRotationMatrix2D((pw / 2, ph * .46), rot, sc); M[0, 2] += 540 - pw / 2; M[1, 2] += 1105 - ph * .46; a = cv2.warpAffine(pg, M, (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_CONSTANT, borderValue=(.10, .07, .09))
+r = np.hypot((xx - 600) / 760, (yy - 960) / 1010); a = a * (1.10 - .95 * np.clip(r - .34, 0, 1.1) ** 1.25)[..., None]; a[:440] *= np.linspace(.12, 1, 440)[:, None, None] ** .7; u8 = (np.clip(a, 0, 1) * 255).astype(np.uint8); b = np.dstack([u8, np.full((H, W), 255, np.uint8)]).copy(); c = skia.Canvas(b)
+Q = np.vstack([M, [0, 0, 1]]); Hm = Q @ np.array([[.85 * pw, 0, .075 * pw], [0, .85 * 1.25 * pw, .065 * ph], [0, 0, 1.0]]); S1 = SPOT['1']; stroke(c, ring(Hm, [S1[0], S1[1], S1[2] * 1.08], 1.0, 1), 27)
+x, y = at_(Hm, S1[0] - S1[2] * 1.20, S1[1] + .04); pa = [(x - 235 + 225 * k, y + 40 - 40 * k + 95 * math.sin(k * 3.14)) for k in np.linspace(0, 1, 30)]; stroke(c, pa, 25); tx, ty = pa[-1]; stroke(c, [(tx - 74, ty - 8), (tx, ty), (tx - 30, ty + 72)], 25)
+word(c, "HE'S IN EVERY", 540, 232, 146, WH, -2, 1); word(c, 'PHOTO OF ME', 540, 392, 172, YE, -2, 1); cv2.imwrite(P + '/out/Cover In every photo.jpg', b[:, :, 2::-1], [1, 93])

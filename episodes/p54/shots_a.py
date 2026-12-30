@@ -1,0 +1,107 @@
+# ---- set A shots
+def pcam(T, u, v, d, lens=50, off=(0, 0), sh=.0015, ap=0.0, roll=0.0, back=.0):
+    """the camera looks straight at a place of the printed photo, d away"""
+    M = ALB.e.matrix_world.to_3x3().normalized(); n = (M @ Vector((0, 0, 1))).normalized(); upv = (M @ Vector((0, 1, 0))).normalized(); q = ALB.photo(u, v); p = q + n * d - upv * back; shoot(p + M @ Vector((off[0], off[1], 0)), q, lens, sh=sh, T=T, ap=ap, on=q, roll=roll); [trk(k_, ALB.photo(*uv_)) for k_, uv_ in (('p00', (0, 0)), ('p10', (1, 0)), ('p01', (0, 1)), ('p11', (1, 1)))]
+def torchlight(T, u=.5, v=.45, e=520, col=None): q = ALB.photo(u, v); s_ = Vector((.05 * math.sin(T * 2.3), .04 * math.sin(T * 1.7 + 1), 0)); lamp_to(EYE, q + Vector((.9, 1.9, 2.6)), q + s_, e); EYE.data.spot_size = math.radians(47)
+FACE1 = (.615, .27)                                                                    # where his face is in photo 1
+CIRC = {0: (.615, .275, .20), 1: (.80, .33, .20), 2: (.31, .13, .15), 3: (.47, .17, .20), 4: (.62, .30, .26)}
+def s0(T, t, d): mood(.12, moon=.25); nsit(T, {}); book(T, 0); torchlight(T, .5, .40, 560); k = eio(seg(t, .15, d + .25)); pcam(T, lerp(.5, FACE1[0], k), lerp(.40, FACE1[1] + .02, k), lerp(4.45, 2.35, k), 50, sh=.002); hide_n(); trk('circ', ALB.photo(*CIRC[0][:2])); trk('circ2', ALB.photo(CIRC[0][0] + CIRC[0][2], CIRC[0][1]))
+def hide_n(): N.root.location = (0, -900, 0)
+def reader(T, m_=1, **v):
+    """his face over the book, light comes from the page"""
+    mood(.05, moon=.22, glow=.0); BOUNCE.data.size = 1.4; lamp_to(BOUNCE, (2.0, .15, 3.35), (2.0, 2.3, 4.7), 95); q = nsit(T, {**dict(up=-.16, w=1.0, es=1.18, pu=.72, by=.9, bt=.5, mc=-.45, gy=.45, tr=.35), **v}); return q
+def s1(T, t, d): reader(T, m_=1, gx=.1 * math.sin(T * 9), o=.10 + .06 * math.sin(T * 17), by=1.0); book(T, 0, .16 * eio(seg(t, .25, d))); k = t / d; shoot(V3((2.0, -3.3, 3.75), (2.0, -2.7, 3.85), k), (2.0, 2.4, 4.62), 58, sh=.003, T=T, ap=10, on=(2.0, 1.9, 4.6))
+def s2(T, t, d):
+    mood(.12, moon=.25); nsit(T, {}); a, b, c = .34, LN['03'] - CUT['s2'], LN['04'] - CUT['s2']; F = [(0, a - .34, a + .02), (1, b - .36, b + .02), (2, c - .36, c + .02)]; i, p = 0, 0.0
+    for k, x, y in F:
+        if t >= x: i, p = k, eio(seg(t, x, y))
+    if p >= 1: i, p = i + 1, 0.0
+    book(T, i, p); torchlight(T, .5, .42, 560); j = i + (1 if p > .5 else 0); z_ = eio(seg(t, {1: a, 2: b, 3: c}.get(j, 0), {1: a, 2: b, 3: c}.get(j, 0) + .8)); u, v = CIRC[j][:2]; pcam(T, lerp(.5, u, .30 * z_), lerp(.44, v, .30 * z_), 4.5 - .55 * z_, 50, sh=.003, roll=.02 * math.sin(T * 1.3)); hide_n()
+    trk('circ', ALB.photo(*CIRC[j][:2])); trk('circ2', ALB.photo(CIRC[j][0] + CIRC[j][2], CIRC[j][1]))
+def s3(T, t, d): mood(.12, moon=.25); book(T, 3 if t < .5 else 4, eio(seg(t, .0, .5)) if t < .5 else 0.0); torchlight(T, .5, .45, 560); k = eio(seg(t, .55, d)); pcam(T, .5, lerp(.44, .60, k), lerp(4.5, 4.15, k), 50, sh=.003); trk('circ', ALB.photo(*CIRC[4][:2])); trk('circ2', ALB.photo(CIRC[4][0] + CIRC[4][2], CIRC[4][1]))
+def s4(T, t, d):
+    """nobody is behind you. somebody is behind you"""
+    a = say('06', T); lo = seg(t, .28, .40); cr = eio(seg(t, .45, 1.05)); reader(T, gx=-.75 * eio(seg(t, .50, .70)), gy=.45 - .35 * eio(seg(t, .5, .7)), yaw=-.10 * eio(seg(t, .7, 1.0)), tr=.5, pu=.66, up=-.16 + .10 * eio(seg(t, .5, .8)), o=.12); book(T, 4); FACEL.data.size = 1.2; lamp_to(FACEL, (-.9, .3, 4.3), (.6, 3.4, 5.6), 9 * lo + 75 * cr)
+    tmp(dict(ry=.10, bend=.25, mid=.35, hp=10, ht=-8 - 10 * cr, lid=1 - .92 * lo * (1 - .9 * bump(abs(t - .78), .04)), jaw=3 + 16 * a, gx=.4, gy=-.3, hs=.98), T, V3((.35, 4.6, 5.0), (.72, 3.25, 4.45), cr)); k = eio(t / d); shoot(V3((1.75, -3.3, 3.95), (1.45, -3.0, 4.05), k), V3((1.75, 2.4, 4.72), (1.38, 2.5, 4.92), k), 47, sh=.003, T=T, ap=9, on=(2.0, 1.9, 4.6))
+def s5(T, t, d):
+    mood(.55, moon=1.0, glow=.6); a, b = say('07', T), say('08', T); j = 1 - math.exp(-t * 16); s_ = math.sin(T * 61); fl = seg(t, 0, .9); nsit(T, dict(z=1.62 + .55 * math.sin(PI * seg(t, .02, .5)), aL=2.7 * j, aR=2.7 * j, sL=.5, sR=.5, eL=.2, eR=.2, up=.25, yaw=-.35 * j, w=1.2, es=1.3, pu=.5, by=1.2, bt=.6, mc=-.2, o=.2 + 1.0 * j, mw=1.15, wv=.0, tr=.8 * j, sq=-.10 * math.exp(-t * 5), pp=.5 * math.exp(-t * 4)))
+    ALB.at((2.4 + 1.9 * fl, .4 - 1.2 * fl, 3.1 + 5.2 * fl - 4.4 * fl * fl), (.3 - 5.2 * fl, 1.2 * fl, PI + 2.0 * fl), ALK); ALB.set(4, 0); tmp(dict(ry=.18, bend=.10, mid=.05, hp=-4, ht=6 * s_ * .3, lid=-.75 * j, lidlow=-.5 * j, jaw=12 + 30 * j, eye=1.32, hs=1.0 + .10 * math.exp(-t * 6), tr=.7), T, (-.42 - .2 * j, 2.7, 5.05 + .35 * math.sin(PI * seg(t, 0, .45)))); tarm('L', (-2.05, 1.9, 6.0 + .06 * s_), (-.25, -.1, 1), (0, -1, .1), (-3.9, 2.9, 4.4), 1.25); tarm('R', (.72, 1.9, 6.35 - .06 * s_), (.25, -.1, 1), (0, -1, .1), (1.2, 3.6, 5.2), 1.25)
+    p = V3((.75, -6.6, 4.5), (.75, -5.9, 4.6), eout(seg(t, 0, .35))); shoot(p, (.62, 2.6, 4.85), 37, sh=.012 * math.exp(-t * 2.2) + .003, T=T * 1.6, ap=6, on=(1.2, 2.2, 5)); RG.set((.6, 2.6, 5), p, 260, 420, 90, side=1, kc=(.86, .92, 1.0))
+def s6(T, t, d):
+    """it is not what it looks like"""
+    mood(.55, moon=1.0, glow=.6); a = say('09', T); w = math.sin(T * 21); nsit(T, dict(x=3.15, y=1.7, ry=.55, yaw=-.65, aL=.6, aR=.6, eL=1.8, eR=1.8, up=.10, w=1.1, es=1.2, pu=.7, by=1.0, bt=.6, mc=-.5, o=.12, tr=.3)); tmp(dict(ry=.35, bend=.22, mid=.30, hp=8, ht=9 * math.sin(T * 7.5), lid=.04, jaw=6 + 24 * a, eye=1.18, gx=.35, gy=-.2), T, (-.55, 2.9, 5.05 + .08 * math.sin(T * 15)))
+    tarm('L', (-1.75 + .28 * w, 1.05, 4.55), (-.10 + .22 * w, -.15, 1), (.1, -1, .15), (-3.5, 2.0, 3.6), 1.15); tarm('R', (.62 - .28 * w, 1.0, 4.45), (.10 - .22 * w, -.15, 1), (-.1, -1, .15), (1.5, 2.5, 3.5), 1.15); p = V3((.55, -5.2, 4.35), (.35, -4.6, 4.45), t / d); shoot(p, (-.10, 2.6, 4.75), 36, sh=.003, T=T, ap=8, on=(-.4, 2.2, 5)); RG.set((-.4, 2.6, 5), p, 240, 420, 90, side=1, kc=(.86, .92, 1.0))
+def s6b(T, t, d):
+    """a very long finger points at the first photo"""
+    mood(.14, moon=.35); book(T, 1); torchlight(T, .5, .42, 600); dv = ein(seg(t, .40, d + .05)); tap = .10 * abs(math.sin(PI * seg(t, .10, .40) * 2)); q = ALB.photo(.97, .40, .10 + tap); hand_to(HANDS[1], q + Vector((-.54, .06, .42 + .3 * dv)) - Vector((.9, 0, 0)) * dv, (1.0, -.10, -.42), (0, -.4, -1), .52); ND[1].set([(-3.4, 1.4, 4.9), (-1.6, 1.1, 4.2), q + Vector((-.54, .06, .42 + .3 * dv)) - Vector((.9, 0, 0)) * dv], .10, .07); pcam(T, .5, .44, 4.45 - 1.7 * dv, 50, sh=.002)
+def dark(T, t, k=1.0, scare=0.0):
+    """many eyes and long black fingers at the open window"""
+    for i, (e, y, z, x, ph) in enumerate(EYS):
+        break                                                                           # the loose eyes are gone: they belong to THE MANY now
+        on = eio(seg(t, .55 + .05 * i, .75 + .05 * i)) * k; bl = 1 - bump(abs(((T * .8 + ph) % 2.6) - 1.3), .05); go = eio(seg(scare, .02 * i, .35 + .03 * i)); e.location = (x + 14 * go, y + (y - 2.5) * 1.6 * go, z - .4 * go) if on > .02 and go < .98 else (0, -900, 0); e.rotation_euler = (0, 0, .12 * math.sin(T * 1.6 + ph)); e.scale = (1, 1 + .35 * scare, max(.05, on * bl * (1 + .6 * scare)))
+    for i, o in enumerate(FING):
+        c = eio(seg(t, .75 + .12 * i, 1.35 + .12 * i)) * k; go = ein(seg(scare, .03 * i, .4 + .03 * i)); y = .95 + .78 * i; hand_to(o, (8.35 + .9 * (1 - c) + 5 * go, y, 3.9 - 1.5 * (1 - c) + .10 * math.sin(T * 5 + i)), (-.92, .10 * math.sin(T * 3 + i), -.42 - .25 * c + .1 * math.sin(T * 6 + 2 * i)), (-.3, 0, -1), .95 + .15 * (i % 2))
+def guard(T, reach=0.0, **kw):
+    """he stands between the bed and the window"""
+    tmp({**dict(ry=yaw_to(-1, .25), bend=.30, mid=.42, hp=18, ht=-6, lid=.30, jaw=5, gy=-.35), **kw}, T, kw.pop('at', (3.9, 3.35, 6.2)) if False else GAT[0])
+GAT = [(3.95, 3.6, 6.35)]
+def s10(T, t, d):
+    """TONIGHT. The photo: a long arm over the sleeping boy. The truth: the arm is a shield"""
+    t = max(0.0, t - HOLD); mood(.42, moon=1.0, glow=.5); nsleep(T); sash(1); GAT[0] = (4.05, 3.7, 6.35); tr_ = eio(seg(t, .55, 1.05)); guard(T, ry=yaw_to(-1, .30) + 2.75 * tr_ * 0 , hy=-165 * tr_, lid=.30 - .22 * tr_, jaw=5 + 4 * tr_); tarm('L', (1.35, 3.35, 4.75), (-1, .20, -.35), (0, 0, -1), (2.6, 2.6, 6.1), 1.25); tarm('R', (3.35, 5.05, 4.95), (-1, .1, -.30), (0, 0, -1), (4.6, 5.3, 6.1), 1.25) if False else None
+    dark(T, t); w_ = LN['23'] - CUT['s10'] - HOLD; ey = [eio(seg(t, .78 + .052 * k_, .90 + .052 * k_)) for k_ in (9, 11, 4, 2, 13, 1, 7, 5, 14, 3, 8, 0, 12, 6, 10)]; gr = eio(seg(t, w_ + .95, w_ + 1.75)); many(T, (10.75 + .05 * math.sin(T * 2), 4.35 - .15 * gr, 5.66 + .06 * math.sin(T * 3)), L=60 + 190 * gr, rz=.56, k=1.04, eyes=ey, grin=gr, jaw=.35 * say('23', T) * gr, look=(-.25, -.45), wind=.15 * math.sin(T * 2)); e = eio(seg(t, .30, 1.35)); p = V3((-1.55, -3.9, 5.2), (-1.0, -4.3, 5.0), e); l = V3((2.35, 4.4, 4.85), (6.3, 3.0, 5.55), e); shoot(p, l, 40 - 7 * e, sh=.002, T=T, ap=6 - 3 * e, on=(2.4, 4.4, 4.6)); RG.set((3.2, 3.8, 5.5), p, 120, 520, 40, side=-1, kc=(.80, .88, 1.0), rc=(.55, .74, 1.0)); trk('circ', bone('eyeball.L'))
+def s10b(T, t, d):
+    """NOT THIS ONE"""
+    a = say('13', T); t1 = LN['13'] + VL['13']['words'][-1]['end'] - CUT['s10b'] + .10 if VL else 1.9; ro = eout(seg(t, t1, t1 + .10)) * (1 - eio(seg(t, d - .22, d))); up = eio(seg(t, .02, .75)); li = bump(t - .10, .10) * (t > .10) + .8 * bump(t - t1, .16) * (t > t1) + .5 * bump(t - t1 - .32, .10) * (t > t1 + .32)
+    mood(.22 + .5 * li, moon=1.0 + 3.0 * li, glow=.5); nsleep(T, dict(yaw=-.62, tilt=.16)); sash(1); dark(T, 9, 1.0, scare=1.15 * seg(t, t1 + .02, t1 + .70)); k9 = eio(seg(t, .30, 1.7)); many(T, (9.9 + .25 * k9, 2.75, 5.70 + .05 * math.sin(T * 3)), L=250 + 900 * li, rz=.02, eyes=1.0, grin=1.0 - .55 * k9, look=(.10, .35 * up), wind=.15 * math.sin(T * 2)); at = V3((5.0, 3.1, 4.9), (5.15, 3.1, 7.0), up); tu = eio(seg(t, t1 - .16, t1 + .02)) * (1 - .6 * eio(seg(t, d - .35, d))); tmp(dict(ry=PI / 2 - .10, bend=.10, mid=.10, hp=4 - 14 * ro, ht=3 * math.sin(T * 40) * ro, hy=66 * tu + 14 * eio(seg(t, .2, .8)), lid=.25 - .25 * ro, jaw=5 + 12 * a + 40 * ro, eye=1.0 + .25 * ro, hs=1.0 + .16 * ro, tr=.6 * ro), T, at + Vector((.5 * ro, 0, .1 * ro)))
+    sp = eio(seg(t, .15, .85)); k_ = .5 * ro; tarm('R', V3((5.2, 4.2, 3.0), (5.5, 5.45 + k_, 6.3 + k_), sp), (.35, .55, .75), (1, 0, .1), (4.9, 5.4, 4.3), 1.35); tarm('L', V3((5.2, 2.0, 3.0), (5.5, .55 - k_, 6.4 + k_), sp), (.35, -.55, .75), (1, 0, .1), (4.9, .6, 4.4), 1.35)
+    p = V3((-4.6, 3.9, 4.9), (-5.1, 4.0, 4.7), eio(t / d)); shoot(p, V3((4.8, 3.65, 4.9), (4.8, 3.65, 5.75), up), 28, sh=.002 + .012 * ro, T=T * (1 + ro), ap=4, on=(4.6, 3.2, 6)); lamp_to(FACEL, (11.5, 1.6, 8.6), (3.5, 3.6, 4.5), 700 + 5200 * li); FACEL.data.size = 2.4; lamp_to(WARM, (-.6, 3.6, 6.2), (2, 5, 4.4), 28)
+    if t > t1 - .06:                                                                    # what they see from outside: his face, right in front of them
+        [setattr(o, 'location', (0, -900, 0)) for o in FING]; MANY.park(); tmp(dict(ry=PI / 2 + .04, bend=.16, mid=.18, hp=14 + 10 * ro, ht=4 * math.sin(T * 43) * ro, lid=.30 - .95 * ro, lidlow=-.4 * ro, jaw=6 + 46 * ro, eye=1.05 + .15 * ro, hs=1.0 + .14 * ro, gy=-.1, tr=.7 * ro), T, V3((4.7, 2.5, 5.9), (5.6, 2.5, 5.75), ro)); tarm('R', (5.6, 4.35 + .2 * ro, 6.7), (.45, .30, .80), (1, 0, .1), (4.4, 5.6, 4.3), 1.45); tarm('L', (5.6, .65 - .2 * ro, 6.7), (.45, -.30, .80), (1, 0, .1), (4.4, -.6, 4.3), 1.45)
+        q = t - t1; p = Vector((10.9 - .7 * eout(seg(q, 0, .15)), 2.5, 6.1)); shoot(p, (5.4, 2.5, 6.25), 30, sh=.018 * ro + .003, T=T * 2, ap=3, on=(5.6, 2.5, 6.5)); lamp_to(FACEL, (9.2, 1.0, 3.4), (5.4, 2.5, 6.8), 420 + 2600 * li); FACEL.data.size = 1.4; FACEL.data.color = (.66, .78, 1.0); RG.set((5.4, 2.5, 6.4), p, 60, 420, 20, side=-1, kc=(.6, .74, 1.0), rc=(1.0, .72, .42))
+    if t > t1 + .27:                                                                    # and THE MANY runs away
+        q = t - t1 - .27; TM.root.location = (0, -900, 0); arms_free(); RG.off(); fl = ein(seg(q, .19, .54)); many(T, (9.75 + 13 * fl, 2.7 + 2.5 * fl, 5.75 + 1.2 * fl), L=250 + 330 * li, rz=.03 * math.sin(T * 60), tilt=.05 * math.sin(T * 71), eyes=1.0, grin=.62, jaw=.25, scare=1.0, look=(.05 * math.sin(T * 50), .05)); [setattr(o, 'location', (0, -900, 0)) for o in FING]
+        shoot((1.2 + .7 * eout(seg(q, 0, .3)), 2.62, 5.95), (9.5, 2.62, 5.95), 31, sh=.010, T=T * 2, ap=5, on=(9.0, 2.6, 5.8)); mood(.5 + .6 * li, moon=1.4, glow=.6)
+def s10c(T, t, d):
+    """then he tucks him in, very carefully. The old camera takes a photo"""
+    mood(.42, moon=1.0, glow=.8); pull = eio(seg(t, .15, .65)); pat = .10 * abs(math.sin(PI * 3 * seg(t, .75, 1.3))); BL.set([(2.0, 1.52, .95)], edge=4.12 + .25 * pull, T=T); q = nsleep(T, dict(mc=.55 + .3 * pull)); BL.set([(2.0, 1.52, .95)], edge=4.10 + .25 * pull, T=T); sash(0); GAT[0] = (3.35, 3.55, 5.85); look = eio(seg(t, 1.30, 1.48)); guard(T, ry=yaw_to(-1, .45), hp=20 - 10 * look, lid=.42 - .30 * look, lidlow=.25, jaw=5, ht=-10, hy=38 * look, gx=.2 * look)
+    tarm('L', (2.75, 3.22, 4.62 + pat - .1 * (1 - pull)), (-.90, .28, -.34), (0, .2, -1), (4.1, 2.2, 5.6), 1.1); IC.at((-1.05, -1.1, 3.1), (0, 0, 2.6), .8); fl = bump(t - 1.52, .05) * (t > 1.52); lamp_to(FLASHL, (-1.4, -2.4, 4.6), (2.4, 4.2, 4.8), 9000 * fl); k = eio(t / d); p = V3((-1.5, -1.5, 5.1), (-1.2, -.9, 5.05), k); shoot(p, (2.35, 4.1, 4.85), 41, sh=.0015, T=T, ap=7, on=(2.1, 4.6, 4.4)); RG.set((2.6, 3.9, 5), p, 150, 420, 50, side=-1, kc=(1.0, .82, .60), rc=(.55, .74, 1.0))
+def talkset(T): mood(.40, moon=.9, glow=1.1); BOUNCE.data.size = 1.6; lamp_to(BOUNCE, (1.0, -.6, 3.4), (1.6, 2.4, 4.9), 85); ALB.at((3.3, .35, 2.72), (.02, .02, PI + .35), ALK); ALB.set(0, 0)
+def s11(T, t, d):
+    """it was you. The whole time"""
+    talkset(T); a = talk('14', T, .55, .8); b = talk('15', T, .5, .8); u = seg(t, .25, 1.75); u2 = seg(t, 1.5, d + .6); q = .5 + .5 * math.sin(T * 27); nsit(T, {**dict(x=2.0, y=2.4, ry=-.42, yaw=-.24 - .08 * eio(seg(t, 2.2, 2.8)), up=.20 + .02 * math.sin(T * 2.4), tilt=.06 + .05 * eio(seg(t, 2.3, 2.9)), aL=.55, aR=.55, eL=1.1, eR=1.1, w=.82, es=1.24, pu=1.28, gx=-.32, gy=-.36, by=.75, bt=1.0, bc=.1, lt=.35, ll=.16, mc=-.42 + .06 * q, mw=.72, blush=.75, wv=.35), **a, **b})
+    TEAR.set(T, wet=.9, L=(ein(u) * .25 + .75 * u, .9 * min(1, u * 6)) if u > 0 else None, R=(.9 * u2, 1.05 * min(1, u2 * 6)) if u2 > 0 else None); k = eio(t / d); shoot(V3((-.35, -3.2, 5.2), (.05, -2.3, 5.1), k), V3((1.95, 2.3, 4.72), (1.98, 2.3, 4.80), k), 55, sh=.0015, T=T, ap=13, on=(1.8, 1.85, 4.8)); lamp_to(WARM, (-1.6, -.8, 5.8), (2, 2.2, 4.8), 46)
+def sit_tm(T, **kw):
+    """he sits at the side of the bed, small and shy"""
+    v = {**dict(ry=1.02, bend=.34, mid=.40, hp=14, ht=5, lid=.42, lidlow=.10, jaw=5, gy=-.3, gx=.2), **kw}; at = v.pop('at', (-1.05, 1.75, 4.55)); tmp(v, T, at)
+def s12(T, t, d):
+    """you waved at me"""
+    talkset(T); a = say('16', T); up = eio(seg(t, .30, .75)); u = seg(t, 1.25, d + .5); sit_tm(T, lid=.62 - .30 * up - .3 * bump(abs(t - .28), .05) + .05 * math.sin(T * 1.7), gy=-.75 + .65 * up, hp=22 - 12 * up, ht=9 - 3 * up + 1.2 * math.sin(T * 1.3), jaw=5 + 9 * a, eye=1.12, lidlow=.14); tarm('L', (.35, .55, 3.35), (.9, -.1, -.25), (0, 0, -1), (-1.9, .3, 3.0), 1.05); tarm('R', (.55, 1.55, 3.32), (.9, -.45, -.2), (0, 0, -1), (-.9, 2.8, 3.3), 1.05); nsit(T, dict(x=3.0, y=2.6, ry=-.95)); hide_n(); tm_tear(.75 * u, 1.0 * min(1, u * 5), 'R') if u > 0 else None
+    k = eio(t / d); shoot(V3((2.7, -1.9, 5.25), (2.15, -1.35, 5.3), k), V3((-.50, 1.55, 5.35), (-.50, 1.55, 5.45), k), 45, sh=.0015, T=T, ap=12, on=(-.7, 1.4, 5.5)); lamp_to(WARM, (2.6, -.6, 5.0), (-1, 1.7, 5.4), 70); RG.set((-1, 1.7, 5.2), cam.location, 60, 420, 20, side=-1, kc=(1, .85, .65))
+def s14(T, t, d):
+    """the same little wave, many years later"""
+    talkset(T); w = eio(seg(t, .30, .55)); g = eio(seg(t, .15, .6)); nsit(T, dict(x=2.0, y=2.4, ry=-.42, yaw=-.24, up=.20, tilt=.08 + .05 * math.sin(T * 8) * w, aL=.55, aR=.55 + 1.95 * w, eR=1.1 - .8 * w, sR=.1 + .5 * w + .45 * math.sin(T * 14) * w, eL=1.1, w=.70, es=1.22, pu=1.28, gx=-.32, gy=-.36, by=.8, bt=.75, lt=.2, ll=.22 + .12 * g, mc=-.3 + 1.2 * g, mw=.8 + .25 * g, o=.10 * g, blush=1.0)); TEAR.set(T, wet=.8, L=(.55 + .3 * t, 1.0), R=(.35 + .4 * t, 1.0))
+    shoot(V3((-.25, -3.9, 5.1), (-.05, -3.5, 5.05), t / d), (2.42, 2.3, 4.72), 44, sh=.0015, T=T, ap=12, on=(1.8, 1.85, 4.8)); lamp_to(WARM, (-1.6, -.8, 5.8), (2, 2.2, 4.8), 60)
+def s14b(T, t, d):
+    """the hug: we see his face over the shoulder of the boy, two long bony hands land on a very small back"""
+    talkset(T); ALB.park(); j = eio(seg(t, .02, .34)); hit = t - .34; h = eio(seg(t, .45, 1.0)); bh = bump(hit, .16) * (hit > 0); br = .03 * math.sin(T * 3.2) * h; [setattr(q_.o, 'hide_render', False) for d_ in (N.arm, N.slv) for q_ in d_.values()]
+    kid_pose(N, T, dict(x=lerp(2.0, .42, j) - .05 * bh, y=2.35, z=1.62 + .55 * math.sin(PI * j) + br, ry=-PI / 2 + .10, lL=.35 + .5 * math.sin(PI * j), lR=.2, kL=.9, kR=.8, lean=.10, aL=1.85, aR=1.85, sL=.25, sR=.25, eL=.2, eR=.2, yaw=-.25, tilt=.14 * h, up=.10, lu=h, w=.6, mc=1.0, blush=1.0, sq=.07 * bh))
+    sit_tm(T, ry=PI / 2 - .12, at=(-.98 - .30 * bh, 1.18, 5.45 - .18 * h + br), bend=.24, mid=.34, lid=.02 + .72 * eio(seg(t, .72, 1.12)), eye=1.28 - .18 * h, jaw=17 - 13 * h, hp=6 + 13 * h, ht=-3 - 9 * h, gy=-.35, gx=0, lidlow=.05 + .30 * h, hs=1.0 + .05 * bh); cl = eio(seg(t, .50, 1.05)); pt = .05 * math.sin(PI * 2 * seg(t, 1.1, d + .1))
+    tarm('L', V3((1.5, -1.3, 4.3), (1.02, 1.72, 4.36 + pt), cl), V3((.2, .3, 1), (-.10, .75, -.62), cl), V3((-1, 0, 0), (-1, 0, .05), cl), V3((-.6, -1.6, 4.9), (.6, -.2, 4.3), cl), 1.08); tarm('R', V3((1.5, 5.6, 4.4), (1.02, 2.98, 3.70), cl), V3((.2, -.3, 1), (-.10, -.85, .25), cl), V3((-1, 0, 0), (-1, 0, .05), cl), V3((-.6, 5.4, 4.6), (.5, 4.5, 3.7), cl), 1.08); u = seg(t, 1.0, d + .7); tm_tear(.8 * u, 1.1 * min(1, u * 6), 'R') if u > 0 else None
+    k = eio(t / d); p = V3((7.0, .6, 5.5), (6.3, .8, 5.45), k); shoot(p, V3((-.4, 1.85, 4.85), (-.5, 1.85, 5.0), k), 42, sh=.002, T=T, ap=8, on=(-.4, 2.0, 5.2)); lamp_to(WARM, (3.6, -1.6, 7.0), (-.6, 2, 5.2), 210); RG.set((-.3, 2, 5), p, 70, 420, 40, side=1, kc=(1, .85, .65), rc=(1.0, .80, .55))
+def selfie(T, t, a18=0.0, a19=0.0, squeeze=1.0, granny=0.0):
+    """he pulls him into the front: the same place in the picture as on the first birthday, only that he is in it now"""
+    mood(.55, moon=1.0, glow=1.2); BL.set([], T=0.0); ALB.park(); s_ = squeeze
+    tmp(dict(ry=yaw_to(-1, .10), bend=.16, mid=.22, hp=8 - 5 * s_, ht=-4 - 12 * s_, lid=.18 + .1 * s_, lidlow=.30 * s_, jaw=5 + 13 * a19 + 6 * s_, eye=1.12, gx=-.05, gy=-.1), T, (3.25, lerp(.55, 1.52, s_), 4.72)); tarm('R', V3((2.4, -.6, 3.4), (1.55, 4.35, 4.10), 0), (-.6, 0, -1), (0, 1, 0), (3.6, -.9, 4.2), 1.1) if False else None
+def s15(T, t, d, still=None):
+    """this time you are in front. Cheese"""
+    t19 = LN['19'] - CUT['s15']; a, b = talk('18', T, .7), say('19', T); s_ = eio(seg(t, .25, .75)) if still is None else 1.0; selfie(T, t, 0, b, s_); q = 1 if still else eio(seg(t, t19 - .1, t19 + .15)); fl = 0 if still is not None else bump(t - (d - .20), .05) * (t > d - .20)
+    N.free(); [setattr(q_.o, 'hide_render', False) for d_ in (N.arm, N.slv) for q_ in d_.values()]; kid_pose(N, T, {**dict(x=3.05, y=3.42, z=1.05, ry=yaw_to(-1, .02), aL=.2, aR=.35, eR=.6, sR=.1, tilt=.05 + .10 * s_ + .02 * math.sin(T * 3), up=.12, w=.45 + .1 * q, es=1.2, pu=1.15, by=.7, mc=1.0, o=.30 * q, mw=1.15, blush=1.0, ll=.12, gx=.1 * (1 - q), yaw=.35 * (1 - q)), **(a if q < .5 else {})}); TEAR.set(T, wet=.4, L=None, R=(.55, .7))
+    g = eio(seg(t, t19 + .30, d - .30)) if still is None else 1.0; big(T, (10.4 - .9 * g, 3.12, 3.4 + 3.25 * g), yaw_to(-1, .0), pitch=.02, roll=.10 * math.sin(T * 5), S=1.5, lid=.12, eye=1.18, jaw=16, gx=0, gy=-.1); lamp_to(FACEL, (5.6, 2.4, 5.0), (9.6, 3.1, 6.5), 150 * g); FACEL.data.size = 1.6; FACEL.data.color = (1, .92, .8)
+    lamp_to(FLASHL, (-3.4, 2.6, 5.7), (3.4, 2.5, 5.2), 14000 * fl + (260 if still is not None else 0)); k = eio(t / d); p = V3((-4.2, 2.6, 5.25), (-3.7, 2.6, 5.25), k) if still is None else Vector((-3.7, 2.6, 5.25)); shoot(p, (8, 2.6, 5.35), 37, sh=.002 if still is None else 0, T=T, ap=5, on=(3, 2.6, 5)); lamp_to(WARM, (-1.0, 1.0, 6.4), (3.3, 2.6, 5), 230)
+def s16(T, t, d):
+    """the new photo. A heart this time. And who is that in the window?"""
+    mood(.16, moon=.4); book(T, 5); torchlight(T, .5, .42, 640); t20 = LN['20'] - CUT['s16']; k = eio(seg(t, 0, .9)); g = eio(seg(t, t20 + .95, t20 + 2.4)); pcam(T, .5 + .04 * g, lerp(.56, .44, k) - .19 * g, 4.75 - .35 * k - 1.9 * g, 50, sh=.002); trk('circ', ALB.photo(.50, .22)); trk('circ2', ALB.photo(.70, .22)); trk('heart', ALB.photo(.5, .55)); trk('heart2', ALB.photo(.92, .55))
+def s16b(T, t, d):
+    """the photo wakes up"""
+    a = say('21', T); s15(T, t, d, still=1); w = eio(seg(t, .10, .35)); big(T, (9.5, 3.12, 6.65), yaw_to(-1, 0), pitch=.02, roll=.12 * math.sin(T * 9), S=1.5, lid=.10, eye=1.2, jaw=8 + 26 * a, gx=0, gy=-.15)
+    if w > 0: tmp(dict(ry=yaw_to(-1, .10), bend=.16, mid=.22, hp=3, ht=-16 + 10 * w, hy=-95 * w, lid=.28 - .2 * w, lidlow=.30 * (1 - w), jaw=11, eye=1.12 + .1 * w), T, (3.25, 1.52, 4.72)); kid_pose(N, T, dict(x=3.05, y=3.42, z=1.05, ry=yaw_to(-1, .02), aL=.2, aR=.35, eR=.6, sR=.1, tilt=.15 - .05 * w, up=.12, yaw=1.0 * w, w=.55 + .5 * w, es=1.2, pu=1.15 - .3 * w, by=.7 + .4 * w, mc=1.0 - 1.3 * w, o=.30 + .10 * w, mw=1.15 - .3 * w, blush=1.0, ll=.12 * (1 - w)))
