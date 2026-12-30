@@ -16,9 +16,9 @@ if SET == 'A':
     [setattr(o_, 'visible_camera', False) for o_ in H['front']]; HALL_E = H['hall'].data.energy; LMP = [(k, H[k], H[k].data.energy) for k in ('lamp', 'moon', 'fill', 'glow')]
     FLASHL = light('AREA', (0, -900, 0), 0, (1, .98, .94), 1.2, name='flash_l'); FLASHL.visible_camera = False; BOUNCE = light('AREA', (0, -900, 0), 0, (1.0, .86, .62), 1.5, name='bounce_l'); BOUNCE.visible_camera = False
     _h2 = [Vector(c) for c in TM.o['head'].bound_box]; _hy, _hz = sum(c.y for c in _h2) / 8 + .05, max(c.z for c in _h2) - .02
-    import many as MN; MANY = MN.Many(); [setattr(o, 'visible_shadow', False) for o in MANY.all]; MCOL = D.collections.new('lit_many'); [MCOL.objects.link(o) for o in MANY.all]; MANYL = light('AREA', (5.9, 2.2, 6.6), 0, (1.0, .88, .76), 2.2, name='many_l'); MANYB = light('AREA', (15, 8.5, 12), 0, (.50, .66, 1.0), 4.0, name='many_b')
+    import manyface as MF; MANY = MF.Many(3, hair=False); MCOL = D.collections.new('lit_many'); [MCOL.objects.link(o) for o in MANY.all]; MANYL = light('AREA', (5.9, 2.2, 6.6), 0, (1.0, .88, .76), 2.2, name='many_l'); MANYB = light('AREA', (15, 8.5, 12), 0, (.50, .66, 1.0), 4.0, name='many_b')
     for q_, p_ in ((MANYL, (9.9, 2.8, 5.7)), (MANYB, (9.8, 3, 6))): q_.visible_camera = False; q_.rotation_euler = (Vector(p_) - q_.location).to_track_quat('-Z', 'Y').to_euler(); q_.light_linking.receiver_collection = MCOL
-    def many(T, loc, L=230, **kw): MANY.set(T, loc, **kw); MANYL.data.energy = L; MANYB.data.energy = 2300
+    def many(T, loc, L=90, B=2300, at=(6.4, 2.6, 4.0), glow=.12, **kw): MANY.set(T, loc, **kw); MANY.glow(glow); MANYL.location = at; MANYL.rotation_euler = (Vector((loc[0] - .9, loc[1], loc[2] - .7)) - Vector(at)).to_track_quat('-Z', 'Y').to_euler(); MANYL.data.energy = L; MANYB.data.energy = B
     TDROP = D.objects.new('tm_tear', TE.drop_mesh()); bpy.context.scene.collection.objects.link(TDROP); TDROP.data.materials.append(TE.water()); RG.only(list(N.root.children_recursive) + TM.all + HANDS + [n.o for n in ND] + [q for o in GH.all for q in [o] + list(o.children)])
     def mood(k=.35, **kw): [setattr(o_.data, 'energy', e_ * kw.get(n, k)) for n, o_, e_ in LMP]
     def door(deg): H['door'].rotation_euler = (0, 0, math.radians(deg)); H['hall'].data.energy = HALL_E * clamp(deg / 25)
