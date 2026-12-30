@@ -7,7 +7,7 @@ import importlib.util as iu; sp_ = iu.spec_from_file_location('score', '/home/cl
 P9 = '/home/claude/p54'; TL9 = json.load(open(P9 + '/build/timeline.json')); CU, DU, LI, END9 = TL9['cuts'], TL9['dur'], TL9['lines'], TL9['end']; VJ = json.load(open(P9 + '/build/voices.json'))['lines']; N9 = int(round(END9 * SR))
 w0 = lambda k, i: LI[k] + VJ[k]['words'][i]['start']; le = lambda k: LI[k] + VJ[k]['len']; s = lambda k, q=0.: CU[k] + q; e_ = lambda k, q=0.: CU[k] + DU[k] + q
 # ---------- voices
-V9 = np.zeros((N9 + SR * 4, 2)); GV = {'07': .55, '08': .50, '01': 1.15, '15': 1.1, '16': 1.15, '22': .7, '23': .9}
+V9 = np.zeros((N9 + SR * 4, 2)); GV = {'07': .55, '08': .50, '01': 1.15, '15': 1.1, '16': 1.15, '22': .7, '23': 1.2}
 for k, t in LI.items():
     x = sf.read(f'{P9}/v/final_{k}.wav', dtype='float64')[0]; x = x if x.ndim == 2 else np.stack([x, x], 1); x = x * GV.get(k, 1.0); stop = {'07': CU['s6'] + .06, '08': CU['s6'] + .06, '13': CU['s10c'] + .30, '19': CU['s16'] + .05}.get(k)
     if stop: n = int((stop - t) * SR); x = x[:n].copy(); f = min(len(x), int(.16 * SR)); x[-f:] *= np.linspace(1, 0, f)[:, None]
@@ -42,13 +42,13 @@ def plink(k=0): n = int(.5 * SR); t = np.arange(n) / SR; f = 1250 + 500 * np.exp
 def pant(k=0, d=.20): x = noise_(d, 500, 3400, 700 + k); u = np.linspace(0, 1, len(x)); return x / np.abs(x).max() * (np.sin(np.pi * u) ** 1.4)[:, None]
 def sniff(k=0, d=.26): x = noise_(d, 1500, 6800, 720 + k); u = np.linspace(0, 1, len(x)); return x / np.abs(x).max() * (u ** 1.6 * (1 - u) ** .4 * 1.8)[:, None]
 def drips(a, z, dens, g, seed=3): r = np.random.default_rng(seed); [ev(t, plink(int(r.integers(0, 6))) * .5, g + r.uniform(-5, 2), r.uniform(-.7, .7)) for t in np.sort(r.uniform(a, z, int(dens * (z - a))))]
-WC = {2: LI['02'] + .26, 3: LI['03'] + .28, 4: LI['04'] + .30}
+WC = {2: LI['02'] - .03, 3: LI['03'] + .03, 4: LI['04'] + .03}
 # s0 the first photo
 ev(0, boom(38, 2.2, 3), -7, 0); ev(0, shutter(), -13, .2); ev(0, whoosh(1.2, 2600, 240, .4, .8, 21), -15, 0); t = w0('01', 2); ev(t - .02, marker(.40, 0), -15, .15); ev(t, boom(50, .8, 5), -10, 0); nite(.0, CU['s5'], -36, 5); ev(1.2, whoosh(.95, 160, 1400, .8, .8, 22), -15, 0)
 # s1, s2, s3 the pages
 q = s('s1'); [ev(q + .06 + .30 * i, heart(), -9, 0) for i in range(2)]; ev(q + .12, giant_breath(.35, True, 3) * .5, -21, 0)
 for i, t in enumerate((LI['02'] - .34, LI['03'] - .36, LI['04'] - .36, s('s3'))): ev(t, paper(i, .36 if i < 3 else .5), -9 - (i == 3), .3 - .15 * i); ev(t + .30, knock(1, 0), -21, 0); ev(t + .32, boom((52, 48, 44, 38)[i], 1.0 + .4 * (i == 3), 30 + i), -9 + i * .5, 0)
-[ev(WC[k], marker(.36, k), -15, .2 * (k - 3)) for k in WC]; [ev(s('s2', .5) + .62 * i, heart(), -11 + i * .6, 0) for i in range(5)]; ev(LI['05'] + .72, boom(34, 2.4, 40), -6, 0); ev(LI['05'] + .60, whoosh(.9, 120, 900, .9, .8, 23), -13, 0)
+[ev(WC[k], marker(.30, k), -15, .2 * (k - 3)) for k in WC]; [ev(s('s2', .5) + .62 * i, heart(), -11 + i * .6, 0) for i in range(5)]; ev(LI['05'] + .72, boom(34, 2.4, 40), -6, 0); ev(LI['05'] + .60, whoosh(.9, 120, 900, .9, .8, 23), -13, 0)
 # s4 behind you
 q = s('s4'); [ev(q + .05 + .46 * i, heart(), -8 + i, 0) for i in range(3)]; ev(q + .28, groan(1, .14, .7), -13, -.4); ev(q + .33, tick(0, .6), -20, -.4); ev(q + .37, tick(1, .6), -20, -.35); ev(q + .55, giant_breath(.45, False, 5), -14, -.3)
 # s5 both scream
@@ -72,7 +72,7 @@ def crackle(k=0, d=.5):
     n = int(d * SR); t = np.arange(n) / SR; r = np.random.default_rng(700 + k); e = np.exp(-t / .045) + .5 * np.exp(-((t - .10) / .03) ** 2) + .35 * np.exp(-((t - .21) / .05) ** 2); x = filt(r.normal(0, 1, n), 900, 9500) * e; return np.tanh(2.2 * x / np.abs(x).max()) * .9
 def gasp(k=0): x = giant_breath(.55, True, 9 + k); x = x if x.ndim == 1 else x.mean(1); i = np.arange(0, len(x) - 1, 1.75); return np.interp(i, np.arange(len(x)), x)
 # s10 something is at the window
-q = s('s10'); ev(q, shutter(), -14, 0); nite(q, s('s10b'), -33, 8); ev(q + .55, wind(3.6, 31, 330), -15, .4); ev(q + .80, squeak(.4) * .6, -21, .5); [ev(q + 1.28 + .052 * i, lid(i), -12, .35 + .02 * i) for i in range(15)]; tb = w0('23', 3); ev(tb - .02, crackle(1), -6, .4); ev(tb, slam(1, 1.), -5, .35); ev(tb + .02, rumble(2.2, 21), -7, .2); ev(tb + .27, crackle(2, .35), -15, .5); ev(tb, groan(4, .20, .9), -11, .4); ev(tb + .10, boom(38, 1.6, 91), -8, .2); ev(q + 1.0, boom(30, 2.6, 70), -9, .2)
+q = s('s10'); ev(q, shutter(), -14, 0); nite(q, s('s10b'), -33, 8); ev(q + .55, wind(3.6, 31, 330), -15, .4); ev(q + .80, squeak(.4) * .6, -21, .5); [ev(q + 1.28 + .052 * i, lid(i), -12, .35 + .02 * i) for i in range(15)]; tb = w0('23', 3); ev(tb + .09, crackle(1), -6, .4); ev(tb + .11, slam(1, 1.), -5, .35); ev(tb + .13, rumble(2.2, 21), -7, .2); ev(tb + .27, crackle(2, .35), -15, .5); ev(tb, groan(4, .20, .9), -11, .4); ev(tb + .10, boom(38, 1.6, 91), -8, .2); ev(q + 1.0, boom(30, 2.6, 70), -9, .2)
 # s10b not this one
 q = s('s10b'); t1 = LI['13'] + VJ['13']['words'][-1]['end'] + .10; ev(q + .08, slam(1, 1.), -8, .3); ev(q + .10, rumble(2.4, 9), -9, 0); ev(q, groan(0, .16, .9), -11, 0); [ev(w0('13', i) - .01, boom(44, 1.0, 80 + i), -7, 0) for i in range(3)]; ev(t1 - .28, giant_breath(.3, True, 6), -9, 0); ev(t1, roar(.98, 0, 1.0), -2.5, 0); ev(t1, slam(0, 1.), -5, 0); ev(t1, boom(36, 1.8, 90), -4, 0); ev(t1 + .05, whoosh(.9, 3400, 260, .2, 1., 28), -8, .4); ev(t1 + .27, gasp(), -5, 0); [ev(t1 + .27 + .034 * i, tick(i % 2, .9), -13, .1 * (i % 3 - 1)) for i in range(7)]; ev(t1 + .47, whoosh(.30, 5200, 500, .25, 1., 34), -5, 0); ev(t1 + 1.02, slam(1, .8), -17, .3); ev(t1 + 1.10, clink(), -24, .4)
 # s10c he tucks him in
@@ -118,7 +118,7 @@ def childhood(c):
         if k == 2: [(c.n('vc_sus', t + b * .5 * j, lo + (0, 12, 7, 12, 7, 12)[j], b * .45, .5, att=.02), c.war(t + b * .5 * j, .34 if j % 2 else .5, j)) for j in range(6)]
     SC.gliss(c, CU['s9'] - .30, (67, 69, 71, 72, 74, 76, 77, 79), .035, .4, 1.0)
 def window(c):
-    a, z = CU['s10'], CU['s10b']; tb = w0('23', 3); c.n('vln_trem', tb, (87, 88, 93, 94), .55, .95, att=.01); c.n('tbn_stac', tb, (38, 39, 44), .3, 1.); c.n('tpt_sus', tb, (75, 76, 81), .35, .85, att=.01); c.drum('timp', tb, -5, midi=38, vel=1.); c.n('cb_sus', a + .3, 26, z - a - .2, .75, att=.6); c.n('vc_trem', a + .5, (38, 39), z - a - .4, .55, att=.7); c.n('vln_trem', a + .9, (81, 82, 87), z - a - .8, .42, att=1.2); [c.n('vln_pizz', a + 1.0 + .21 * i, 86 - (i * 5) % 7, .1, .30) for i in range(8)]; c.n('glock', a + .55, 88, 1.2, .25); c.n('glock', a + .85, 87, 1.2, .25)
+    a, z = CU['s10'], CU['s10b']; tb = w0('23', 3); c.n('vln_trem', tb + .10, (87, 88, 93, 94), .55, .95, att=.01); c.n('tbn_stac', tb + .10, (38, 39, 44), .3, 1.); c.n('tpt_sus', tb + .10, (75, 76, 81), .35, .85, att=.01); c.drum('timp', tb + .10, -5, midi=38, vel=1.); c.n('cb_sus', a + .3, 26, z - a - .2, .75, att=.6); c.n('vc_trem', a + .5, (38, 39), z - a - .4, .55, att=.7); c.n('vln_trem', a + .9, (81, 82, 87), z - a - .8, .42, att=1.2); [c.n('vln_pizz', a + 1.0 + .21 * i, 86 - (i * 5) % 7, .1, .30) for i in range(8)]; c.n('glock', a + .55, 88, 1.2, .25); c.n('glock', a + .85, 87, 1.2, .25)
 def shield(c):
     a = CU['s10b']; t1 = LI['13'] + VJ['13']['words'][-1]['end'] + .10; c.n('cb_sus', a, 26, t1 - a, .9, att=.1); [c.n('hrn_sus', w0('13', i), ch, w_, .75 + .1 * i, att=.05) for i, (ch, w_) in enumerate((((50, 57), .32), ((53, 58), .34), ((55, 62), .9)))]; [c.n('tbn_sus', w0('13', i), (38, 39, 43)[i], .3 + .5 * (i == 2), .9, att=.03) for i in range(3)]; [c.drum('timp', w0('13', i), -9, midi=38, vel=.8) for i in range(3)]; c.n('vln_trem', a + .6, (74, 77, 81), t1 - a - .6, .6, att=.9); [c.war(a + .3 + .11 * i, .3 + .04 * i, i) for i in range(int((t1 - a - .3) / .11))]; c.swell(t1, 1.0, -6)
     SC.tutti(c, t1, 26, .8, 1., 5); c.n('hrn_sus', t1, (50, 57, 62, 65), .85, 1., att=.02); c.n('tbn_sus', t1, (38, 45, 50), .85, 1., att=.02); c.n('tpt_sus', t1, (74, 77), .8, .9, att=.03); c.n('vln_trem', t1, (86, 89, 93), .8, .9, att=.02); [c.war(t1 + .13 * i, .95 - .05 * i, i) for i in range(6)]

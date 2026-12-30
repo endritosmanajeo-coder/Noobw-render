@@ -31,7 +31,7 @@ CAP = [(t0, t1 or CAP[i + 1][0] - .02, *q) for i, (t0, t1, *q) in enumerate(CAP)
 TOP = {'s7': .17, 's8': .115, 's9': .015, 's10': .09, 's13': .13, 's16b': .14}; PGI = {'s7': 2, 's8': 3, 's9': 4, 's10': 5, 's13': 1, 's16b': 6}; ROT = {1: 1.2, 2: -1.4, 3: .9, 4: -1.0, 5: 2.6, 6: -1.2}
 # where he is in every photo (share of the photo: x, y, radius)
 SPOT = json.load(open(P + '/build/spots.json')) if os.path.exists(P + '/build/spots.json') else {'1': [.61, .27, .20], '2': [.83, .30, .19], '3': [.30, .12, .15], '4': [.46, .14, .20], '5': [.60, .28, .28], '6': [.42, .25, .17]}
-MARK = [('s0', 1, w0('01', 2) - .02, .38), ('s2', 2, L['02'] + .24, .34), ('s2', 3, L['03'] + .26, .34), ('s2', 4, L['04'] + .28, .34), ('s16', 6, w0('20', 3) - .02, .34)]
+MARK = [('s0', 1, w0('01', 2) - .02, .38), ('s2', 2, L['02'] - .02, .26), ('s2', 3, L['03'] + .04, .30), ('s2', 4, L['04'] + .04, .30), ('s16', 6, w0('20', 3) - .02, .34)]
 FLIP = {2: L['03'] - .36, 3: L['04'] - .36, 4: C['s3'], 1: C['s1'], 6: C['s16b']}                # a circle stays until its page turns
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); RR = np.hypot((xx - 540) / 540 * .82, (yy - 940) / 960 * .92)
 GR = {}                                                                                # per shot: tint, lift, contrast, saturation, vignette, glow
@@ -40,6 +40,7 @@ for k in ('s0', 's1', 's2', 's3', 's4', 's6b', 's16'): GR[k].update(t=(1.0, .985
 for k in ('s7', 's13b'): GR[k].update(t=(1.015, 1.0, .965), l=.004, v=.32, g=.13, s=1.06, e=.93)
 GR['s13'].update(t=(1.01, 1.0, .98), l=.002, v=.36, g=.16, s=1.06, e=.92); GR['s13b'].update(t=(1.01, 1.0, .98), g=.18, v=.38, e=.95); GR['s8'].update(t=(.97, 1.0, 1.05), l=.012, s=.92, v=.34, g=.24); GR['s9'].update(t=(1.03, 1.005, .93), l=.006, v=.28, g=.16, s=1.05, e=.96); GR['s10b'].update(c=1.10, v=.42, s=1.0)
 for k in ('s11', 's12', 's14', 's14b', 's15', 's16b'): GR[k].update(t=(1.03, 1.0, .945), l=.004, v=.38, g=.16)
+GR['s10bd'] = {**GR['s10b'], 'e': 1.36, 'v': .30, 'l': .012}
 def grade(u, k):
     g = GR[k]; u = u * g.get('e', 1.0); u = np.where(u > .70, .70 + (u - .70) * .80, u); b = np.clip(u - .74, 0, 1); s_ = cv2.resize(b, (W // 4, H // 4), interpolation=cv2.INTER_AREA); q = cv2.GaussianBlur(s_, (0, 0), 5) * .6 + cv2.GaussianBlur(s_, (0, 0), 16) * .8; u = u + g['g'] * 2.2 * cv2.resize(q, (W, H)); u = u * np.array(g['t'], np.float32); m = u.mean(2, keepdims=True); u = m + (u - m) * g['s']; u = (u - .45) * g['c'] + .45 + g['l']; return u * (1 - g['v'] * np.clip(RR - .42, 0, 1.2) ** 1.7)[..., None]
 def printed(u, k):
@@ -113,7 +114,7 @@ def picture(n, words=True):
         if name in ('s11', 's12', 's14', 's14b', 's15'): u = LE.dust(u, z, Cm, t, ((-4, 6), (-4, 5), (3, 8.5)), 90, k=.34, foc=max(1.5, rec['foc']), ap=12)
         if name in ('s0', 's2', 's3', 's6b', 's16'): u = LE.dust(u, z, Cm, t, ((-1, 4), (-2.5, 3), (3.1, 6.5)), 40, k=.22, foc=max(1.0, rec['foc']), ap=16, size=.008)
         if name in ('s1', 's4'): u = LE.dust(u, z, Cm, t, ((-1, 5), (-3, 2), (3, 7)), 60, k=.30, foc=max(1.0, rec['foc']), ap=14, size=.009)
-    u = grade(u, name)
+    u = grade(u, 's10bd' if 675 <= n < 719 else name)                                 # a dark room, but a phone has to show it
     if hold and k < 22:
         if name == 's7': e = eout(k / 13.); u = printed(u, 1 - ease(k / 14.)); u = zoomed(u, lerp(1.52, 1.0, e), .5, TOP['s7'] + .703 * .44)
         else: e = ease((k - 4) / 8.) if k < 12 else 1.0; u = printed(u, 1 - ease((k - 6) / 11.)); u = framed(u, name, e, .84) if e < 1 else u
