@@ -1,0 +1,5 @@
+# cover56.py : night sky, rain, colour, big words -> "Cover Which one is your Mom.jpg"
+import sys, json, cv2, numpy as np, skia; sys.path[:0] = ['/home/claude/p56', '/home/claude/bl']; import fin56 as F, lens as LE
+rec = json.load(open('/home/claude/p56/out/cover.json')); u = F.load('/home/claude/p56/out/cover_raw.jpg'); z = LE.depth('/home/claude/p56/out/zst/zc_.exr'); C = LE.Cam(rec); u = LE.nightsky(u, z, C, (0, 60, 70), T=0, k=1.25); u = LE.hfog(u, z, C, H=8.0, dens=.008, col=(.050, .070, .108), T=2.0, wisps=.9); u = LE.haze(u, z, 60, 260, (.045, .062, .10), .40); u = LE.rain(u, z, C, 1.0, box=((-30, 34), (-62, 30), (-6.6, 60)), n=5200, v=30.0, k=.30, wind=(2.2, .6), L=.040)
+F.GR['s12'].update(e=1.22, s=.95, c=1.14, v=.34); u = F.grade(u, 's12'); a = (np.clip(u, 0, 1) * 255).astype(np.uint8); a = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]).copy(); c = skia.Canvas(a); F.word(c, 'WHICH ONE IS', 540, 128, 138, F.WH); F.word(c, 'YOUR MOM?', 540, 262, 176, F.YE)
+cv2.imwrite('/home/claude/Cover Which one is your Mom.jpg', a[:, :, 2::-1], [1, 94]); print('ok')

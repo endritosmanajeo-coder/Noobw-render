@@ -1,0 +1,7 @@
+# the cover picture: its face and both Moms, big.   PCT=40 python3 cover_render.py
+import sys, os; sys.argv = ['x', 'none']; os.environ.setdefault('LV', '3')
+exec(open('/home/claude/p56/shots.py').read())
+park(); T = 31.62; outside(); depth_out(); HT1[:] = (-6.9, -30.0, 6.8); HT2[:] = (7.0, -30.0, 6.8); p = (0.0, -66, -3.0); lk = (0, 0, 21.6)
+hug(T, loc=(-.2, 8.0, 40.0), rx=.36, ry=.10, rz=.0, face=dict(smile=.45, joker=1.0, open=.62, grin=.7, wide=1.7, pup=.018), look=(0, -66, -3), wig=0, torch=(-5, -78, -4.4), L=(1.3, 1.3, .8, 1.4, 1.5)); [F.show(False) for q in PAIRS for F in q]
+(w1_, d1_), (w2_, d2_) = dolls(T, 1, 1, 0, 0, .5, .5, k=2.0); GAL.pose([(-62, 26, 8), (-62, 8, 16), (-54, -14, 24), tuple(w1_ - d1_ * 15 + np.array((0, 1.5, 3.0))), tuple(w1_ - d1_ * 5.5 + np.array((0, .4, .6)))]); GAR.pose([(62, 28, 8), (62, 8, 16), (54, -14, 24), tuple(w2_ - d2_ * 15 + np.array((0, 1.5, 3.0))), tuple(w2_ - d2_ * 5.5 + np.array((0, .4, .6)))])
+lamp_to(DLG, (6, -68, 1), (0, -29, 6), 70000); shoot(p, lk, 31, sh=0, T=T, ap=0, on=(0, 0, 20)); SC.render.resolution_percentage = int(os.environ.get('PCT', 40)); SC.cycles.samples = int(os.environ.get('SPP', 4)); _fo().file_name = 'zc_'; SC.render.filepath = P + '/out/cover_raw.jpg'; studio.APPLY[0] = lambda q: None; SC.frame_set(1); bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); json.dump(dict(m=[float(x) for r in cam.matrix_world for x in r], lens=cam.data.lens), open(P + '/out/cover.json', 'w')); print('cover done', flush=True)
