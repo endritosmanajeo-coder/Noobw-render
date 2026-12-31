@@ -1,0 +1,4 @@
+parts.npz: 93 single human bones for blender/bones.py and blender/boneman.py.
+Made from the meshes of the project MyoHub/myo_sim (https://github.com/MyoHub/myo_sim), Apache License 2.0, see LICENSE.
+Changes: single bones cut out of the meshes, doubled points joined, surface made finer and smoother, shadows and hollows
+measured for the colours, the logo disc on the breast bone removed, the big skull stretched (eye holes, forehead).

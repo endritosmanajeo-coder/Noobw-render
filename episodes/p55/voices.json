@@ -1,0 +1,469 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 2.82,
+"heard": "999",
+"words": [
+{
+"word": "NINE",
+"start": 0.0,
+"end": 0.564
+},
+{
+"word": "HUNDRED",
+"start": 0.564,
+"end": 1.466
+},
+{
+"word": "NINETY",
+"start": 1.466,
+"end": 2.256
+},
+{
+"word": "NINE",
+"start": 2.256,
+"end": 2.82
+}
+]
+},
+"02": {
+"len": 1.865,
+"heard": "One is missing.",
+"words": [
+{
+"word": "ONE",
+"start": 0.005,
+"end": 0.34
+},
+{
+"word": "IS",
+"start": 0.34,
+"end": 1.0
+},
+{
+"word": "MISSING",
+"start": 1.0,
+"end": 1.815
+}
+]
+},
+"03": {
+"len": 1.755,
+"heard": "One thousand.",
+"words": [
+{
+"word": "ONE",
+"start": 0,
+"end": 0.38
+},
+{
+"word": "THOUSAND",
+"start": 0.38,
+"end": 1.705
+}
+]
+},
+"04": {
+"len": 2.045,
+"heard": "Please don't be my foot, please don't be my foot!",
+"words": [
+{
+"word": "PLEASE",
+"start": 0,
+"end": 0.22
+},
+{
+"word": "DON'T",
+"start": 0.22,
+"end": 0.46
+},
+{
+"word": "BE",
+"start": 0.475,
+"end": 0.58
+},
+{
+"word": "MY",
+"start": 0.58,
+"end": 0.74
+},
+{
+"word": "FOOT",
+"start": 0.74,
+"end": 0.94
+},
+{
+"word": "PLEASE",
+"start": 1.08,
+"end": 1.24
+},
+{
+"word": "DON'T",
+"start": 1.24,
+"end": 1.5
+},
+{
+"word": "BE",
+"start": 1.51,
+"end": 1.6
+},
+{
+"word": "MY",
+"start": 1.6,
+"end": 1.76
+},
+{
+"word": "FOOT",
+"start": 1.76,
+"end": 1.995
+}
+]
+},
+"05": {
+"len": 1.04,
+"heard": "It's my foot.",
+"words": [
+{
+"word": "IT'S",
+"start": 0.005,
+"end": 0.32
+},
+{
+"word": "MY",
+"start": 0.32,
+"end": 0.48
+},
+{
+"word": "FOOT",
+"start": 0.48,
+"end": 0.99
+}
+]
+},
+"06": {
+"len": 2.095,
+"heard": "You have 206.",
+"words": [
+{
+"word": "YOU",
+"start": 0.005,
+"end": 0.289
+},
+{
+"word": "HAVE",
+"start": 0.289,
+"end": 0.65
+},
+{
+"word": "TWO",
+"start": 0.65,
+"end": 0.939
+},
+{
+"word": "HUNDRED",
+"start": 0.939,
+"end": 1.517
+},
+{
+"word": "AND",
+"start": 1.517,
+"end": 1.806
+},
+{
+"word": "SIX",
+"start": 1.806,
+"end": 2.095
+}
+]
+},
+"07": {
+"len": 1.745,
+"heard": "We only need one.",
+"words": [
+{
+"word": "WE",
+"start": 0.005,
+"end": 0.18
+},
+{
+"word": "ONLY",
+"start": 0.18,
+"end": 0.48
+},
+{
+"word": "NEED",
+"start": 0.48,
+"end": 0.9
+},
+{
+"word": "ONE",
+"start": 0.9,
+"end": 1.695
+}
+]
+},
+"08": {
+"len": 1.645,
+"heard": "Um, can I be a small one?",
+"words": [
+{
+"word": "UM",
+"start": 0,
+"end": 0.22
+},
+{
+"word": "CAN",
+"start": 0.52,
+"end": 0.62
+},
+{
+"word": "IT",
+"start": 0.62,
+"end": 0.76
+},
+{
+"word": "BE",
+"start": 0.815,
+"end": 0.92
+},
+{
+"word": "A",
+"start": 0.92,
+"end": 1.06
+},
+{
+"word": "SMALL",
+"start": 1.06,
+"end": 1.3
+},
+{
+"word": "ONE",
+"start": 1.3,
+"end": 1.595
+}
+]
+},
+"09": {
+"len": 0.86,
+"heard": "NO!",
+"words": [
+{
+"word": "NO",
+"start": 0,
+"end": 0.7
+}
+]
+},
+"10": {
+"len": 1.345,
+"heard": "What is that noise?",
+"words": [
+{
+"word": "WHAT",
+"start": 0.005,
+"end": 0.18
+},
+{
+"word": "IS",
+"start": 0.18,
+"end": 0.44
+},
+{
+"word": "THAT",
+"start": 0.44,
+"end": 0.72
+},
+{
+"word": "NOISE",
+"start": 0.72,
+"end": 1.295
+}
+]
+},
+"11": {
+"len": 0.53,
+"heard": "HIDE!",
+"words": [
+{
+"word": "HIDE",
+"start": 0,
+"end": 0.48
+}
+]
+},
+"12a": {
+"len": 1.955,
+"heard": "How many times did I tell you?",
+"words": [
+{
+"word": "HOW",
+"start": 0,
+"end": 0.16
+},
+{
+"word": "MANY",
+"start": 0.16,
+"end": 0.3
+},
+{
+"word": "TIMES",
+"start": 0.3,
+"end": 0.7
+},
+{
+"word": "DID",
+"start": 0.7,
+"end": 0.9
+},
+{
+"word": "I",
+"start": 0.9,
+"end": 1.04
+},
+{
+"word": "TELL",
+"start": 1.06,
+"end": 1.34
+},
+{
+"word": "YOU",
+"start": 1.34,
+"end": 1.905
+}
+]
+},
+"12b": {
+"len": 1.615,
+"heard": "NO EATING IN BED!",
+"words": [
+{
+"word": "NO",
+"start": 0,
+"end": 0.4
+},
+{
+"word": "EATING",
+"start": 0.4,
+"end": 0.82
+},
+{
+"word": "IN",
+"start": 0.82,
+"end": 1.06
+},
+{
+"word": "BED",
+"start": 1.06,
+"end": 1.565
+}
+]
+},
+"13": {
+"len": 1.815,
+"heard": "98",
+"words": [
+{
+"word": "NINETY",
+"start": 0.005,
+"end": 0.977
+},
+{
+"word": "EIGHT",
+"start": 0.977,
+"end": 1.815
+}
+]
+},
+"14": {
+"len": 0.695,
+"heard": "Just ask her!",
+"words": [
+{
+"word": "JUST",
+"start": 0.01,
+"end": 0.16
+},
+{
+"word": "ASK",
+"start": 0.16,
+"end": 0.42
+},
+{
+"word": "HER",
+"start": 0.45,
+"end": 0.645
+}
+]
+},
+"15": {
+"len": 1.15,
+"heard": "You ask her.",
+"words": [
+{
+"word": "YOU",
+"start": 0,
+"end": 0.22
+},
+{
+"word": "ASK",
+"start": 0.22,
+"end": 0.68
+},
+{
+"word": "HER",
+"start": 0.68,
+"end": 1.1
+}
+]
+},
+"16": {
+"len": 0.45,
+"heard": "Nope",
+"words": [
+{
+"word": "NOPE",
+"start": 0.01,
+"end": 0.4
+}
+]
+},
+"17": {
+"len": 1.32,
+"heard": "Ooh, pretty!",
+"words": [
+{
+"word": "OOH",
+"start": 0,
+"end": 0.6
+},
+{
+"word": "PRETTY",
+"start": 0.82,
+"end": 1.27
+}
+]
+},
+"18": {
+"len": 1.05,
+"heard": "Good night, sweetie.",
+"words": [
+{
+"word": "GOOD",
+"start": 0.01,
+"end": 0.1
+},
+{
+"word": "NIGHT",
+"start": 0.1,
+"end": 0.4
+},
+{
+"word": "SWEETIE",
+"start": 0.72,
+"end": 1.02
+}
+]
+}
+}
+}
