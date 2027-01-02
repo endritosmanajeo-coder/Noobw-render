@@ -1,0 +1,523 @@
+{
+"sr": 48000,
+"lines": {
+"01": {
+"len": 3.125,
+"heard": "They say it sleeps right above us.",
+"words": [
+{
+"word": "THEY",
+"start": 0,
+"end": 0.18
+},
+{
+"word": "SAY",
+"start": 0.18,
+"end": 0.58
+},
+{
+"word": "IT",
+"start": 0.58,
+"end": 1.26
+},
+{
+"word": "SLEEPS",
+"start": 1.26,
+"end": 1.68
+},
+{
+"word": "RIGHT",
+"start": 1.68,
+"end": 2.14
+},
+{
+"word": "ABOVE",
+"start": 2.14,
+"end": 2.56
+},
+{
+"word": "US",
+"start": 2.56,
+"end": 3.075
+}
+]
+},
+"02": {
+"len": 2.71,
+"heard": "It has only two eyes.",
+"words": [
+{
+"word": "IT",
+"start": 0,
+"end": 0.14
+},
+{
+"word": "HAS",
+"start": 0.14,
+"end": 0.44
+},
+{
+"word": "ONLY",
+"start": 0.44,
+"end": 0.94
+},
+{
+"word": "TWO",
+"start": 0.94,
+"end": 1.68
+},
+{
+"word": "EYES",
+"start": 1.68,
+"end": 2.66
+}
+]
+},
+"04": {
+"len": 2.36,
+"heard": "And at night, it closes them.",
+"words": [
+{
+"word": "AND",
+"start": 0,
+"end": 0.16
+},
+{
+"word": "AT",
+"start": 0.16,
+"end": 0.32
+},
+{
+"word": "NIGHT",
+"start": 0.32,
+"end": 0.72
+},
+{
+"word": "IT",
+"start": 1.22,
+"end": 1.3
+},
+{
+"word": "CLOSES",
+"start": 1.3,
+"end": 1.76
+},
+{
+"word": "THEM",
+"start": 1.76,
+"end": 2.31
+}
+]
+},
+"06": {
+"len": 2.54,
+"heard": "Its bones are on the inside.",
+"words": [
+{
+"word": "ITS",
+"start": 0,
+"end": 0.18
+},
+{
+"word": "BONES",
+"start": 0.18,
+"end": 0.74
+},
+{
+"word": "ARE",
+"start": 0.74,
+"end": 1.4
+},
+{
+"word": "ON",
+"start": 1.4,
+"end": 1.58
+},
+{
+"word": "THE",
+"start": 1.58,
+"end": 1.8
+},
+{
+"word": "INSIDE",
+"start": 1.8,
+"end": 2.49
+}
+]
+},
+"10": {
+"len": 2.165,
+"heard": "It calls its mom.",
+"words": [
+{
+"word": "IT",
+"start": 0,
+"end": 0.18
+},
+{
+"word": "CALLS",
+"start": 0.18,
+"end": 0.72
+},
+{
+"word": "ITS",
+"start": 0.72,
+"end": 1.34
+},
+{
+"word": "MOM",
+"start": 1.34,
+"end": 2.115
+}
+]
+},
+"03": {
+"len": 1.075,
+"heard": "Only two!",
+"words": [
+{
+"word": "ONLY",
+"start": 0.025,
+"end": 0.32
+},
+{
+"word": "TWO",
+"start": 0.32,
+"end": 1.025
+}
+]
+},
+"05": {
+"len": 1.32,
+"heard": "It can close them?",
+"words": [
+{
+"word": "IT",
+"start": 0,
+"end": 0.14
+},
+{
+"word": "CAN",
+"start": 0.14,
+"end": 0.34
+},
+{
+"word": "CLOSE",
+"start": 0.34,
+"end": 0.78
+},
+{
+"word": "THEM",
+"start": 0.78,
+"end": 1.27
+}
+]
+},
+"07": {
+"len": 0.95,
+"heard": "Inside.",
+"words": [
+{
+"word": "INSIDE",
+"start": 0,
+"end": 0.9
+}
+]
+},
+"08": {
+"len": 1.79,
+"heard": "Eww, that's disgusting!",
+"words": [
+{
+"word": "EWW",
+"start": 0,
+"end": 0.56
+},
+{
+"word": "THAT'S",
+"start": 0.64,
+"end": 0.92
+},
+{
+"word": "DISGUSTING",
+"start": 0.92,
+"end": 1.74
+}
+]
+},
+"09": {
+"len": 2.21,
+"heard": "What happens if you wake it up?",
+"words": [
+{
+"word": "WHAT",
+"start": 0.005,
+"end": 0.38
+},
+{
+"word": "HAPPENS",
+"start": 0.38,
+"end": 0.92
+},
+{
+"word": "IF",
+"start": 0.92,
+"end": 1.26
+},
+{
+"word": "YOU",
+"start": 1.26,
+"end": 1.44
+},
+{
+"word": "WAKE",
+"start": 1.44,
+"end": 1.66
+},
+{
+"word": "IT",
+"start": 1.66,
+"end": 1.84
+},
+{
+"word": "UP",
+"start": 1.84,
+"end": 2.16
+}
+]
+},
+"11": {
+"len": 1.875,
+"heard": "I don't like this story",
+"words": [
+{
+"word": "I",
+"start": 0,
+"end": 0.24
+},
+{
+"word": "DON'T",
+"start": 0.24,
+"end": 0.66
+},
+{
+"word": "LIKE",
+"start": 0.66,
+"end": 0.86
+},
+{
+"word": "THIS",
+"start": 0.86,
+"end": 1.08
+},
+{
+"word": "STORY",
+"start": 1.08,
+"end": 1.825
+}
+]
+},
+"12": {
+"len": 2.565,
+"heard": "Um, guys? I have school tomorrow.",
+"words": [
+{
+"word": "UM",
+"start": 0.005,
+"end": 0.36
+},
+{
+"word": "GUYS",
+"start": 0.635,
+"end": 0.88
+},
+{
+"word": "I",
+"start": 1.49,
+"end": 1.6
+},
+{
+"word": "HAVE",
+"start": 1.6,
+"end": 1.72
+},
+{
+"word": "SCHOOL",
+"start": 1.72,
+"end": 2.0
+},
+{
+"word": "TOMORROW",
+"start": 2.0,
+"end": 2.515
+}
+]
+},
+"13": {
+"len": 1.37,
+"heard": "Thanks for watching!",
+"words": [
+{
+"word": "AAAH",
+"start": 0.01,
+"end": 1.37
+}
+]
+},
+"14": {
+"len": 1.79,
+"heard": "Who is still awake?",
+"words": [
+{
+"word": "WHO",
+"start": 0.005,
+"end": 0.28
+},
+{
+"word": "IS",
+"start": 0.28,
+"end": 0.6
+},
+{
+"word": "STILL",
+"start": 0.6,
+"end": 0.98
+},
+{
+"word": "AWAKE",
+"start": 0.98,
+"end": 1.74
+}
+]
+},
+"15": {
+"len": 1.41,
+"heard": "SCOOT OVER SCOOT OVER",
+"words": [
+{
+"word": "SCOOT",
+"start": 0.005,
+"end": 0.3
+},
+{
+"word": "OVER",
+"start": 0.3,
+"end": 0.52
+},
+{
+"word": "SCOOT",
+"start": 0.52,
+"end": 0.98
+},
+{
+"word": "OVER",
+"start": 1.005,
+"end": 1.36
+}
+]
+},
+"16": {
+"len": 1.125,
+"heard": "Good night, boys.",
+"words": [
+{
+"word": "GOOD",
+"start": 0.005,
+"end": 0.14
+},
+{
+"word": "NIGHT",
+"start": 0.14,
+"end": 0.4
+},
+{
+"word": "BOYS",
+"start": 0.64,
+"end": 1.075
+}
+]
+},
+"17": {
+"len": 3.765,
+"heard": "They say she has eyes in the back of her head.",
+"words": [
+{
+"word": "THEY",
+"start": 0.005,
+"end": 0.14
+},
+{
+"word": "SAY",
+"start": 0.14,
+"end": 0.54
+},
+{
+"word": "SHE",
+"start": 0.54,
+"end": 1.4
+},
+{
+"word": "HAS",
+"start": 1.4,
+"end": 1.66
+},
+{
+"word": "EYES",
+"start": 1.66,
+"end": 2.02
+},
+{
+"word": "IN",
+"start": 2.02,
+"end": 2.58
+},
+{
+"word": "THE",
+"start": 2.58,
+"end": 2.72
+},
+{
+"word": "BACK",
+"start": 2.765,
+"end": 2.94
+},
+{
+"word": "OF",
+"start": 2.98,
+"end": 3.14
+},
+{
+"word": "HER",
+"start": 3.14,
+"end": 3.32
+},
+{
+"word": "HEAD",
+"start": 3.32,
+"end": 3.715
+}
+]
+},
+"18": {
+"len": 1.125,
+"heard": "I saw that.",
+"words": [
+{
+"word": "I",
+"start": 0,
+"end": 0.24
+},
+{
+"word": "SAW",
+"start": 0.24,
+"end": 0.6
+},
+{
+"word": "THAT",
+"start": 0.6,
+"end": 1.075
+}
+]
+}
+}
+}
